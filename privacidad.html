@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aviso de privacidad — UrbantIA</title>
+<meta name="description" content="Aviso de privacidad integral de UrbantIA: qué datos personales tratamos, para qué, con quién los compartimos y cómo ejercer tus derechos ARCO." />
+<meta name="theme-color" content="#0B2545" />
+<link rel="icon" type="image/png" href="assets/logo-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B2545; --ink-deep:#071A33; --accent:#4FB8CC; --accent-text:#0E7C8A;
+    --primary:#155EEF; --primary-l:#E8EFFE; --warning-l:#FFF3DF; --warning:#8A4B03;
+    --bg:#F4F6FA; --surface:#fff; --text:#0F172A; --muted:#5D6A7E; --border:#E2E7EF;
+    --display:'Bricolage Grotesque',system-ui,sans-serif;
+    --body:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:24px}
+  body{font-family:var(--body);font-size:16.5px;line-height:1.7;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:var(--ink)}
+  a{color:var(--primary);text-underline-offset:3px}
+  :focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:4px}
+  header{background:linear-gradient(160deg,var(--ink),var(--ink-deep));color:#fff;padding:28px 0 64px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:56px}
+  .brand{display:flex;align-items:center;gap:10px;font:800 20px/1 var(--display);color:#fff;text-decoration:none}
+  .brand img{width:36px;height:36px;border-radius:10px;background:#fff;padding:3px}
+  .brand .ia{color:var(--accent)}
+  .back{color:#DCE6F2;font-weight:500;font-size:15px;text-decoration:none}
+  .back:hover{color:#fff}
+  h1{font:800 clamp(36px,5vw,56px)/1.02 var(--display);letter-spacing:-.03em;margin-bottom:14px}
+  .sub{color:#B9C7DA;font-size:18px;max-width:640px}
+  .meta{margin-top:18px;font-size:14px;color:#B9C7DA}
+  .layout{display:grid;grid-template-columns:240px 1fr;gap:48px;margin-top:-32px;padding-bottom:80px}
+  nav.toc{position:sticky;top:24px;align-self:start;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}
+  nav.toc b{display:block;font:700 14px var(--display);color:var(--ink);margin-bottom:8px}
+  nav.toc ol{list-style:none;counter-reset:t}
+  nav.toc li{counter-increment:t}
+  nav.toc a{display:flex;gap:8px;padding:5px 0;font-size:14px;color:var(--muted);text-decoration:none;line-height:1.4}
+  nav.toc a::before{content:counter(t);font-variant-numeric:tabular-nums;color:#9AA7B8;min-width:16px}
+  nav.toc a:hover{color:var(--primary)}
+  article{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:44px 48px;max-width:760px}
+  .summary{background:var(--primary-l);border-radius:14px;padding:20px 22px;margin-bottom:36px}
+  .summary b{font:700 16px var(--display);color:var(--ink);display:block;margin-bottom:6px}
+  .summary ul{padding-left:20px}
+  .summary li{margin:3px 0}
+  section{padding-top:8px;margin-bottom:34px}
+  h2{font:700 24px/1.2 var(--display);color:var(--ink);letter-spacing:-.015em;margin-bottom:12px}
+  h3{font:600 17px var(--body);color:var(--ink);margin:18px 0 6px}
+  p{margin-bottom:12px}
+  ul.list{padding-left:22px;margin-bottom:12px}
+  ul.list li{margin:5px 0}
+  table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border)}
+  th{font-weight:600;color:var(--ink);background:var(--bg)}
+  td:first-child{font-weight:500;color:var(--ink);width:34%}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--warning-l);color:var(--warning);margin-left:6px;white-space:nowrap}
+  .fill{background:#FFF3B0;border-radius:4px;padding:0 4px;font-weight:600}
+  .note{border:1px solid var(--border);border-radius:14px;padding:16px 18px;background:var(--bg);font-size:15.5px}
+  footer{border-top:1px solid var(--border);padding:28px 0 48px;color:var(--muted);font-size:14px}
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;gap:20px}
+    nav.toc{position:relative;top:auto}
+    article{padding:28px 22px}
+    td:first-child{width:auto}
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tr{padding:12px 0;border-bottom:1px solid var(--border)}
+    td{border:0;padding:2px 0}
+  }
+  @media print{
+    header{background:none;color:#000;padding:0}
+    .top,nav.toc{display:none}
+    .sub,.meta{color:#333}
+    .layout{display:block;margin:0}
+    article{border:0;padding:0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="./"><img src="assets/logo-mark.png" alt="" width="36" height="36" /><span>URBAN<span class="ia">TIA</span></span></a>
+      <a class="back" href="./">← Volver al inicio</a>
+    </div>
+    <h1>Aviso de privacidad</h1>
+    <p class="sub">Qué datos personales tratamos en UrbantIA, para qué los usamos, con quién los compartimos y cómo puedes ejercer tus derechos.</p>
+    <p class="meta">Aviso de privacidad integral · Última actualización: <span class="fill">[FECHA]</span></p>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Contenido">
+    <b>Contenido</b>
+    <ol>
+      <li><a href="#responsable">Quién es responsable</a></li>
+      <li><a href="#datos">Datos que tratamos</a></li>
+      <li><a href="#finalidades">Para qué los usamos</a></li>
+      <li><a href="#compartir">Con quién los compartimos</a></li>
+      <li><a href="#limitar">Cómo limitar su uso</a></li>
+      <li><a href="#arco">Derechos ARCO</a></li>
+      <li><a href="#revocar">Revocar tu consentimiento</a></li>
+      <li><a href="#tecnologias">Tecnologías en la app y el sitio</a></li>
+      <li><a href="#cambios">Cambios a este aviso</a></li>
+      <li><a href="#autoridad">Autoridad</a></li>
+    </ol>
+  </nav>
+
+  <article>
+    <div class="summary">
+      <b>En resumen</b>
+      <ul>
+        <li>Usamos tus datos para operar tu condominio: paquetes, visitas, amenidades, avisos, cuotas y asambleas.</li>
+        <li>Los comparte contigo la administración y la caseta de tu edificio, y solo ellos y tú ven la información de tu departamento.</li>
+        <li>No vendemos tus datos ni los usamos para publicidad de terceros.</li>
+        <li>Puedes acceder, corregir, cancelar u oponerte al uso de tus datos escribiendo a <a href="mailto:privacidad@urbantia.mx"><span class="fill">privacidad@urbantia.mx</span></a>.</li>
+      </ul>
+    </div>
+
+    <section id="responsable">
+      <h2>1. Quién es responsable de tus datos</h2>
+      <p><span class="fill">[RAZÓN SOCIAL]</span> (en adelante, “UrbantIA”), con domicilio en <span class="fill">[CALLE, NÚMERO, COLONIA, ALCALDÍA O MUNICIPIO, C.P., ESTADO]</span>, México, es responsable del tratamiento de los datos personales que se recaban a través de la aplicación móvil UrbantIA, el panel web de administración y este sitio.</p>
+      <p>La administración de tu condominio decide qué departamentos, residentes y personal se dan de alta, y usa la plataforma para administrar el edificio. Para los datos que la administración trata con sus propios fines (por ejemplo, su padrón de condóminos o su contabilidad), la administración es responsable y debe darte su propio aviso de privacidad; UrbantIA trata esos datos por cuenta de ella, como encargado.</p>
+      <p>Contacto para todo lo relacionado con tus datos personales: <a href="mailto:privacidad@urbantia.mx"><span class="fill">privacidad@urbantia.mx</span></a>.</p>
+    </section>
+
+    <section id="datos">
+      <h2>2. Datos personales que tratamos</h2>
+      <p>Según cómo uses la plataforma, tratamos los siguientes datos:</p>
+      <table>
+        <thead><tr><th>Categoría</th><th>Datos</th></tr></thead>
+        <tbody>
+          <tr><td>Identificación y contacto</td><td>Nombre, teléfono, correo electrónico, torre y departamento, y relación con el departamento (titular, familiar, roomie o personal autorizado).</td></tr>
+          <tr><td>Paquetería</td><td>Foto de la etiqueta del paquete (que incluye nombre y domicilio del destinatario), paquetería, fechas, código de retiro y nombre de quien recoge. Cuando alguien recoge sin código: su firma trazada en pantalla y una foto de su identificación.</td></tr>
+          <tr><td>Visitas y accesos</td><td>Nombre de visitantes y personal de servicio, días y horarios autorizados, y registros de entrada y salida.</td></tr>
+          <tr><td>Comunidad</td><td>Reservas de amenidades, reportes de incidencias (texto y fotos que tú agregues), lectura de avisos, asistencia y votos en asambleas, e indiviso del departamento.</td></tr>
+          <tr><td>Financieros y patrimoniales <span class="tag">consentimiento expreso</span></td><td>Cuotas, adeudos, recargos, pagos y comprobantes de pago que subas (pueden incluir banco, monto y referencia).</td></tr>
+          <tr><td>Personal de caseta y administración</td><td>Nombre, turno y registro de las acciones que realizan en la plataforma (quién recibió, entregó o dio acceso).</td></tr>
+          <tr><td>Uso y dispositivo</td><td>Identificador para notificaciones, modelo y sistema operativo del dispositivo, fechas de acceso y registros técnicos de seguridad.</td></tr>
+        </tbody>
+      </table>
+      <p><b>Datos sensibles.</b> UrbantIA no solicita datos personales sensibles (como salud, origen étnico, creencias, opiniones políticas o datos biométricos). Te pedimos no incluirlos en reportes, comentarios o fotos. La foto de identificación se usa solo como evidencia de entrega y no se procesa para reconocimiento facial.</p>
+      <p><b>Datos de otras personas.</b> Si registras a familiares, roomies, visitantes o personal de servicio, te pedimos informarles de este aviso.</p>
+    </section>
+
+    <section id="finalidades">
+      <h2>3. Para qué usamos tus datos</h2>
+      <h3>Finalidades necesarias para el servicio</h3>
+      <p>Estas finalidades son necesarias para operar la plataforma y no requieren tu consentimiento, porque derivan de la relación jurídica con tu condominio y contigo:</p>
+      <ul class="list">
+        <li>Crear y administrar tu cuenta y verificar tu identidad al iniciar sesión.</li>
+        <li>Registrar paquetes, avisarte cuando llegan, enviarte recordatorios y llevar el control de entregas y devoluciones.</li>
+        <li>Generar y validar pases de visita y registrar entradas y salidas.</li>
+        <li>Gestionar reservas de amenidades, avisos, reportes, documentos y asambleas, incluido el cálculo de quórum y votos.</li>
+        <li>Dejar registro de quién realizó cada acción, para seguridad y aclaraciones.</li>
+        <li>Enviarte notificaciones y comunicaciones sobre el servicio.</li>
+        <li>Dar soporte técnico, prevenir fraudes y proteger la seguridad de la plataforma.</li>
+        <li>Cumplir obligaciones legales y atender requerimientos de autoridades.</li>
+      </ul>
+      <p>El tratamiento de tus datos financieros (cuotas, adeudos y comprobantes de pago) requiere tu consentimiento expreso, que te pedimos dentro de la app antes de usar el módulo de finanzas.</p>
+      <h3>Finalidades adicionales</h3>
+      <p>Estas no son necesarias para el servicio y puedes negarte a ellas sin que eso afecte tu uso de UrbantIA:</p>
+      <ul class="list">
+        <li>Enviarte encuestas de satisfacción.</li>
+        <li>Informarte sobre nuevas funciones, productos o promociones de UrbantIA.</li>
+        <li>Elaborar estadísticas de uso para mejorar la plataforma, cuando no puedan hacerse con datos disociados.</li>
+      </ul>
+      <p>Si no quieres que usemos tus datos para estas finalidades, escríbenos a <a href="mailto:privacidad@urbantia.mx"><span class="fill">privacidad@urbantia.mx</span></a> con el asunto “Finalidades adicionales”. Puedes hacerlo en cualquier momento.</p>
+    </section>
+
+    <section id="compartir">
+      <h2>4. Con quién compartimos tus datos</h2>
+      <p>No vendemos ni rentamos tus datos personales. Los compartimos solo en estos casos, que no requieren tu consentimiento conforme al artículo 36 de la Ley:</p>
+      <table>
+        <thead><tr><th>Con quién</th><th>Para qué</th></tr></thead>
+        <tbody>
+          <tr><td>La administración de tu condominio</td><td>Administrar el edificio: padrón, paquetes, visitas, cuotas, avisos y asambleas (fracciones IV y VII).</td></tr>
+          <tr><td>El personal de caseta de tu edificio</td><td>Recibir y entregar paquetes, avisarte y validar visitas (fracciones IV y VII).</td></tr>
+          <tr><td>Autoridades competentes</td><td>Cuando una ley lo exija o lo ordene una autoridad judicial o administrativa (fracciones I y V).</td></tr>
+        </tbody>
+      </table>
+      <p>Además, para operar la plataforma usamos proveedores que tratan datos por nuestra cuenta y bajo nuestras instrucciones: servicios de nube y almacenamiento (con servidores en Estados Unidos), lectura automática de etiquetas, envío de notificaciones (Apple, Google y Expo) y correo electrónico. Estos proveedores no pueden usar tus datos para fines propios.</p>
+    </section>
+
+    <section id="limitar">
+      <h2>5. Cómo limitar el uso o divulgación de tus datos</h2>
+      <ul class="list">
+        <li>Desde la app puedes desactivar las notificaciones en la configuración de tu teléfono.</li>
+        <li>Puedes pedir que no te enviemos comunicaciones promocionales escribiendo a <a href="mailto:privacidad@urbantia.mx"><span class="fill">privacidad@urbantia.mx</span></a>.</li>
+        <li>Puedes no usar la app: la caseta y la administración seguirán atendiéndote por interfón, en persona o con avisos impresos.</li>
+      </ul>
+    </section>
+
+    <section id="arco">
+      <h2>6. Tus derechos ARCO</h2>
+      <p>Tienes derecho a <b>acceder</b> a tus datos, <b>rectificarlos</b> si son inexactos, <b>cancelarlos</b> cuando ya no sean necesarios y <b>oponerte</b> a su uso para fines específicos.</p>
+      <p>Envía tu solicitud a <a href="mailto:privacidad@urbantia.mx"><span class="fill">privacidad@urbantia.mx</span></a> con:</p>
+      <ul class="list">
+        <li>Tu nombre y un medio para recibir la respuesta.</li>
+        <li>Una copia de tu identificación oficial o, si actúas por alguien más, la de su representante y el documento que lo acredite.</li>
+        <li>El derecho que quieres ejercer y los datos a los que se refiere (salvo en el acceso).</li>
+        <li>Cualquier dato que ayude a ubicar tu información, como tu condominio, torre y departamento.</li>
+      </ul>
+      <p>Te responderemos en un máximo de <b>20 días</b> desde que recibamos tu solicitud. Si procede, la haremos efectiva dentro de los <b>15 días</b> siguientes a nuestra respuesta. Estos plazos pueden ampliarse una sola vez por un periodo igual cuando el caso lo justifique. El trámite es gratuito; solo podrían cobrarse costos de envío o reproducción.</p>
+      <p>Algunos datos deben conservarse aunque pidas su cancelación, por ejemplo, cuando la ley lo exige o cuando son necesarios para una obligación con tu condominio, como un registro de entrega o un acta de asamblea.</p>
+    </section>
+
+    <section id="revocar">
+      <h2>7. Cómo revocar tu consentimiento</h2>
+      <p>Puedes revocar en cualquier momento el consentimiento que nos hayas dado, por el mismo medio y con los mismos requisitos que una solicitud ARCO. La revocación no tiene efectos retroactivos. Si revocas el consentimiento para tratar datos necesarios del servicio, es posible que no podamos seguir dándote acceso a la plataforma.</p>
+    </section>
+
+    <section id="tecnologias">
+      <h2>8. Tecnologías en la app y el sitio</h2>
+      <p>La app y el panel web guardan en tu dispositivo la información necesaria para mantener tu sesión iniciada y funcionar sin internet en caseta. Este sitio no usa cookies de publicidad ni herramientas de rastreo de terceros.</p>
+    </section>
+
+    <section id="cambios">
+      <h2>9. Cambios a este aviso</h2>
+      <p>Si modificamos este aviso, publicaremos la nueva versión en esta página con su fecha de actualización y te avisaremos dentro de la app. Si un cambio requiere tu consentimiento, te lo pediremos antes de aplicarlo.</p>
+    </section>
+
+    <section id="autoridad">
+      <h2>10. Autoridad</h2>
+      <p>Si consideras que tu derecho a la protección de datos personales ha sido vulnerado, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno, autoridad encargada de aplicar la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
+    </section>
+
+    <p class="note">Este aviso se emite conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares publicada en el Diario Oficial de la Federación el 20 de marzo de 2025.</p>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">© 2026 UrbantIA · <a href="./">Inicio</a> · <a href="mailto:privacidad@urbantia.mx"><span class="fill">privacidad@urbantia.mx</span></a></div>
+</footer>
+</body>
+</html>
