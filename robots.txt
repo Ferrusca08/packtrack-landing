@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ferrusca08.github.io/packtrack-landing/sitemap.xml
