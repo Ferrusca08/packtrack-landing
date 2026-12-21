@@ -542,6 +542,53 @@
   .toast-msg.show{opacity:1;transform:translate(-50%,0)}
   .toast-msg .ico{width:17px;height:17px;color:#7BE0A6}
 
+  /* ── Hero orbit: phone in the middle, sections around it ── */
+  .hero{padding-bottom:72px}
+  .hero-c{position:relative;z-index:1;text-align:center;max-width:860px}
+  .hero-c h1{font-size:clamp(40px,5vw,66px);margin-bottom:16px}
+  .hero-c .lead{margin:0 auto 28px;max-width:560px}
+  .hero-c .hero-actions{justify-content:center;margin-bottom:28px}
+  .orbit{position:relative;z-index:1;display:grid;grid-template-columns:1fr 300px 1fr;gap:56px;align-items:center}
+  .orb-col{display:grid;gap:18px}
+  .orb-col.l{justify-items:end}.orb-col.r{justify-items:start}
+  .orb-col .orb:nth-child(2){transform:translateX(-28px)}
+  .orb-col.r .orb:nth-child(2){transform:translateX(28px)}
+  .orb{position:relative;display:flex;align-items:center;gap:12px;width:min(100%,280px);min-height:72px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);color:#fff;transition:background-color .25s,border-color .25s,box-shadow .25s}
+  .orb b{display:block;font-size:15.5px;font-weight:600;line-height:1.25}
+  .orb small{display:block;font-size:12.5px;color:var(--on-ink-muted);line-height:1.35}
+  .orb .ob{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .orb .ob .ico{width:19px;height:19px}
+  .orb::after{content:'';position:absolute;top:50%;width:56px;border-top:1.5px dashed rgba(255,255,255,.18);transition:border-color .25s}
+  .orb-col.l .orb::after{left:100%}.orb-col.r .orb::after{right:100%}
+  .orb-col .orb:nth-child(2)::after{width:84px}
+  .orb:hover,.orb.on{background:rgba(255,255,255,.12);border-color:rgba(79,184,204,.6);box-shadow:0 0 0 4px rgba(79,184,204,.12)}
+  .orb.on::after,.orb:hover::after{border-top-style:solid;border-color:var(--accent)}
+  .orb-phone{position:relative;height:516px}
+  .orb-phone::before{content:'';position:absolute;inset:-60px -90px;background:radial-gradient(circle,rgba(79,184,204,.28),transparent 62%);pointer-events:none}
+  .orb-phone .phone{position:relative;right:auto;top:auto;margin:0 auto;transform:scale(.9);transform-origin:top center}
+  .oscr{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
+  .oscr.on{opacity:1;transform:none}
+  .s-sub{font-size:11px;color:var(--on-ink-muted);margin-top:-8px}
+  .s-photo{height:120px;border-radius:15px;background:linear-gradient(135deg,#C9B79C,#A88F6E);display:flex;align-items:center;justify-content:center}
+  .s-photo .lb{width:150px;background:#FBFAF6;border-radius:6px;padding:10px;transform:rotate(-4deg);box-shadow:0 6px 14px rgba(0,0,0,.2);display:grid;gap:5px}
+  .s-photo .lb i{height:5px;border-radius:3px;background:#D4D9E1}.s-photo .lb i.w{width:60%}
+  .s-photo .lb span{font:700 9px var(--mono);color:var(--ink);background:rgba(79,184,204,.3);padding:2px 4px;border-radius:3px;justify-self:start}
+  .s-big{background:#fff;border-radius:15px;padding:14px;text-align:center;box-shadow:var(--shadow-card)}
+  .s-big small{display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .s-big b{font-size:30px;letter-spacing:5px;color:var(--primary)}
+  .s-qr{background:#fff;border-radius:15px;padding:18px;box-shadow:var(--shadow-card);display:flex;justify-content:center}
+  .s-qr svg{width:150px;height:150px}
+  .s-card.col{flex-direction:column;align-items:stretch;gap:7px}
+  .s-card .quorum{height:8px}
+  .s-vote{display:flex;gap:6px}.s-vote span{flex:1;text-align:center;font-size:10.5px;font-weight:700;padding:7px;border-radius:9px;border:1px solid var(--border);color:var(--muted)}
+  .s-vote .yes{background:var(--success);border-color:var(--success);color:#fff}
+  .s-msg{max-width:85%;font-size:11px;line-height:1.45;padding:8px 10px;border-radius:13px}
+  .s-msg.me{align-self:flex-end;background:var(--primary);color:#fff;border-bottom-right-radius:4px}
+  .s-msg.bot{align-self:flex-start;background:#fff;color:var(--text);box-shadow:var(--shadow-card);border-bottom-left-radius:4px}
+  .s-msg small{display:block;margin-top:4px;font-size:9px;font-weight:600;color:var(--accent-text)}
+  .s-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--primary);color:#fff;border-radius:13px;padding:12px;font-size:12px;font-weight:700}
+  .s-btn .ico{width:15px;height:15px}
+
   /* ── Hero paths ── */
   .hero-grid{padding-bottom:28px}
   .paths{position:relative;z-index:1;padding-bottom:56px}
@@ -657,6 +704,12 @@
     .nav-cta .btn-line{display:none}
   }
   @media (max-width:1080px){
+    .orbit{grid-template-columns:1fr 1fr;gap:14px}
+    .orb-phone{grid-column:1/-1;order:-1;height:500px;margin-bottom:12px}
+    .orb-phone .phone{transform:scale(.86);transform-origin:top center}
+    .orb-col{display:contents}
+    .orb,.orb-col .orb:nth-child(2),.orb-col.r .orb:nth-child(2){transform:none;width:100%}
+    .orb::after{display:none}
     .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px;text-align:center}
     .lead{margin-left:auto;margin-right:auto}
     .hero-actions,.hero-checks{justify-content:center}
@@ -720,6 +773,12 @@
     .seg button{flex:1;justify-content:center;padding:8px}
     .seg button .ico{display:none}
     .seg-center{width:100%}
+    .orb{min-height:60px;padding:10px;gap:10px}
+    .orb .ob{width:34px;height:34px}
+    .orb small{display:none}
+    .orb-phone{height:470px}
+    .orb-phone .phone{transform:scale(.8)}
+    .hero-c .hero-actions{margin-bottom:28px}
     .path{min-height:64px;padding:12px;gap:10px}
     .path .pb{width:34px;height:34px}
     .path .go{display:none}
@@ -825,110 +884,100 @@
 <main id="main">
 <!-- HERO -->
 <section class="hero on-ink" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <h1 class="reveal">Tu condominio, en orden. <em>De la caseta a la asamblea.</em></h1>
-      <p class="lead reveal d1">Paquetería, visitas con QR, amenidades, avisos, cuotas y asambleas en una sola app para residentes, guardias y administración, con un asistente de IA que responde con tu reglamento. Y funciona aunque no todos la descarguen.</p>
-      <div class="hero-actions reveal d2">
-        <a href="#precios" class="btn btn-primary">Calcula tu precio <svg class="ico"><use href="#i-arrow"/></svg></a>
-        <a href="#como" class="btn btn-line">Ver cómo funciona</a>
-      </div>
-      <div class="hero-checks reveal d3">
-        <span><svg class="ico"><use href="#i-check"/></svg>Listo el mismo día</span>
-        <span><svg class="ico"><use href="#i-check"/></svg>Sin equipo que instalar</span>
-        <span><svg class="ico"><use href="#i-check"/></svg>Paga solo las funciones que usas</span>
-      </div>
+  <div class="wrap hero-c">
+    <h1 class="reveal">Tu condominio, <em>en orden.</em></h1>
+    <p class="lead reveal d1">Caseta, residentes y administración en una sola app, con asistente de IA.</p>
+    <div class="hero-actions reveal d2">
+      <a href="#precios" class="btn btn-primary">Calcula tu precio <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#demo" class="btn btn-line">Pedir demo</a>
+    </div>
+  </div>
+
+  <nav class="wrap orbit reveal d2" id="orbit" aria-label="Explora UrbantIA">
+    <div class="orb-col l">
+      <a class="orb" href="#como" data-scr="paq"><span class="ob tone-blue"><svg class="ico"><use href="#i-package"/></svg></span><span><b>Paquetes</b><small>Foto y aviso al instante</small></span></a>
+      <a class="orb" href="#modulos" data-scr="vis" data-mod="caseta"><span class="ob tone-violet"><svg class="ico"><use href="#i-qr"/></svg></span><span><b>Visitas QR</b><small>Pases con horario</small></span></a>
+      <a class="orb" href="#modulos" data-scr="com" data-mod="comunidad"><span class="ob tone-cyan"><svg class="ico"><use href="#i-users"/></svg></span><span><b>Comunidad</b><small>Amenidades y asambleas</small></span></a>
     </div>
 
-    <div class="demo" role="img" aria-label="Animación: el guardia fotografía la etiqueta de un paquete, UrbantIA identifica Torre A 101 y el residente recibe el aviso con su código de retiro.">
-      <div aria-hidden="true">
-        <div class="phone">
-          <div class="island"></div>
-          <div class="screen">
-            <div class="s-hero">
-              <div class="s-eyebrow">Torre A · 101</div>
-              <div class="s-title">Hola, Miguel</div>
-              <div class="s-stats">
-                <div class="s-stat"><b>1</b><small>Por recoger</small></div>
-                <div class="s-stat"><b>2</b><small>Pases activos</small></div>
-                <div class="s-stat"><b>$0</b><small>Saldo</small></div>
-              </div>
-            </div>
+    <div class="orb-phone" aria-hidden="true">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="screen" id="orbScreen">
+          <div class="oscr on" data-s="home">
+            <div class="s-hero"><div class="s-eyebrow">Torre A · 101</div><div class="s-title">Hola, Miguel</div>
+              <div class="s-stats"><div class="s-stat"><b>1</b><small>Por recoger</small></div><div class="s-stat"><b>2</b><small>Pases</small></div><div class="s-stat"><b>$0</b><small>Saldo</small></div></div></div>
             <div class="s-body">
-              <div class="s-card new-card">
-                <div class="s-bub tone-blue"><svg class="ico"><use href="#i-package"/></svg></div>
-                <div><div class="t">Amazon</div><div class="m">Llegó hoy · 10:42</div></div>
-                <div class="s-code"><small>Código</small><b>971801</b></div>
-              </div>
-              <div class="s-card">
-                <div class="s-bub tone-violet"><svg class="ico"><use href="#i-vote"/></svg></div>
-                <div><div class="t">Asamblea ordinaria</div><div class="m">3 puntos por votar</div></div>
-                <span class="s-chip" style="background:var(--success-l);color:#0B6B36">Abierta</span>
-              </div>
-              <div class="s-card">
-                <div class="s-bub tone-cyan"><svg class="ico"><use href="#i-calendar"/></svg></div>
-                <div><div class="t">Asador</div><div class="m">Sábado · 14:00</div></div>
-                <span class="s-chip" style="background:var(--primary-l);color:var(--primary)">Reservado</span>
-              </div>
+              <div class="s-card"><div class="s-bub tone-blue"><svg class="ico"><use href="#i-package"/></svg></div><div><div class="t">Amazon</div><div class="m">Llegó hoy · 10:42</div></div><span class="s-chip" style="background:var(--primary-l);color:var(--primary)">En caseta</span></div>
+              <div class="s-card"><div class="s-bub tone-violet"><svg class="ico"><use href="#i-vote"/></svg></div><div><div class="t">Asamblea ordinaria</div><div class="m">3 puntos por votar</div></div></div>
+              <div class="s-card"><div class="s-bub tone-cyan"><svg class="ico"><use href="#i-calendar"/></svg></div><div><div class="t">Asador</div><div class="m">Sábado · 14:00</div></div></div>
             </div>
-            <div class="s-tab">
-              <span class="on"><svg class="ico"><use href="#i-home"/></svg>Inicio</span>
-              <span><svg class="ico"><use href="#i-package"/></svg>Paquetes</span>
-              <span><svg class="ico"><use href="#i-qr"/></svg>Visitas</span>
-              <span><svg class="ico"><use href="#i-calendar"/></svg>Reservar</span>
+            <div class="s-tab"><span class="on"><svg class="ico"><use href="#i-home"/></svg>Inicio</span><span><svg class="ico"><use href="#i-package"/></svg>Paquetes</span><span><svg class="ico"><use href="#i-qr"/></svg>Visitas</span><span><svg class="ico"><use href="#i-sparkle"/></svg>Asistente</span></div>
+          </div>
+
+          <div class="oscr" data-s="paq">
+            <div class="s-hero"><div class="s-eyebrow">Paquetes</div><div class="s-title">Llegó tu paquete</div></div>
+            <div class="s-body">
+              <div class="s-photo"><div class="lb"><i></i><i></i><i class="w"></i><span>TORRE A · 101</span></div></div>
+              <div class="s-card"><div class="s-bub tone-blue"><svg class="ico"><use href="#i-package"/></svg></div><div><div class="t">Amazon</div><div class="m">En caseta · 10:42</div></div></div>
+              <div class="s-big"><small>Código de retiro</small><b class="num">971801</b></div>
+            </div>
+          </div>
+
+          <div class="oscr" data-s="vis">
+            <div class="s-hero"><div class="s-eyebrow">Visitas</div><div class="s-title">Pase para Carmen</div></div>
+            <div class="s-body">
+              <div class="s-qr"><svg viewBox="0 0 25 25" id="qrSvg" shape-rendering="crispEdges"></svg></div>
+              <div class="s-card"><div class="s-bub tone-violet"><svg class="ico"><use href="#i-clock"/></svg></div><div><div class="t">Hoy · 18:00 a 22:00</div><div class="m">Una entrada</div></div><span class="s-chip" style="background:var(--success-l);color:#0B6B36">Activo</span></div>
+            </div>
+          </div>
+
+          <div class="oscr" data-s="com">
+            <div class="s-hero"><div class="s-eyebrow">Comunidad</div><div class="s-title">Asamblea en vivo</div></div>
+            <div class="s-body">
+              <div class="s-card col"><div class="t">Quórum por indiviso</div><div class="quorum"><i style="width:68%"></i></div><div class="m">68.4% presente · se requiere 51%</div></div>
+              <div class="s-card col"><div class="t">Impermeabilización</div><div class="s-vote"><span class="yes">A favor</span><span>En contra</span></div></div>
+              <div class="s-card"><div class="s-bub tone-cyan"><svg class="ico"><use href="#i-calendar"/></svg></div><div><div class="t">Asador 2</div><div class="m">Sábado · 14:00</div></div><span class="s-chip" style="background:var(--primary-l);color:var(--primary)">Reservado</span></div>
+            </div>
+          </div>
+
+          <div class="oscr" data-s="ia">
+            <div class="s-hero"><div class="s-eyebrow">Asistente</div><div class="s-title">Pregúntame</div></div>
+            <div class="s-body">
+              <div class="s-msg me">¿Hasta qué hora abre la alberca?</div>
+              <div class="s-msg bot">De <b>7:00 a 21:00</b>, con hasta 4 invitados.<small>Reglamento · art. 18</small></div>
+              <div class="s-msg me">Apártame el asador el sábado</div>
+              <div class="s-msg bot">Listo para confirmar: <b>Asador 2, sábado 14:00</b>.</div>
+            </div>
+          </div>
+
+          <div class="oscr" data-s="adm">
+            <div class="s-hero"><div class="s-eyebrow">Administración</div><div class="s-title">Buenos días, Laura</div>
+              <div class="s-stats"><div class="s-stat"><b>87%</b><small>Cobranza</small></div><div class="s-stat"><b>4</b><small>Por revisar</small></div><div class="s-stat"><b>5</b><small>Incidencias</small></div></div></div>
+            <div class="s-body">
+              <div class="s-card"><div class="s-bub tone-amber"><svg class="ico"><use href="#i-upload"/></svg></div><div><div class="t">Comprobantes</div><div class="m">4 · $7,400.00</div></div><span class="s-chip" style="background:var(--warning-l);color:var(--warning)">Revisar</span></div>
+              <div class="s-card"><div class="s-bub tone-red"><svg class="ico"><use href="#i-alert"/></svg></div><div><div class="t">Fuga en Torre B</div><div class="m">Hace 6 días</div></div><span class="s-chip" style="background:var(--error-l);color:var(--error)">Abierta</span></div>
+            </div>
+          </div>
+
+          <div class="oscr" data-s="fin">
+            <div class="s-hero"><div class="s-eyebrow">Estado de cuenta</div><div class="s-title num">$1,850.00</div><div class="s-sub">Diciembre · vence el día 10</div></div>
+            <div class="s-body">
+              <div class="s-btn"><svg class="ico"><use href="#i-upload"/></svg>Subir comprobante</div>
+              <div class="s-card"><div class="s-bub tone-green"><svg class="ico"><use href="#i-check"/></svg></div><div><div class="t">Noviembre</div><div class="m">$1,850.00</div></div><span class="s-chip" style="background:var(--success-l);color:#0B6B36">Pagado</span></div>
+              <div class="s-card"><div class="s-bub tone-green"><svg class="ico"><use href="#i-check"/></svg></div><div><div class="t">Octubre</div><div class="m">$1,850.00</div></div><span class="s-chip" style="background:var(--success-l);color:#0B6B36">Pagado</span></div>
             </div>
           </div>
         </div>
-        <div class="label">
-          <div class="beam"></div>
-          <div class="carrier">amazon <small>PRIME · 1/1</small></div>
-          <div class="k">Destinatario</div>
-          <div class="v"><span class="hit"></span>MIGUEL ORTEGA</div>
-          <div class="k">Domicilio</div>
-          <div class="v"><span class="hit h2"></span>TORRE A · DEPTO 101</div>
-          <div class="k">Av. Insurgentes Sur 1458, CDMX 03230</div>
-          <div class="bars"></div>
-          <div class="trk">TBA 3049 1186 2205</div>
-        </div>
-        <div class="read"><svg class="ico"><use href="#i-scan"/></svg><b>Torre A · 101</b><span>Miguel Ortega</span></div>
-        <div class="push">
-          <div class="s-bub tone-blue"><svg class="ico"><use href="#i-package"/></svg></div>
-          <div><b>Llegó tu paquete</b><small>Amazon · código <span class="num">971801</span></small></div>
-        </div>
       </div>
     </div>
-  </div>
 
-  <nav class="wrap paths reveal d3" aria-label="Ve directo a lo que buscas">
-    <p class="paths-h">¿Qué buscas?</p>
-    <div class="paths-grid">
-      <a class="path" href="#como"><span class="pb"><svg class="ico"><use href="#i-package"/></svg></span><span><b>Paquetes y visitas</b><small>Cómo trabaja la caseta</small></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
-      <a class="path" href="#ia"><span class="pb"><svg class="ico"><use href="#i-sparkle"/></svg></span><span><b>Asistente con IA</b><small>Responde con tu reglamento</small></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
-      <a class="path" href="#admin"><span class="pb"><svg class="ico"><use href="#i-monitor"/></svg></span><span><b>App de administración</b><small>Cobranza y avisos en tu celular</small></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
-      <a class="path hot" href="#precios"><span class="pb"><svg class="ico"><use href="#i-dollar"/></svg></span><span><b>Precio de mi edificio</b><small>Cotiza en 30 segundos</small></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
+    <div class="orb-col r">
+      <a class="orb" href="#ia" data-scr="ia"><span class="ob tone-cyan"><svg class="ico"><use href="#i-sparkle"/></svg></span><span><b>Asistente IA</b><small>Responde con tu reglamento</small></span></a>
+      <a class="orb" href="#admin" data-scr="adm"><span class="ob tone-amber"><svg class="ico"><use href="#i-monitor"/></svg></span><span><b>Administración</b><small>Cobranza en tu celular</small></span></a>
+      <a class="orb" href="#modulos" data-scr="fin" data-mod="finanzas"><span class="ob tone-green"><svg class="ico"><use href="#i-dollar"/></svg></span><span><b>Cuotas y pagos</b><small>Estado de cuenta por depto</small></span></a>
     </div>
   </nav>
-
-  <div class="swap" aria-label="Lo que UrbantIA reemplaza">
-    <div class="swap-track">
-      <span class="swap-item"><s>Libreta de paquetes</s><svg class="ico"><use href="#i-arrow"/></svg><b>Foto y aviso al instante</b></span>
-      <span class="swap-item"><s>Grupo de WhatsApp del edificio</s><svg class="ico"><use href="#i-arrow"/></svg><b>Avisos oficiales</b></span>
-      <span class="swap-item"><s>Excel de cuotas</s><svg class="ico"><use href="#i-arrow"/></svg><b>Estado de cuenta por depto</b></span>
-      <span class="swap-item"><s>Pizarrón de reservas</s><svg class="ico"><use href="#i-arrow"/></svg><b>Amenidades sin dobles reservas</b></span>
-      <span class="swap-item"><s>Hoja de firmas</s><svg class="ico"><use href="#i-arrow"/></svg><b>Asambleas con quórum en vivo</b></span>
-      <span class="swap-item"><s>Visitas anotadas a mano</s><svg class="ico"><use href="#i-arrow"/></svg><b>Pases QR</b></span>
-      <span class="swap-item"><s>Las mismas preguntas por WhatsApp</s><svg class="ico"><use href="#i-arrow"/></svg><b>Asistente que responde con el reglamento</b></span>
-      <span class="swap-item"><s>Revisar la cobranza en la oficina</s><svg class="ico"><use href="#i-arrow"/></svg><b>Cobranza en tu celular</b></span>
-      <span class="swap-item" aria-hidden="true"><s>Libreta de paquetes</s><svg class="ico"><use href="#i-arrow"/></svg><b>Foto y aviso al instante</b></span>
-      <span class="swap-item" aria-hidden="true"><s>Grupo de WhatsApp del edificio</s><svg class="ico"><use href="#i-arrow"/></svg><b>Avisos oficiales</b></span>
-      <span class="swap-item" aria-hidden="true"><s>Excel de cuotas</s><svg class="ico"><use href="#i-arrow"/></svg><b>Estado de cuenta por depto</b></span>
-      <span class="swap-item" aria-hidden="true"><s>Pizarrón de reservas</s><svg class="ico"><use href="#i-arrow"/></svg><b>Amenidades sin dobles reservas</b></span>
-      <span class="swap-item" aria-hidden="true"><s>Hoja de firmas</s><svg class="ico"><use href="#i-arrow"/></svg><b>Asambleas con quórum en vivo</b></span>
-      <span class="swap-item" aria-hidden="true"><s>Visitas anotadas a mano</s><svg class="ico"><use href="#i-arrow"/></svg><b>Pases QR</b></span>
-      <span class="swap-item" aria-hidden="true"><s>Las mismas preguntas por WhatsApp</s><svg class="ico"><use href="#i-arrow"/></svg><b>Asistente que responde con el reglamento</b></span>
-      <span class="swap-item" aria-hidden="true"><s>Revisar la cobranza en la oficina</s><svg class="ico"><use href="#i-arrow"/></svg><b>Cobranza en tu celular</b></span>
-    </div>
-  </div>
 </section>
 
 <!-- STORY: one package, scroll-driven -->
@@ -936,30 +985,30 @@
   <div class="wrap">
     <div class="head">
       <h2>Sigue un paquete de la caseta a la puerta</h2>
-      <p>Desliza hacia abajo. Así llega, se registra, se avisa y se entrega un paquete con UrbantIA.</p>
+      <p>Desliza para verlo.</p>
     </div>
     <div class="story-grid">
       <ol class="steps-list">
         <li class="st on" data-step="1">
           <span class="n">PASO 1 · CASETA</span>
           <h3>El guardia toma una foto de la etiqueta</h3>
-          <p>Nada que teclear. Apunta a la guía y listo, aunque la letra sea pequeña o la etiqueta venga arrugada.</p>
+          <p>Nada que teclear: apunta a la guía y listo.</p>
           <div class="chips"><span>DHL</span><span>Estafeta</span><span>FedEx</span><span>Amazon</span><span>Mercado Libre</span></div>
         </li>
         <li class="st" data-step="2">
           <span class="n">PASO 2 · LECTURA</span>
           <h3>UrbantIA lee el nombre y el departamento</h3>
-          <p>Encuentra al residente correcto, también a familiares y roomies registrados en el hogar. Si algo no cuadra, el guardia lo confirma con un toque.</p>
+          <p>Encuentra al residente correcto, incluso a sus familiares.</p>
         </li>
         <li class="st" data-step="3">
           <span class="n">PASO 3 · AVISO</span>
           <h3>El residente recibe su aviso al instante</h3>
-          <p>Con un código privado de retiro. Quien no tiene la app aparece en la lista de caseta para avisarle por interfón.</p>
+          <p>Con un código privado de retiro.</p>
         </li>
         <li class="st" data-step="4">
           <span class="n">PASO 4 · ENTREGA</span>
           <h3>Se entrega con código, o con firma e identificación</h3>
-          <p>Cada movimiento queda con hora y responsable. Si nadie lo recoge, UrbantIA manda recordatorios por su cuenta.</p>
+          <p>Cada entrega queda con hora y responsable.</p>
         </li>
       </ol>
 
@@ -1039,7 +1088,6 @@
   <div class="wrap">
     <div class="head reveal">
       <h2>Arma tu plan función por función</h2>
-      <p>Cada módulo activa funciones en las cuentas de residentes, caseta y administración. Tus residentes siempre usan una sola app.</p>
     </div>
     <div class="mx">
       <div class="mx-tabs" role="tablist" aria-label="Módulos">
@@ -1156,14 +1204,13 @@
       <div class="head reveal">
         <span class="eyebrow"><svg class="ico"><use href="#i-sparkle"/></svg>Asistente con IA</span>
         <h2>Un asistente que conoce tu edificio</h2>
-        <p>Los vecinos dejan de preguntarte lo mismo por WhatsApp, y tú sabes en segundos quién debe, qué falta revisar y qué sigue abierto. Responde con tu reglamento y con los datos reales del condominio.</p>
+        <p>Responde con tu reglamento y con los datos reales del condominio.</p>
       </div>
       <ul class="ai-trust">
-        <li class="reveal"><span class="bub"><svg class="ico"><use href="#i-file"/></svg></span><div><b>Responde con tus documentos</b><span>Reglamento, preguntas frecuentes y horarios que tú cargas. Dice de dónde sale cada respuesta.</span></div></li>
-        <li class="reveal d1"><span class="bub"><svg class="ico"><use href="#i-check"/></svg></span><div><b>No inventa datos</b><span>Revisa cifras, horarios y montos contra la fuente antes de contestar. Si no lo sabe, lo dice.</span></div></li>
-        <li class="reveal d2"><span class="bub"><svg class="ico"><use href="#i-lock"/></svg></span><div><b>Cada quien ve lo suyo</b><span>Un residente solo consulta su departamento. Nunca muestra datos de otros vecinos ni de otros condominios.</span></div></li>
-        <li class="reveal d3"><span class="bub"><svg class="ico"><use href="#i-usercheck"/></svg></span><div><b>Nada pasa sin confirmación</b><span>Prepara reservas, pases, reportes o avisos, y solo se ejecutan cuando la persona toca Confirmar.</span></div></li>
-        <li class="reveal d3"><span class="bub"><svg class="ico"><use href="#i-message"/></svg></span><div><b>Te dice qué falta documentar</b><span>Las preguntas que no pudo responder llegan a tu panel para que completes el reglamento o las preguntas frecuentes.</span></div></li>
+        <li class="reveal"><span class="bub"><svg class="ico"><use href="#i-file"/></svg></span><div><b>Responde con tus documentos</b><span>Y dice de dónde sale cada respuesta.</span></div></li>
+        <li class="reveal d1"><span class="bub"><svg class="ico"><use href="#i-check"/></svg></span><div><b>No inventa datos</b><span>Si no lo sabe, lo dice.</span></div></li>
+        <li class="reveal d2"><span class="bub"><svg class="ico"><use href="#i-lock"/></svg></span><div><b>Cada quien ve lo suyo</b><span>Nunca muestra datos de otros vecinos.</span></div></li>
+        <li class="reveal d3"><span class="bub"><svg class="ico"><use href="#i-usercheck"/></svg></span><div><b>Nada pasa sin confirmación</b><span>Reservas, pases y avisos esperan tu «Confirmar».</span></div></li>
       </ul>
 
     <div class="chat reveal d1">
@@ -1234,19 +1281,16 @@
     <div>
       <div class="head reveal" style="margin-bottom:30px">
         <h2>La administración, en tu celular y en tu escritorio</h2>
-        <p>Una app para el día a día y un panel web para configurar y ver los reportes completos. Los mismos datos, al momento, para el administrador y la mesa directiva.</p>
+        <p>App para el día a día, panel web para todo lo demás.</p>
       </div>
       <ul class="feat adm-feat reveal d1">
-        <li><svg class="ico"><use href="#i-bar"/></svg><div><b>Cobranza al momento</b><span>Porcentaje cobrado del mes, adeudos por departamento y pagos registrados desde la app.</span></div></li>
-        <li><svg class="ico"><use href="#i-upload"/></svg><div><b>Aprueba comprobantes</b><span>Revisa la transferencia y apruébala, o recházala con una nota, desde donde estés.</span></div></li>
-        <li><svg class="ico"><use href="#i-alert"/></svg><div><b>Incidencias con seguimiento</b><span>Cambia el estado y el residente ve el avance en su app.</span></div></li>
-        <li><svg class="ico"><use href="#i-bell"/></svg><div><b>Avisos en un minuto</b><span>Publica desde el celular. Quien no usa la app lo recibe impreso, con acuse.</span></div></li>
-        <li><svg class="ico"><use href="#i-download"/></svg><div><b>Exporta tus finanzas</b><span>Cargos, pagos y saldos en un archivo que abre en Excel, Numbers o Google Sheets.</span></div></li>
-        <li><svg class="ico"><use href="#i-layers"/></svg><div><b>Varios condominios, una cuenta</b><span>Cambia de edificio sin cerrar sesión. Ideal para administradoras con cartera.</span></div></li>
-        <li><svg class="ico"><use href="#i-shield"/></svg><div><b>Modo caseta</b><span>La misma app puede cubrir la caseta para recibir paquetes y visitas.</span></div></li>
-        <li><svg class="ico"><use href="#i-sparkle"/></svg><div><b>Asistente incluido en la app</b><span>Pregúntale quién debe o qué está abierto, y te prepara avisos listos para publicar.</span></div></li>
+        <li><svg class="ico"><use href="#i-bar"/></svg><div><b>Cobranza al momento</b><span>Lo cobrado y lo que se debe, al momento.</span></div></li>
+        <li><svg class="ico"><use href="#i-upload"/></svg><div><b>Aprueba comprobantes</b><span>Desde donde estés.</span></div></li>
+        <li><svg class="ico"><use href="#i-alert"/></svg><div><b>Incidencias con seguimiento</b><span>El residente ve el avance.</span></div></li>
+        <li><svg class="ico"><use href="#i-bell"/></svg><div><b>Avisos en un minuto</b><span>Y en papel con acuse para quien no usa la app.</span></div></li>
+        <li><svg class="ico"><use href="#i-download"/></svg><div><b>Exporta tus finanzas</b><span>A Excel o Google Sheets.</span></div></li>
+        <li><svg class="ico"><use href="#i-layers"/></svg><div><b>Varios condominios, una cuenta</b><span>Cambia de edificio sin cerrar sesión.</span></div></li>
       </ul>
-      <p class="adm-note reveal d2"><svg class="ico"><use href="#i-monitor"/></svg><span><b>En el panel web:</b> alta de residentes, torres, cuotas, amenidades, asambleas, reglamento y reportes completos, desde cualquier navegador.</span></p>
     </div>
   </div>
 </section>
@@ -1256,7 +1300,7 @@
   <div class="wrap">
     <div class="head center reveal" style="margin-bottom:32px">
       <h2>Hecho para el edificio real</h2>
-      <p>Los dos problemas de toda caseta, resueltos. Pruébalos aquí mismo.</p>
+      <p>Pruébalo aquí mismo.</p>
     </div>
     <div class="seg seg-center reveal" role="tablist" aria-label="Casos de la caseta">
       <button role="tab" id="e-sin" aria-selected="true" aria-controls="sin-app"><svg class="ico"><use href="#i-phone"/></svg>Vecinos sin app</button>
@@ -1267,12 +1311,12 @@
     <div>
       <div class="head reveal" style="margin-bottom:30px">
         <h3 class="h-sub">Funciona aunque no todos descarguen la app</h3>
-        <p>Siempre habrá vecinos sin smartphone, sin internet o que no quieren otra app. UrbantIA está hecho para el edificio real.</p>
+        <p>Siempre habrá vecinos sin smartphone. La caseta los atiende igual.</p>
       </div>
       <div class="diff-list">
-        <div class="diff-item reveal"><div class="bub tone-blue"><svg class="ico"><use href="#i-phone"/></svg></div><div><h3>Avisos por interfón y en persona</h3><p>La caseta ve quién no tiene la app y a quién falta avisar. Cada aviso queda registrado.</p></div></div>
-        <div class="diff-item reveal d1"><div class="bub tone-cyan"><svg class="ico"><use href="#i-printer"/></svg></div><div><h3>Avisos impresos con acuse</h3><p>Avisos y convocatorias con tabla de firma de recibido.</p></div></div>
-        <div class="diff-item reveal d2"><div class="bub tone-violet"><svg class="ico"><use href="#i-shield"/></svg></div><div><h3>Un teléfono de caseta para todos los turnos</h3><p>Cada guardia elige su nombre al iniciar turno. Sabes quién recibió, entregó o dio acceso.</p></div></div>
+        <div class="diff-item reveal"><div class="bub tone-blue"><svg class="ico"><use href="#i-phone"/></svg></div><div><h3>Avisos por interfón y en persona</h3><p>Cada aviso queda registrado.</p></div></div>
+        <div class="diff-item reveal d1"><div class="bub tone-cyan"><svg class="ico"><use href="#i-printer"/></svg></div><div><h3>Avisos impresos con acuse</h3><p>Con firma de recibido.</p></div></div>
+        <div class="diff-item reveal d2"><div class="bub tone-violet"><svg class="ico"><use href="#i-shield"/></svg></div><div><h3>Un teléfono de caseta para todos los turnos</h3><p>Sabes quién recibió, entregó o dio acceso.</p></div></div>
       </div>
     </div>
 
@@ -1310,7 +1354,7 @@
 <div class="forgot">
     <div class="head reveal" style="margin:0">
       <h3 class="h-sub">Ningún paquete se queda olvidado en caseta</h3>
-      <p>UrbantIA insiste por ti: recordatorios automáticos, alerta a administración a los 15 días y devolución ordenada a los 30. Arrastra los días para verlo.</p>
+      <p>Recordatorios automáticos, alerta a los 15 días y devolución a los 30. Arrastra los días.</p>
       <button class="play" id="playDays"><svg class="ico"><use href="#i-play"/></svg>Reproducir los 30 días</button>
     </div>
     <div class="scrub reveal d1">
@@ -1344,14 +1388,14 @@
   <div class="wrap">
     <div class="head reveal">
       <h2>Tu edificio funcionando en un día</h2>
-      <p>Sin obras, sin equipo especial y con acompañamiento en el arranque.</p>
+      <p>Sin obras ni equipo especial.</p>
     </div>
     <div class="start" id="start" role="list">
       <span class="line" aria-hidden="true"></span>
-      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-database"/></svg></div><h3>Cargamos tu padrón</h3><p>Torres, departamentos y residentes desde un archivo, con indivisos. Y tu reglamento, para que el asistente lo conozca.</p></div>
-      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-smartphone"/></svg></div><h3>La caseta se instala</h3><p>Un teléfono o tablet con la app de guardia. Los turnos se dan de alta en el panel.</p></div>
-      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-users"/></svg></div><h3>Los residentes entran</h3><p>Reciben su acceso y agregan a quienes viven con ellos. Quien no quiera app, sigue atendido.</p></div>
-      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-monitor"/></svg></div><h3>Administras desde la web y el celular</h3><p>Panel web y app de administración con todo el edificio: paquetes, visitas, cuotas, avisos y asambleas.</p></div>
+      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-database"/></svg></div><h3>Cargamos tu padrón</h3><p>Desde un archivo, con tu reglamento.</p></div>
+      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-smartphone"/></svg></div><h3>La caseta se instala</h3><p>Un teléfono o tablet basta.</p></div>
+      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-users"/></svg></div><h3>Los residentes entran</h3><p>Y agregan a quienes viven con ellos.</p></div>
+      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-monitor"/></svg></div><h3>Administras desde la web y el celular</h3><p>Todo el edificio en un solo lugar.</p></div>
     </div>
   </div>
 </section>
@@ -1361,7 +1405,7 @@
   <div class="wrap">
     <div class="head center reveal">
       <h2>Calcula tu precio en segundos</h2>
-      <p>Cada tipo de cuenta tiene sus funciones. Elige las que necesitas en residentes, caseta y administración, pon cuántas cuentas quieres y ve el precio exacto.</p>
+      <p>Elige funciones por tipo de cuenta y ve el precio exacto.</p>
     </div>
     <div class="calc">
       <div class="calc-in reveal">
@@ -1458,13 +1502,9 @@
       <div class="qa"><h3><button aria-expanded="false" aria-controls="a1" id="q1">¿Cómo se cobra?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a1" role="region" aria-labelledby="q1"><div><p>Por tipo de cuenta, solo por las funciones que actives. Residentes: por departamento al mes, de $2 a $3 por función o $14 con todas (mínimo 40 departamentos). Caseta: por teléfono o tablet de acceso, recepción de paquetes $199 y control de visitas $149, o $299 las dos. Administración: desde $149 con panel web y app, o $349 con finanzas, asambleas y asistente; cada administrador adicional cuesta $99 con las mismas funciones. Precios más IVA. En la calculadora ves el total exacto.</p></div></div></div>
       <div class="qa"><h3><button aria-expanded="false" aria-controls="a2" id="q2">¿Puedo empezar solo con la caseta?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a2" role="region" aria-labelledby="q2"><div><p>Sí. Muchos condominios empiezan con Caseta y conservan su sistema actual de cuotas. Puedes sumar Comunidad o Finanzas cuando quieras, sin cambiar de app.</p></div></div></div>
       <div class="qa"><h3><button aria-expanded="false" aria-controls="a3" id="q3">¿Qué pasa con los vecinos que no quieren descargar la app?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a3" role="region" aria-labelledby="q3"><div><p>Siguen recibiendo sus paquetes y visitas. La caseta ve quién no tiene la app, les avisa por interfón o en persona y queda registrado. Pueden autorizar visitas por teléfono y la administración imprime avisos con acuse de recibo.</p></div></div></div>
-      <div class="qa"><h3><button aria-expanded="false" aria-controls="a4" id="q4">¿Necesito instalar equipo en la caseta?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a4" role="region" aria-labelledby="q4"><div><p>No. Basta un teléfono o tablet con la app de guardia; todos los turnos pueden compartirlo. La administración usa el panel desde cualquier navegador o la app de administración en su celular.</p></div></div></div>
-      <div class="qa"><h3><button aria-expanded="false" aria-controls="a5" id="q5">¿Qué pasa si se cae el internet en la caseta?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a5" role="region" aria-labelledby="q5"><div><p>La app sigue funcionando: los paquetes registrados y las entregas con firma se guardan en el teléfono y se envían solos cuando vuelve la conexión.</p></div></div></div>
-      <div class="qa"><h3><button aria-expanded="false" aria-controls="a6" id="q6">¿Las votaciones de asamblea son válidas?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a6" role="region" aria-labelledby="q6"><div><p>UrbantIA calcula el voto por indiviso, el quórum y la mayoría simple o calificada, y genera el acta. Se puede votar desde la app o registrar votos presenciales. Valida con tu administración los requisitos de tu reglamento.</p></div></div></div>
             <div class="qa"><h3><button aria-expanded="false" aria-controls="a8" id="q8">¿Qué hace el asistente con IA y de dónde saca sus respuestas?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a8" role="region" aria-labelledby="q8"><div><p>Es un chat dentro de la app de residentes y de la app de administración. Responde con los documentos que tú cargas (reglamento, preguntas frecuentes y horarios) y con los datos del condominio: paquetes, saldos, reservas o incidencias. Antes de contestar revisa que cifras, horarios y montos coincidan con la fuente. Si algo no está en tus documentos, lo dice en lugar de inventarlo y te deja la pregunta en el panel para que la agregues.</p></div></div></div>
       <div class="qa"><h3><button aria-expanded="false" aria-controls="a9" id="q9">¿Un vecino puede ver adeudos o datos de otros departamentos?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a9" role="region" aria-labelledby="q9"><div><p>No. Cada residente solo consulta lo de su departamento, con o sin asistente. Los adeudos y datos de otros departamentos solo los ve la administración, y cada condominio está separado de los demás. El asistente tampoco hace nada por su cuenta: reservas, pases, reportes o avisos se ejecutan solo cuando la persona toca Confirmar.</p></div></div></div>
       <div class="qa"><h3><button aria-expanded="false" aria-controls="a10" id="q10">¿La administración tiene app o solo panel web?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a10" role="region" aria-labelledby="q10"><div><p>Las dos. La app de administración sirve para el día a día: cobranza, comprobantes, pagos, incidencias, avisos y exportar finanzas a Excel. El panel web es para configurar el edificio, dar de alta residentes y ver los reportes completos. Si administras varios condominios, cambias entre ellos con la misma cuenta.</p></div></div></div>
-      <div class="qa"><h3><button aria-expanded="false" aria-controls="a7" id="q7">¿Cuánto tarda en estar funcionando?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a7" role="region" aria-labelledby="q7"><div><p>Normalmente el mismo día: cargamos tu padrón, damos de alta la caseta y los turnos, y te acompañamos en el arranque.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -1594,11 +1634,39 @@
   const openCase = () => { const t = { '#sin-app': '#e-sin', '#olvidados': '#e-olv' }[location.hash]; if (t) { $(t).click(); $('#edificio').scrollIntoView(); } };
   openCase(); addEventListener('hashchange', openCase);
 
+  /* Hero orbit */
+  const orbit = $('#orbit');
+  if (orbit) {
+    const orbs = $$('.orb', orbit), scrs = $$('.oscr', orbit);
+    const show = (k) => { scrs.forEach(x => x.classList.toggle('on', x.dataset.s === k)); orbs.forEach(o => o.classList.toggle('on', o.dataset.scr === k)); };
+    // QR pattern for the visit pass
+    const qr = $('#qrSvg'); let seed = 7, cells = '';
+    const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#0B2545"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#0B2545"/>`;
+    for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) {
+      const inF = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+      if (!inF && rnd() > .52) cells += `<rect x="${x}" y="${y}" width="1" height="1" fill="#0B2545"/>`;
+    }
+    qr.innerHTML = cells + finder(0, 0) + finder(18, 0) + finder(0, 18);
+    const order = orbs.map(o => o.dataset.scr);
+    let i = -1, timer = null, paused = false;
+    const tick = () => { if (paused) return; i = (i + 1) % order.length; show(order[i]); };
+    const start = () => { if (reduce || timer) return; timer = setInterval(tick, 2800); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    new IntersectionObserver(([e]) => e.isIntersecting ? start() : stop()).observe(orbit);
+    orbs.forEach(o => {
+      const enter = () => { paused = true; i = order.indexOf(o.dataset.scr); show(o.dataset.scr); };
+      o.addEventListener('mouseenter', enter); o.addEventListener('focus', enter);
+      o.addEventListener('mouseleave', () => { paused = false; }); o.addEventListener('blur', () => { paused = false; });
+      o.addEventListener('click', () => { const m = o.dataset.mod; if (m) { const t = $('#t-' + m); t && t.click(); } });
+    });
+  }
+
   /* Mobile dock: visible after the hero, hidden while pricing or the final CTA are on screen */
   const dock = $('#dock');
   let pastHero = false, ctaVisible = new Set();
   const paintDock = () => { const on = pastHero && !ctaVisible.size; dock.classList.toggle('on', on); document.body.classList.toggle('dock-on', on); };
-  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; paintDock(); }, { threshold: 0 }).observe($('#top'));
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; paintDock(); }, { threshold: 0 }).observe($('#orbit'));
   const ctaIO = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? ctaVisible.add(e.target) : ctaVisible.delete(e.target)); paintDock(); });
   ['#precios', '#demo', 'footer'].forEach(sel => ctaIO.observe($(sel)));
 
