@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>UrbantIA — Gestión inteligente de condominios y edificios</title>
-<meta name="description" content="Paquetería, visitas con QR, amenidades, avisos, cuotas y asambleas en una sola app para residentes, caseta y administración. Elige los módulos que necesitas y calcula tu precio al momento." />
+<meta name="description" content="Paquetería, visitas con QR, amenidades, avisos, cuotas y asambleas en una sola app para residentes, caseta y administración, con un asistente de IA que responde con tu reglamento. App y panel web para la administración. Calcula tu precio al momento." />
 <meta name="theme-color" content="#0B2545" />
 <meta property="og:title" content="UrbantIA — Tu condominio, en orden" />
-<meta property="og:description" content="Elige tus módulos y calcula tu precio: desde $12 por departamento al mes." />
+<meta property="og:description" content="Caseta, comunidad, finanzas y un asistente con IA para tu condominio. Desde $12 por departamento al mes." />
 <link rel="canonical" href="https://ferrusca08.github.io/packtrack-landing/" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="UrbantIA: Tu condominio, en orden. Desde $12 por depto al mes." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="UrbantIA — Tu condominio, en orden" />
-<meta name="twitter:description" content="Elige tus módulos y calcula tu precio: desde $12 por departamento al mes." />
+<meta name="twitter:description" content="Caseta, comunidad, finanzas y un asistente con IA para tu condominio. Desde $12 por departamento al mes." />
 <meta name="twitter:image" content="https://ferrusca08.github.io/packtrack-landing/assets/og.png" />
 <script type="application/ld+json">
 {
@@ -32,7 +32,7 @@
   "inLanguage": "es-MX",
   "url": "https://ferrusca08.github.io/packtrack-landing/",
   "image": "https://ferrusca08.github.io/packtrack-landing/assets/og.png",
-  "description": "App para condominios y edificios: paquetería con lectura de guías, visitas con QR, amenidades, avisos, cuotas y asambleas para residentes, caseta y administración.",
+  "description": "App para condominios y edificios: paquetería con lectura de guías, visitas con QR, amenidades, avisos, cuotas y asambleas para residentes, caseta y administración, con asistente de IA y app móvil para la administración.",
   "offers": {
     "@type": "AggregateOffer",
     "priceCurrency": "MXN",
@@ -110,7 +110,7 @@
   .scrolled .brand{color:var(--ink)}
   .scrolled .brand .ia{color:var(--accent-text)}
   .nav-links{display:flex;gap:6px}
-  .nav-links a{font-weight:500;font-size:15px;color:rgba(255,255,255,.82);padding:8px 12px;border-radius:999px;transition:color .2s,background-color .2s}
+  .nav-links a{white-space:nowrap;font-weight:500;font-size:15px;color:rgba(255,255,255,.82);padding:8px 12px;border-radius:999px;transition:color .2s,background-color .2s}
   .nav-links a:hover{color:#fff}
   .scrolled .nav-links a{color:var(--muted)}
   .scrolled .nav-links a:hover{color:var(--text)}
@@ -517,12 +517,95 @@
   .toast-msg.show{opacity:1;transform:translate(-50%,0)}
   .toast-msg .ico{width:17px;height:17px;color:#7BE0A6}
 
+  /* ── AI assistant ── */
+  .ai{position:relative;overflow:hidden;color:var(--on-ink);background:radial-gradient(900px 520px at 100% 0,rgba(79,184,204,.22),transparent 60%),radial-gradient(800px 500px at 0 100%,rgba(21,94,239,.3),transparent 60%),linear-gradient(160deg,var(--ink),var(--ink-deep))}
+  .ai::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 75% 40%,#000 10%,transparent 65%);-webkit-mask-image:radial-gradient(ellipse at 75% 40%,#000 10%,transparent 65%);pointer-events:none}
+  .ai .wrap{position:relative}
+  .ai h2{color:#fff}
+  .ai .head p{color:var(--on-ink-muted)}
+  .ai-grid{display:grid;grid-template-columns:.92fr 1.08fr;grid-template-areas:"head chat" "trust chat";column-gap:64px;align-items:start}
+  .ai-grid>.head{grid-area:head;margin-bottom:34px}
+  .ai-grid>.ai-trust{grid-area:trust}
+  .ai-grid>.chat{grid-area:chat;align-self:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 12.5px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  .eyebrow .ico{width:16px;height:16px}
+  .ai-trust{list-style:none;display:grid;gap:18px}
+  .ai-trust li{display:flex;gap:14px;align-items:flex-start}
+  .ai-trust .bub{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .ai-trust b{display:block;font-size:16.5px;color:#fff;font-weight:600}
+  .ai-trust span{font-size:14.5px;color:var(--on-ink-muted);line-height:1.5}
+  .chat{position:relative;background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:var(--r-xl);padding:22px;box-shadow:var(--shadow-hero);display:flex;flex-direction:column}
+  .seg-ink{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);margin-bottom:18px}
+  .seg-ink button{color:var(--on-ink-muted)}
+  .seg-ink button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:var(--shadow-card)}
+  .chat-h{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .chat-h b{display:block;font:700 15.5px/1.25 var(--display)}
+  .chat-h small{font-size:12.5px;color:var(--on-ink-muted)}
+  .ai-badge{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),var(--primary));color:#fff;flex-shrink:0}
+  .ai-badge .ico{width:19px;height:19px}
+  .chat-log{height:356px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:16px 2px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;overscroll-behavior:contain}
+  .msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;animation:msgIn .35s var(--ease) both}
+  .msg.me{align-self:flex-end;background:var(--primary);color:#fff;border-bottom-right-radius:6px}
+  .msg.bot{align-self:flex-start;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-bottom-left-radius:6px}
+  .msg.bot b{color:#fff}
+  .msg .src{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:600;color:var(--accent)}
+  .msg .src .ico{width:13px;height:13px}
+  .msg .src.gap{color:#FFC574}
+  .msg .rows{margin-top:8px;display:grid;gap:4px}
+  .msg .rows div{display:flex;gap:10px;font-size:13.5px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.06)}
+  .msg .rows span{color:var(--on-ink-muted)}
+  .msg .rows .num{margin-left:auto;color:#fff}
+  .msg .foot-l{margin-top:8px;font-size:13.5px;color:var(--on-ink-muted)}
+  .typing{display:inline-flex;gap:5px;padding:14px 16px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--on-ink-muted);animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  @keyframes msgIn{from{opacity:0;transform:translateY(8px)}}
+  .propose{align-self:flex-start;width:min(100%,340px);background:#fff;color:var(--text);border-radius:16px;padding:14px;box-shadow:var(--shadow-raised);animation:msgIn .35s var(--ease) both}
+  .propose .k{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .propose .k .s-bub{width:28px;height:28px;border-radius:9px}
+  .propose .k .s-bub .ico{width:14px;height:14px}
+  .propose b{display:block;font-size:15px;color:var(--ink)}
+  .propose p{font-size:13.5px;color:var(--muted);line-height:1.45}
+  .propose .acts{display:flex;gap:8px;margin-top:12px}
+  .propose .acts button{min-height:40px;padding:8px 14px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--text)}
+  .propose .acts .yes{background:var(--primary);border-color:var(--primary);color:#fff}
+  .propose .ok{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:600;color:var(--success)}
+  .propose .ok .ico{width:16px;height:16px;stroke-width:2.6}
+  .propose.off{opacity:.6}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}
+  .chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#fff;font-size:13.5px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background-color .2s,border-color .2s,opacity .2s}
+  .chip .ico{width:14px;height:14px;color:var(--accent)}
+  .chip:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4)}
+  .chip:disabled{opacity:.4;cursor:default}
+  .chat-done{font-size:13px;color:var(--on-ink-muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .chat-done button{background:none;border:0;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px;font-size:13.5px}
+
+  /* ── Admin app ── */
+  .adm{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+  .adm-vis{position:relative;height:600px}
+  .adm-vis .phone{right:0;top:0}
+  .adm-web{position:absolute;left:0;bottom:-28px;width:250px;z-index:2;box-shadow:var(--shadow-raised)}
+  .web-bar{display:flex;align-items:center;gap:6px;margin:-4px 0 12px;font-size:11.5px;font-weight:600;color:var(--muted)}
+  .web-bar i{width:9px;height:9px;border-radius:50%;background:#E2E7EF}
+  .web-bar span{margin-left:6px}
+  .s-ai{background:linear-gradient(150deg,var(--ink),var(--ink-soft));color:#fff}
+  .s-ai .t{color:#fff!important}.s-ai .m{color:var(--on-ink-muted)!important}
+  .s-ai .s-bub{background:linear-gradient(135deg,var(--accent),var(--primary));color:#fff}
+  .adm-feat{grid-template-columns:1fr 1fr;gap:20px 28px;margin-bottom:26px}
+  .adm-note{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:var(--r-lg);background:var(--bg);border:1px solid var(--border);font-size:14.5px;color:var(--muted)}
+  .adm-note .ico{color:var(--primary);margin-top:2px}
+  .adm-note b{color:var(--ink)}
+
   /* Reveal: content is visible by default; JS opts elements into the entrance */
   .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
   .js .reveal.visible{opacity:1;transform:none}
   .d1{transition-delay:.08s!important}.d2{transition-delay:.16s!important}.d3{transition-delay:.24s!important}
 
   /* ── Responsive ── */
+  @media (max-width:1180px){
+    .nav-cta .btn-line{display:none}
+  }
   @media (max-width:1080px){
     .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px;text-align:center}
     .lead{margin-left:auto;margin-right:auto}
@@ -531,7 +614,10 @@
     .mx{grid-template-columns:1fr}
     .mx-tabs{position:relative;top:auto;grid-template-columns:repeat(3,1fr)}
     .mx-tab .price-tag{display:none}
-    .diff,.forgot,.roles{grid-template-columns:1fr;gap:44px}
+    .diff,.forgot,.roles,.adm{grid-template-columns:1fr;gap:44px}
+    .ai-grid{grid-template-columns:1fr;grid-template-areas:"head" "chat" "trust";row-gap:0}
+    .ai-grid>.chat{margin-bottom:44px}
+    .adm-vis{max-width:520px;width:100%;margin:0 auto;order:2}
     .calc{grid-template-columns:1fr}
     .quote{position:relative;top:auto}
     .start{grid-template-columns:repeat(2,1fr)}
@@ -569,6 +655,13 @@
     .start{grid-template-columns:1fr}
     .cta{padding:56px 22px}
     .board{padding:20px}
+    .chat{padding:16px}
+    .chat-log{height:380px}
+    .msg{max-width:94%}
+    .adm-feat{grid-template-columns:1fr}
+    .adm-vis{height:500px}
+    .adm-vis .phone{right:50%;transform:translateX(50%) scale(.86);transform-origin:top center}
+    .adm-web{display:none}
     .row-n{flex-wrap:wrap}
     .row-n .act{margin-left:58px}
     .seg{display:flex;width:100%}
@@ -587,6 +680,7 @@
     .swap-track{flex-wrap:wrap;width:auto;justify-content:center;padding:20px 24px}
     .swap-track [aria-hidden="true"]{display:none}
     .st{opacity:1}
+    .typing i{opacity:1}
   }
 </style>
 </head>
@@ -629,6 +723,11 @@
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-bar" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
   <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
 </svg>
 
@@ -641,9 +740,9 @@
       <span>URBAN<span class="ia">TIA</span></span>
     </a>
     <nav class="nav-links" aria-label="Principal">
-      <a href="#como">Cómo funciona</a>
       <a href="#modulos">Módulos</a>
-      <a href="#sin-app">Para todos</a>
+      <a href="#ia">Asistente IA</a>
+      <a href="#admin">Administración</a>
       <a href="#precios">Precios</a>
       <a href="#faq">Preguntas</a>
     </nav>
@@ -658,7 +757,7 @@
   <div class="progress" id="progress" aria-hidden="true"></div>
 </header>
 <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
-  <a href="#como">Cómo funciona</a><a href="#modulos">Módulos</a><a href="#sin-app">Para todos</a><a href="#precios">Precios</a><a href="#faq">Preguntas</a>
+  <a href="#como">Cómo funciona</a><a href="#modulos">Módulos</a><a href="#ia">Asistente IA</a><a href="#admin">App de administración</a><a href="#sin-app">Para todos</a><a href="#precios">Precios</a><a href="#faq">Preguntas</a>
   <a href="#demo" class="btn btn-primary">Solicitar demo</a>
 </nav>
 
@@ -668,7 +767,7 @@
   <div class="wrap hero-grid">
     <div>
       <h1 class="reveal">Tu condominio, en orden. <em>De la caseta a la asamblea.</em></h1>
-      <p class="lead reveal d1">Paquetería, visitas con QR, amenidades, avisos, cuotas y asambleas en una sola app para residentes, guardias y administración. Y funciona aunque no todos la descarguen.</p>
+      <p class="lead reveal d1">Paquetería, visitas con QR, amenidades, avisos, cuotas y asambleas en una sola app para residentes, guardias y administración, con un asistente de IA que responde con tu reglamento. Y funciona aunque no todos la descarguen.</p>
       <div class="hero-actions reveal d2">
         <a href="#precios" class="btn btn-primary">Calcula tu precio <svg class="ico"><use href="#i-arrow"/></svg></a>
         <a href="#como" class="btn btn-line">Ver cómo funciona</a>
@@ -747,12 +846,16 @@
       <span class="swap-item"><s>Pizarrón de reservas</s><svg class="ico"><use href="#i-arrow"/></svg><b>Amenidades sin dobles reservas</b></span>
       <span class="swap-item"><s>Hoja de firmas</s><svg class="ico"><use href="#i-arrow"/></svg><b>Asambleas con quórum en vivo</b></span>
       <span class="swap-item"><s>Visitas anotadas a mano</s><svg class="ico"><use href="#i-arrow"/></svg><b>Pases QR</b></span>
+      <span class="swap-item"><s>Las mismas preguntas por WhatsApp</s><svg class="ico"><use href="#i-arrow"/></svg><b>Asistente que responde con el reglamento</b></span>
+      <span class="swap-item"><s>Revisar la cobranza en la oficina</s><svg class="ico"><use href="#i-arrow"/></svg><b>Cobranza en tu celular</b></span>
       <span class="swap-item" aria-hidden="true"><s>Libreta de paquetes</s><svg class="ico"><use href="#i-arrow"/></svg><b>Foto y aviso al instante</b></span>
       <span class="swap-item" aria-hidden="true"><s>Grupo de WhatsApp del edificio</s><svg class="ico"><use href="#i-arrow"/></svg><b>Avisos oficiales</b></span>
       <span class="swap-item" aria-hidden="true"><s>Excel de cuotas</s><svg class="ico"><use href="#i-arrow"/></svg><b>Estado de cuenta por depto</b></span>
       <span class="swap-item" aria-hidden="true"><s>Pizarrón de reservas</s><svg class="ico"><use href="#i-arrow"/></svg><b>Amenidades sin dobles reservas</b></span>
       <span class="swap-item" aria-hidden="true"><s>Hoja de firmas</s><svg class="ico"><use href="#i-arrow"/></svg><b>Asambleas con quórum en vivo</b></span>
       <span class="swap-item" aria-hidden="true"><s>Visitas anotadas a mano</s><svg class="ico"><use href="#i-arrow"/></svg><b>Pases QR</b></span>
+      <span class="swap-item" aria-hidden="true"><s>Las mismas preguntas por WhatsApp</s><svg class="ico"><use href="#i-arrow"/></svg><b>Asistente que responde con el reglamento</b></span>
+      <span class="swap-item" aria-hidden="true"><s>Revisar la cobranza en la oficina</s><svg class="ico"><use href="#i-arrow"/></svg><b>Cobranza en tu celular</b></span>
     </div>
   </div>
 </section>
@@ -976,8 +1079,109 @@
   </div>
 </section>
 
+<!-- AI ASSISTANT -->
+<section class="sec ai on-ink" id="ia">
+  <div class="wrap ai-grid">
+      <div class="head reveal">
+        <span class="eyebrow"><svg class="ico"><use href="#i-sparkle"/></svg>Asistente con IA</span>
+        <h2>Un asistente que conoce tu edificio</h2>
+        <p>Los vecinos dejan de preguntarte lo mismo por WhatsApp, y tú sabes en segundos quién debe, qué falta revisar y qué sigue abierto. Responde con tu reglamento y con los datos reales del condominio.</p>
+      </div>
+      <ul class="ai-trust">
+        <li class="reveal"><span class="bub"><svg class="ico"><use href="#i-file"/></svg></span><div><b>Responde con tus documentos</b><span>Reglamento, preguntas frecuentes y horarios que tú cargas. Dice de dónde sale cada respuesta.</span></div></li>
+        <li class="reveal d1"><span class="bub"><svg class="ico"><use href="#i-check"/></svg></span><div><b>No inventa datos</b><span>Revisa cifras, horarios y montos contra la fuente antes de contestar. Si no lo sabe, lo dice.</span></div></li>
+        <li class="reveal d2"><span class="bub"><svg class="ico"><use href="#i-lock"/></svg></span><div><b>Cada quien ve lo suyo</b><span>Un residente solo consulta su departamento. Nunca muestra datos de otros vecinos ni de otros condominios.</span></div></li>
+        <li class="reveal d3"><span class="bub"><svg class="ico"><use href="#i-usercheck"/></svg></span><div><b>Nada pasa sin confirmación</b><span>Prepara reservas, pases, reportes o avisos, y solo se ejecutan cuando la persona toca Confirmar.</span></div></li>
+        <li class="reveal d3"><span class="bub"><svg class="ico"><use href="#i-message"/></svg></span><div><b>Te dice qué falta documentar</b><span>Las preguntas que no pudo responder llegan a tu panel para que completes el reglamento o las preguntas frecuentes.</span></div></li>
+      </ul>
+
+    <div class="chat reveal d1">
+      <div class="seg seg-ink" role="group" aria-label="Ver el asistente como">
+        <button type="button" aria-pressed="true" data-who="res"><svg class="ico"><use href="#i-smartphone"/></svg>Residente</button>
+        <button type="button" aria-pressed="false" data-who="adm"><svg class="ico"><use href="#i-monitor"/></svg>Administración</button>
+      </div>
+      <div class="chat-h">
+        <span class="ai-badge"><svg class="ico"><use href="#i-sparkle"/></svg></span>
+        <div><b>Asistente · Residencial Los Álamos</b><small id="chatSub">Torre A · 101</small></div>
+      </div>
+      <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Conversación de ejemplo" tabindex="0"></div>
+      <div class="chips" id="chatChips" role="group" aria-label="Preguntas de ejemplo"></div>
+      <p class="board-tip"><svg class="ico"><use href="#i-zap"/></svg>Pruébalo: toca una pregunta. Es una demostración con datos de ejemplo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN APP -->
+<section class="sec" id="admin">
+  <div class="wrap adm">
+    <div class="adm-vis reveal" aria-hidden="true">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="screen">
+          <div class="s-hero">
+            <div class="s-eyebrow">Administración · Los Álamos</div>
+            <div class="s-title">Buenos días, Laura</div>
+            <div class="s-stats">
+              <div class="s-stat"><b>87%</b><small>Cobranza</small></div>
+              <div class="s-stat"><b>4</b><small>Por revisar</small></div>
+              <div class="s-stat"><b>5</b><small>Incidencias</small></div>
+            </div>
+          </div>
+          <div class="s-body">
+            <div class="s-card">
+              <div class="s-bub tone-amber"><svg class="ico"><use href="#i-upload"/></svg></div>
+              <div><div class="t">Comprobantes por revisar</div><div class="m">4 · $7,400.00</div></div>
+              <span class="s-chip" style="background:var(--warning-l);color:var(--warning)">Revisar</span>
+            </div>
+            <div class="s-card">
+              <div class="s-bub tone-red"><svg class="ico"><use href="#i-alert"/></svg></div>
+              <div><div class="t">Fuga en Torre B</div><div class="m">Reportada hace 6 días</div></div>
+              <span class="s-chip" style="background:var(--error-l);color:var(--error)">Abierta</span>
+            </div>
+            <div class="s-card s-ai">
+              <div class="s-bub"><svg class="ico"><use href="#i-sparkle"/></svg></div>
+              <div><div class="t">Pregúntale al asistente</div><div class="m">Cobranza, adeudos, incidencias y avisos</div></div>
+            </div>
+          </div>
+          <div class="s-tab">
+            <span class="on"><svg class="ico"><use href="#i-home"/></svg>Inicio</span>
+            <span><svg class="ico"><use href="#i-dollar"/></svg>Finanzas</span>
+            <span><svg class="ico"><use href="#i-bell"/></svg>Avisos</span>
+            <span><svg class="ico"><use href="#i-menu"/></svg>Más</span>
+          </div>
+        </div>
+      </div>
+      <div class="mini adm-web">
+        <div class="web-bar"><i></i><i></i><i></i><span>Panel web</span></div>
+        <div class="mini-h"><span>Cobranza de diciembre</span><span class="num" style="color:var(--success)">87%</span></div>
+        <div class="quorum"><i style="width:87%;background:var(--success)"></i></div>
+        <div class="mini-row" style="margin-top:6px">Exportar finanzas<span class="pill p-blue" style="margin-left:auto">Excel</span></div>
+        <div class="mini-row">Preguntas sin respuesta<span class="pill p-amber" style="margin-left:auto">3</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="head reveal" style="margin-bottom:30px">
+        <h2>La administración, en tu celular y en tu escritorio</h2>
+        <p>Una app para el día a día y un panel web para configurar y ver los reportes completos. Los mismos datos, al momento, para el administrador y la mesa directiva.</p>
+      </div>
+      <ul class="feat adm-feat reveal d1">
+        <li><svg class="ico"><use href="#i-bar"/></svg><div><b>Cobranza al momento</b><span>Porcentaje cobrado del mes, adeudos por departamento y pagos registrados desde la app.</span></div></li>
+        <li><svg class="ico"><use href="#i-upload"/></svg><div><b>Aprueba comprobantes</b><span>Revisa la transferencia y apruébala, o recházala con una nota, desde donde estés.</span></div></li>
+        <li><svg class="ico"><use href="#i-alert"/></svg><div><b>Incidencias con seguimiento</b><span>Cambia el estado y el residente ve el avance en su app.</span></div></li>
+        <li><svg class="ico"><use href="#i-bell"/></svg><div><b>Avisos en un minuto</b><span>Publica desde el celular. Quien no usa la app lo recibe impreso, con acuse.</span></div></li>
+        <li><svg class="ico"><use href="#i-download"/></svg><div><b>Exporta tus finanzas</b><span>Cargos, pagos y saldos en un archivo que abre en Excel, Numbers o Google Sheets.</span></div></li>
+        <li><svg class="ico"><use href="#i-layers"/></svg><div><b>Varios condominios, una cuenta</b><span>Cambia de edificio sin cerrar sesión. Ideal para administradoras con cartera.</span></div></li>
+        <li><svg class="ico"><use href="#i-shield"/></svg><div><b>Modo caseta</b><span>La misma app puede cubrir la caseta para recibir paquetes y visitas.</span></div></li>
+        <li><svg class="ico"><use href="#i-sparkle"/></svg><div><b>Asistente incluido en la app</b><span>Pregúntale quién debe o qué está abierto, y te prepara avisos listos para publicar.</span></div></li>
+      </ul>
+      <p class="adm-note reveal d2"><svg class="ico"><use href="#i-monitor"/></svg><span><b>En el panel web:</b> alta de residentes, torres, cuotas, amenidades, asambleas, reglamento y reportes completos, desde cualquier navegador.</span></p>
+    </div>
+  </div>
+</section>
+
 <!-- NOBODY LEFT OUT -->
-<section class="sec" id="sin-app">
+<section class="sec alt" id="sin-app">
   <div class="wrap diff">
     <div>
       <div class="head reveal" style="margin-bottom:30px">
@@ -1023,7 +1227,7 @@
 </section>
 
 <!-- FORGOTTEN PACKAGES -->
-<section class="sec alt" id="olvidados">
+<section class="sec" id="olvidados">
   <div class="wrap forgot">
     <div class="head reveal" style="margin:0">
       <h2>Ningún paquete se queda olvidado en caseta</h2>
@@ -1055,7 +1259,7 @@
 </section>
 
 <!-- PRICING CALCULATOR -->
-<section class="sec" id="precios">
+<section class="sec alt" id="precios">
   <div class="wrap">
     <div class="head center reveal">
       <h2>Calcula tu precio en segundos</h2>
@@ -1115,7 +1319,7 @@
 </section>
 
 <!-- START -->
-<section class="sec alt" id="arranque">
+<section class="sec" id="arranque">
   <div class="wrap">
     <div class="head reveal">
       <h2>Tu edificio funcionando en un día</h2>
@@ -1123,16 +1327,16 @@
     </div>
     <div class="start" id="start" role="list">
       <span class="line" aria-hidden="true"></span>
-      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-database"/></svg></div><h3>Cargamos tu padrón</h3><p>Torres, departamentos y residentes desde un archivo. Indivisos incluidos.</p></div>
+      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-database"/></svg></div><h3>Cargamos tu padrón</h3><p>Torres, departamentos y residentes desde un archivo, con indivisos. Y tu reglamento, para que el asistente lo conozca.</p></div>
       <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-smartphone"/></svg></div><h3>La caseta se instala</h3><p>Un teléfono o tablet con la app de guardia. Los turnos se dan de alta en el panel.</p></div>
       <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-users"/></svg></div><h3>Los residentes entran</h3><p>Reciben su acceso y agregan a quienes viven con ellos. Quien no quiera app, sigue atendido.</p></div>
-      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-monitor"/></svg></div><h3>Administras desde la web</h3><p>Un panel con todo el edificio: paquetes, visitas, cuotas, avisos y asambleas.</p></div>
+      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-monitor"/></svg></div><h3>Administras desde la web y el celular</h3><p>Panel web y app de administración con todo el edificio: paquetes, visitas, cuotas, avisos y asambleas.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ROLES -->
-<section class="sec" id="roles">
+<section class="sec alt" id="roles">
   <div class="wrap roles">
     <div class="head reveal" style="margin:0">
       <h2>Una app, tres vistas</h2>
@@ -1151,6 +1355,8 @@
           <li><svg class="ico"><use href="#i-check"/></svg>Pases QR para sus invitados</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Reserva amenidades y sube sus pagos</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Vota en asambleas sin ir a la casa club</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Reporta fugas o ruido y ve el avance</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Pregunta al asistente del edificio a cualquier hora</li>
         </ul>
       </div>
       <div class="role-panel" role="tabpanel" id="rp-gua" aria-labelledby="r-gua" hidden>
@@ -1160,6 +1366,8 @@
           <li><svg class="ico"><use href="#i-check"/></svg>Escanea pases y gafetes de salida</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Sabe a quién avisar por interfón</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Funciona aunque se caiga el internet</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Ve los pases y visitas esperadas del día</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Cada guardia entra con su nombre de turno</li>
         </ul>
       </div>
       <div class="role-panel" role="tabpanel" id="rp-adm" aria-labelledby="r-adm" hidden>
@@ -1169,6 +1377,8 @@
           <li><svg class="ico"><use href="#i-check"/></svg>Cuotas, recargos y comprobantes</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Asambleas con indiviso y acta</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Historial auditable con responsable</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>App móvil y panel web, con varios condominios</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Asistente para cobranza, incidencias y avisos</li>
         </ul>
       </div>
     </div>
@@ -1176,23 +1386,26 @@
 </section>
 
 <!-- FAQ -->
-<section class="sec alt" id="faq">
+<section class="sec" id="faq">
   <div class="wrap">
     <div class="head center reveal"><h2>Preguntas frecuentes</h2></div>
     <div class="faq">
       <div class="qa"><h3><button aria-expanded="false" aria-controls="a1" id="q1">¿Cómo se cobra?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a1" role="region" aria-labelledby="q1"><div><p>Por departamento al mes, solo por las funciones que actives: paquetería $8, visitas y pases $6, amenidades $3, avisos y reportes $3, asambleas $3 y cuotas y finanzas $9. Si completas un grupo pagas precio de paquete (Caseta $12, Comunidad $7) y todo junto es el plan Completo por $21. Precios más IVA, con un mínimo de 40 departamentos facturables.</p></div></div></div>
       <div class="qa"><h3><button aria-expanded="false" aria-controls="a2" id="q2">¿Puedo empezar solo con la caseta?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a2" role="region" aria-labelledby="q2"><div><p>Sí. Muchos condominios empiezan con Caseta y conservan su sistema actual de cuotas. Puedes sumar Comunidad o Finanzas cuando quieras, sin cambiar de app.</p></div></div></div>
       <div class="qa"><h3><button aria-expanded="false" aria-controls="a3" id="q3">¿Qué pasa con los vecinos que no quieren descargar la app?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a3" role="region" aria-labelledby="q3"><div><p>Siguen recibiendo sus paquetes y visitas. La caseta ve quién no tiene la app, les avisa por interfón o en persona y queda registrado. Pueden autorizar visitas por teléfono y la administración imprime avisos con acuse de recibo.</p></div></div></div>
-      <div class="qa"><h3><button aria-expanded="false" aria-controls="a4" id="q4">¿Necesito instalar equipo en la caseta?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a4" role="region" aria-labelledby="q4"><div><p>No. Basta un teléfono o tablet con la app de guardia; todos los turnos pueden compartirlo. La administración usa el panel desde cualquier navegador.</p></div></div></div>
+      <div class="qa"><h3><button aria-expanded="false" aria-controls="a4" id="q4">¿Necesito instalar equipo en la caseta?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a4" role="region" aria-labelledby="q4"><div><p>No. Basta un teléfono o tablet con la app de guardia; todos los turnos pueden compartirlo. La administración usa el panel desde cualquier navegador o la app de administración en su celular.</p></div></div></div>
       <div class="qa"><h3><button aria-expanded="false" aria-controls="a5" id="q5">¿Qué pasa si se cae el internet en la caseta?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a5" role="region" aria-labelledby="q5"><div><p>La app sigue funcionando: los paquetes registrados y las entregas con firma se guardan en el teléfono y se envían solos cuando vuelve la conexión.</p></div></div></div>
       <div class="qa"><h3><button aria-expanded="false" aria-controls="a6" id="q6">¿Las votaciones de asamblea son válidas?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a6" role="region" aria-labelledby="q6"><div><p>UrbantIA calcula el voto por indiviso, el quórum y la mayoría simple o calificada, y genera el acta. Se puede votar desde la app o registrar votos presenciales. Valida con tu administración los requisitos de tu reglamento.</p></div></div></div>
+            <div class="qa"><h3><button aria-expanded="false" aria-controls="a8" id="q8">¿Qué hace el asistente con IA y de dónde saca sus respuestas?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a8" role="region" aria-labelledby="q8"><div><p>Es un chat dentro de la app de residentes y de la app de administración. Responde con los documentos que tú cargas (reglamento, preguntas frecuentes y horarios) y con los datos del condominio: paquetes, saldos, reservas o incidencias. Antes de contestar revisa que cifras, horarios y montos coincidan con la fuente. Si algo no está en tus documentos, lo dice en lugar de inventarlo y te deja la pregunta en el panel para que la agregues.</p></div></div></div>
+      <div class="qa"><h3><button aria-expanded="false" aria-controls="a9" id="q9">¿Un vecino puede ver adeudos o datos de otros departamentos?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a9" role="region" aria-labelledby="q9"><div><p>No. Cada residente solo consulta lo de su departamento, con o sin asistente. Los adeudos y datos de otros departamentos solo los ve la administración, y cada condominio está separado de los demás. El asistente tampoco hace nada por su cuenta: reservas, pases, reportes o avisos se ejecutan solo cuando la persona toca Confirmar.</p></div></div></div>
+      <div class="qa"><h3><button aria-expanded="false" aria-controls="a10" id="q10">¿La administración tiene app o solo panel web?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a10" role="region" aria-labelledby="q10"><div><p>Las dos. La app de administración sirve para el día a día: cobranza, comprobantes, pagos, incidencias, avisos y exportar finanzas a Excel. El panel web es para configurar el edificio, dar de alta residentes y ver los reportes completos. Si administras varios condominios, cambias entre ellos con la misma cuenta.</p></div></div></div>
       <div class="qa"><h3><button aria-expanded="false" aria-controls="a7" id="q7">¿Cuánto tarda en estar funcionando?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a7" role="region" aria-labelledby="q7"><div><p>Normalmente el mismo día: cargamos tu padrón, damos de alta la caseta y los turnos, y te acompañamos en el arranque.</p></div></div></div>
     </div>
   </div>
 </section>
 
 <!-- FINAL CTA -->
-<section class="sec" id="demo">
+<section class="sec alt" id="demo">
   <div class="wrap">
     <div class="cta on-ink reveal">
       <h2>Pon tu condominio en orden este mes</h2>
@@ -1211,10 +1424,10 @@
     <div class="foot">
       <div class="foot-brand">
         <img src="assets/logo.png" alt="UrbantIA — Gestión inteligente de edificios" width="181" height="52" loading="lazy" />
-        <p>Paquetería, visitas, amenidades, cuotas y asambleas para condominios y edificios residenciales. Hecho en México.</p>
+        <p>Paquetería, visitas, amenidades, cuotas, asambleas y un asistente con IA para condominios y edificios residenciales. Hecho en México.</p>
       </div>
       <div class="foot-cols">
-        <div class="foot-col"><h4>Producto</h4><a href="#como">Cómo funciona</a><a href="#modulos">Módulos</a><a href="#precios">Precios</a></div>
+        <div class="foot-col"><h4>Producto</h4><a href="#como">Cómo funciona</a><a href="#modulos">Módulos</a><a href="#ia">Asistente IA</a><a href="#admin">App de administración</a><a href="#precios">Precios</a></div>
         <div class="foot-col"><h4>Empresa</h4><a href="#demo">Contacto</a><a href="#faq">Preguntas</a><a href="#">Aviso de privacidad</a></div>
         <div class="foot-col"><h4>Contacto</h4><a href="mailto:hola@urbantia.mx">hola@urbantia.mx</a><a href="#demo">Solicitar demo</a></div>
       </div>
@@ -1262,7 +1475,7 @@
     if (!e.isIntersecting) return;
     links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['como', 'modulos', 'sin-app', 'olvidados', 'precios', 'arranque', 'roles', 'faq', 'demo'].forEach(id => spy.observe(document.getElementById(id)));
+  ['como', 'modulos', 'ia', 'admin', 'sin-app', 'olvidados', 'precios', 'arranque', 'roles', 'faq', 'demo'].forEach(id => spy.observe(document.getElementById(id)));
 
   /* Reveal on scroll */
   if (reduce) $$('.reveal').forEach(el => el.classList.add('visible'));
@@ -1307,7 +1520,96 @@
     });
   };
   tabs($('.mx-tabs'));
-  tabs($('.seg'));
+  tabs($('#roles .seg'));
+
+  /* AI assistant demo: scripted conversations, no network */
+  const CHAT = {
+    res: {
+      sub: 'Torre A · 101 · Miguel',
+      hello: 'Hola, Miguel. Pregúntame del reglamento, tus paquetes, tu saldo o las amenidades.',
+      qs: [
+        { q: '¿Hasta qué hora puedo usar la alberca?', a: 'La alberca abre de <b>7:00 a 21:00</b>, todos los días menos el lunes, que es de mantenimiento. Puedes llevar hasta <b>4 invitados</b> por departamento.', src: 'Reglamento interno · art. 18' },
+        { q: '¿Cuánto debo de mantenimiento?', a: 'Tienes pendiente la cuota de diciembre: <b class="num">$1,850.00</b>. Vence el día <b>10</b>; después se aplica un recargo de 5%.', src: 'Tu estado de cuenta' },
+        { q: 'Apártame el asador el sábado a las 2', a: 'El Asador 2 está libre el sábado de 14:00 a 18:00. Te dejo la reserva lista:', card: { k: 'Reserva', i: 'calendar', tone: 'cyan', t: 'Asador 2', m: 'Sábado · 14:00 a 18:00 · hasta 15 personas', ok: 'Reservado. Lo ves en tus reservas.' } },
+        { q: '¿Se permiten mascotas en el elevador?', a: 'No encontré eso en los documentos del edificio y prefiero no adivinar. <b>Le pasé tu pregunta a la administración</b> para que la responda.', src: 'Enviada a la administración', gap: true },
+      ],
+    },
+    adm: {
+      sub: 'Administración · 120 departamentos',
+      hello: 'Hola, Laura. Puedo revisar cobranza, adeudos, comprobantes, incidencias y reservas, o preparar un aviso.',
+      qs: [
+        { q: '¿Quién debe más de dos cuotas?', a: '<b>3 departamentos</b> deben dos cuotas o más:', rows: [['Torre B · 204', '3 cuotas', '$5,550.00'], ['Torre A · 302', '2 cuotas', '$3,700.00'], ['Torre C · 110', '2 cuotas', '$3,700.00']], foot: 'Total vencido: <b class="num">$12,950.00</b>', src: 'Finanzas · hoy' },
+        { q: '¿Qué comprobantes faltan por revisar?', a: 'Tienes <b>4 comprobantes</b> por revisar, por <b class="num">$7,400.00</b> en total. El más antiguo es de Torre A · 101, subido hace 3 días.', src: 'Finanzas · comprobantes' },
+        { q: '¿Cuántas incidencias siguen abiertas?', a: 'Hay <b>5 abiertas</b>: 2 fugas, 2 luminarias y 1 de ruido. La más antigua es la fuga de Torre B, reportada hace 6 días.', src: 'Incidencias' },
+        { q: 'Avisa que mañana cortan el agua de 9 a 13 h', a: 'Preparé el aviso para todos los residentes. Revísalo antes de publicarlo:', card: { k: 'Aviso', i: 'bell', tone: 'amber', t: 'Corte de agua mañana', m: 'Mañana de 9:00 a 13:00 no habrá agua en ninguna torre. Te recomendamos guardar agua desde hoy.', ok: 'Publicado. Ya les llegó a los residentes.' } },
+      ],
+    },
+  };
+  const log = $('#chatLog'), chips = $('#chatChips'), sub = $('#chatSub');
+  if (log) {
+    let who = 'res', used = new Set(), busy = false, gen = 0;
+    const ico = (id) => `<svg class="ico"><use href="#i-${id}"/></svg>`;
+    const add = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
+    const renderChips = () => {
+      const left = CHAT[who].qs.filter((_, i) => !used.has(i));
+      chips.innerHTML = '';
+      if (!left.length) {
+        chips.innerHTML = `<p class="chat-done">Eso es todo en la demo. <button type="button" id="chatAgain">Empezar de nuevo</button></p>`;
+        $('#chatAgain').addEventListener('click', () => reset(who, true));
+        return;
+      }
+      CHAT[who].qs.forEach((x, i) => {
+        if (used.has(i)) return;
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip'; b.disabled = busy;
+        b.innerHTML = ico('send') + x.q;
+        b.addEventListener('click', () => ask(i));
+        chips.appendChild(b);
+      });
+    };
+    const answer = (x) => {
+      let h = x.a;
+      if (x.rows) h += '<div class="rows">' + x.rows.map(r => `<div>${r[0]}<span>${r[1]}</span><span class="num">${r[2]}</span></div>`).join('') + '</div>';
+      if (x.foot) h += `<p class="foot-l">${x.foot}</p>`;
+      if (x.src) h += `<span class="src${x.gap ? ' gap' : ''}">${ico(x.gap ? 'message' : 'file')}${x.src}</span>`;
+      add('msg bot', h);
+      if (!x.card) return;
+      const c = x.card;
+      const card = add('propose', `<div class="k"><span class="s-bub tone-${c.tone}">${ico(c.i)}</span>${c.k} · por confirmar</div><b>${c.t}</b><p>${c.m}</p><div class="acts"><button type="button" class="yes">Confirmar</button><button type="button" class="no">Cancelar</button></div>`);
+      const done = (ok) => {
+        $('.acts', card).remove();
+        if (ok) card.insertAdjacentHTML('beforeend', `<div class="ok">${ico('check')}${c.ok}</div>`);
+        else { card.classList.add('off'); card.insertAdjacentHTML('beforeend', `<p style="margin-top:8px">Cancelado. No se hizo ningún cambio.</p>`); }
+        log.scrollTop = log.scrollHeight;
+      };
+      $('.yes', card).addEventListener('click', () => done(true));
+      $('.no', card).addEventListener('click', () => done(false));
+    };
+    const ask = (i) => {
+      if (busy) return;
+      const x = CHAT[who].qs[i], g = gen;
+      used.add(i); busy = true; renderChips();
+      add('msg me', x.q);
+      const t = add('msg bot typing', '<i></i><i></i><i></i>');
+      t.setAttribute('aria-label', 'Escribiendo');
+      setTimeout(() => {
+        if (g !== gen) return;
+        t.remove(); answer(x); busy = false; renderChips();
+      }, reduce ? 0 : 950);
+    };
+    const reset = (w, keepFocus) => {
+      gen++; who = w; used = new Set(); busy = false;
+      $$('.seg-ink button').forEach(b => b.setAttribute('aria-pressed', b.dataset.who === w));
+      sub.textContent = CHAT[w].sub;
+      log.innerHTML = '';
+      add('msg bot', CHAT[w].hello);
+      renderChips();
+      if (keepFocus) { const f = $('.chip', chips); f && f.focus(); }
+    };
+    $$('.seg-ink button').forEach(b => b.addEventListener('click', () => { if (b.dataset.who !== who) reset(b.dataset.who); }));
+    reset('res');
+  }
+
 
   /* "Nobody left out" board */
   const pend = $('#pending');
