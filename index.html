@@ -128,13 +128,13 @@
   .mobile-menu .btn{margin-top:6px}
 
   /* ── Hero ── */
-  .hero{position:relative;overflow:hidden;background:radial-gradient(1100px 600px at 88% -10%,rgba(79,184,204,.26),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(21,94,239,.34),transparent 60%),linear-gradient(160deg,var(--ink) 0%,var(--ink-deep) 100%);color:var(--on-ink);padding:calc(var(--nav-h) + 64px) 0 0}
+  .hero{position:relative;overflow:hidden;background:radial-gradient(1100px 600px at 88% -10%,rgba(79,184,204,.26),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(21,94,239,.34),transparent 60%),linear-gradient(160deg,var(--ink) 0%,var(--ink-deep) 100%);color:var(--on-ink);padding:calc(var(--nav-h) + 40px) 0 0}
   .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 35%,#000 15%,transparent 68%);-webkit-mask-image:radial-gradient(ellipse at 70% 35%,#000 15%,transparent 68%);pointer-events:none}
   .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-bottom:88px}
-  .hero h1{font-size:clamp(40px,5.8vw,76px);line-height:1;font-weight:800;margin-bottom:24px;letter-spacing:-.028em}
+  .hero h1{font-size:clamp(40px,5.8vw,76px);line-height:1;font-weight:800;margin-bottom:20px;letter-spacing:-.028em}
   .hero h1 em{font-style:normal;color:var(--accent);display:block}
-  .lead{font-size:19px;line-height:1.6;color:var(--on-ink-muted);max-width:540px;margin-bottom:34px}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+  .lead{font-size:19px;line-height:1.6;color:var(--on-ink-muted);max-width:540px;margin-bottom:28px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
   .hero-checks{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--on-ink-muted)}
   .hero-checks span{display:inline-flex;align-items:center;gap:8px}
   .hero-checks .ico{width:17px;height:17px;color:var(--accent);stroke-width:2.6}
@@ -542,6 +542,31 @@
   .toast-msg.show{opacity:1;transform:translate(-50%,0)}
   .toast-msg .ico{width:17px;height:17px;color:#7BE0A6}
 
+  /* ── Hero paths ── */
+  .hero-grid{padding-bottom:28px}
+  .paths{position:relative;z-index:1;padding-bottom:56px}
+  .paths-h{font:600 12.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--on-ink-muted);margin-bottom:12px}
+  .paths-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .path{display:flex;align-items:center;gap:12px;min-height:72px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);color:#fff;transition:background-color .25s,border-color .25s,transform .25s var(--ease)}
+  .path:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.28);transform:translateY(-2px)}
+  .path b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+  .path small{display:block;font-size:12.5px;color:var(--on-ink-muted);line-height:1.35}
+  .path .pb{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(79,184,204,.16);color:var(--accent)}
+  .path .pb .ico{width:19px;height:19px}
+  .path .go{width:17px;height:17px;margin-left:auto;color:var(--on-ink-muted);transition:transform .25s var(--ease),color .25s}
+  .path:hover .go{transform:translateX(3px);color:#fff}
+  .path.hot{background:var(--primary);border-color:var(--primary);box-shadow:0 10px 26px rgba(21,94,239,.35)}
+  .path.hot:hover{background:var(--primary-d);border-color:var(--primary-d)}
+  .path.hot .pb{background:rgba(255,255,255,.18);color:#fff}
+  .path.hot small,.path.hot .go{color:rgba(255,255,255,.85)}
+  .h-sub{font-size:clamp(26px,3vw,36px);line-height:1.08;font-weight:800;color:var(--ink);letter-spacing:-.025em;margin-bottom:14px}
+  .seg-center{display:flex;width:max-content;margin:0 auto 44px}
+  [role=tabpanel][hidden]{display:none}
+  .dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;display:none;gap:8px;padding:8px;border-radius:18px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:var(--shadow-raised);transform:translateY(140%);visibility:hidden;transition:transform .3s var(--ease),visibility .3s}
+  .dock.on{transform:none;visibility:visible}
+  .dock .btn{flex:1;min-height:48px;padding:10px 12px}
+  body.dock-on .toast-msg{bottom:96px}
+
   /* ── AI assistant ── */
   .ai{position:relative;overflow:hidden;color:var(--on-ink);background:radial-gradient(900px 520px at 100% 0,rgba(79,184,204,.22),transparent 60%),radial-gradient(800px 500px at 0 100%,rgba(21,94,239,.3),transparent 60%),linear-gradient(160deg,var(--ink),var(--ink-deep))}
   .ai::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 75% 40%,#000 10%,transparent 65%);-webkit-mask-image:radial-gradient(ellipse at 75% 40%,#000 10%,transparent 65%);pointer-events:none}
@@ -649,6 +674,8 @@
     .start::before,.start .line{display:none}
   }
   @media (max-width:900px){
+    .paths-grid{grid-template-columns:1fr 1fr}
+    .dock{display:flex}
     .nav-links,.nav-cta .btn{display:none}
     .menu-btn{display:inline-flex}
     .story-grid{grid-template-columns:1fr;gap:0}
@@ -692,6 +719,12 @@
     .seg{display:flex;width:100%}
     .seg button{flex:1;justify-content:center;padding:8px}
     .seg button .ico{display:none}
+    .seg-center{width:100%}
+    .path{min-height:64px;padding:12px;gap:10px}
+    .path .pb{width:34px;height:34px}
+    .path .go{display:none}
+    .paths{padding-bottom:40px}
+    .hero-grid{padding-bottom:32px}
     .units input[type=number]{width:96px}
     .acct-tabs button{flex-direction:column;justify-content:center;gap:4px;text-align:center;font-size:13.5px;padding:8px 4px}
     .acct-tabs button span{align-items:center}
@@ -785,7 +818,7 @@
   <div class="progress" id="progress" aria-hidden="true"></div>
 </header>
 <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
-  <a href="#como">Cómo funciona</a><a href="#modulos">Módulos</a><a href="#ia">Asistente IA</a><a href="#admin">App de administración</a><a href="#sin-app">Para todos</a><a href="#precios">Precios</a><a href="#faq">Preguntas</a>
+  <a href="#como">Cómo funciona</a><a href="#modulos">Módulos</a><a href="#ia">Asistente IA</a><a href="#admin">App de administración</a><a href="#edificio">Vecinos sin app</a><a href="#precios">Precios</a><a href="#faq">Preguntas</a>
   <a href="#demo" class="btn btn-primary">Solicitar demo</a>
 </nav>
 
@@ -865,6 +898,16 @@
       </div>
     </div>
   </div>
+
+  <nav class="wrap paths reveal d3" aria-label="Ve directo a lo que buscas">
+    <p class="paths-h">¿Qué buscas?</p>
+    <div class="paths-grid">
+      <a class="path" href="#como"><span class="pb"><svg class="ico"><use href="#i-package"/></svg></span><span><b>Paquetes y visitas</b><small>Cómo trabaja la caseta</small></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
+      <a class="path" href="#ia"><span class="pb"><svg class="ico"><use href="#i-sparkle"/></svg></span><span><b>Asistente con IA</b><small>Responde con tu reglamento</small></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
+      <a class="path" href="#admin"><span class="pb"><svg class="ico"><use href="#i-monitor"/></svg></span><span><b>App de administración</b><small>Cobranza y avisos en tu celular</small></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
+      <a class="path hot" href="#precios"><span class="pb"><svg class="ico"><use href="#i-dollar"/></svg></span><span><b>Precio de mi edificio</b><small>Cotiza en 30 segundos</small></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
+    </div>
+  </nav>
 
   <div class="swap" aria-label="Lo que UrbantIA reemplaza">
     <div class="swap-track">
@@ -1208,12 +1251,22 @@
   </div>
 </section>
 
-<!-- NOBODY LEFT OUT -->
-<section class="sec alt" id="sin-app">
-  <div class="wrap diff">
+<!-- REAL BUILDING: neighbours without the app + forgotten packages -->
+<section class="sec alt" id="edificio">
+  <div class="wrap">
+    <div class="head center reveal" style="margin-bottom:32px">
+      <h2>Hecho para el edificio real</h2>
+      <p>Los dos problemas de toda caseta, resueltos. Pruébalos aquí mismo.</p>
+    </div>
+    <div class="seg seg-center reveal" role="tablist" aria-label="Casos de la caseta">
+      <button role="tab" id="e-sin" aria-selected="true" aria-controls="sin-app"><svg class="ico"><use href="#i-phone"/></svg>Vecinos sin app</button>
+      <button role="tab" id="e-olv" aria-selected="false" aria-controls="olvidados" tabindex="-1"><svg class="ico"><use href="#i-clock"/></svg>Paquetes olvidados</button>
+    </div>
+    <div role="tabpanel" id="sin-app" aria-labelledby="e-sin">
+<div class="diff">
     <div>
       <div class="head reveal" style="margin-bottom:30px">
-        <h2>Funciona aunque no todos descarguen la app</h2>
+        <h3 class="h-sub">Funciona aunque no todos descarguen la app</h3>
         <p>Siempre habrá vecinos sin smartphone, sin internet o que no quieren otra app. UrbantIA está hecho para el edificio real.</p>
       </div>
       <div class="diff-list">
@@ -1252,13 +1305,11 @@
       <p class="board-tip"><svg class="ico"><use href="#i-zap"/></svg>Pruébalo: toca los botones como lo haría el guardia.</p>
     </div>
   </div>
-</section>
-
-<!-- FORGOTTEN PACKAGES -->
-<section class="sec" id="olvidados">
-  <div class="wrap forgot">
+    </div>
+    <div role="tabpanel" id="olvidados" aria-labelledby="e-olv" hidden>
+<div class="forgot">
     <div class="head reveal" style="margin:0">
-      <h2>Ningún paquete se queda olvidado en caseta</h2>
+      <h3 class="h-sub">Ningún paquete se queda olvidado en caseta</h3>
       <p>UrbantIA insiste por ti: recordatorios automáticos, alerta a administración a los 15 días y devolución ordenada a los 30. Arrastra los días para verlo.</p>
       <button class="play" id="playDays"><svg class="ico"><use href="#i-play"/></svg>Reproducir los 30 días</button>
     </div>
@@ -1282,6 +1333,25 @@
         <div class="who-box"><div class="k"><svg class="ico"><use href="#i-smartphone"/></svg>Residente</div><b id="resT">Aviso de llegada</b><p id="resP">Recibe su código de retiro al momento.</p></div>
         <div class="who-box"><div class="k"><svg class="ico"><use href="#i-shield"/></svg>Caseta y administración</div><b id="admT">En caseta</b><p id="admP">El paquete aparece en la lista de pendientes.</p></div>
       </div>
+    </div>
+  </div>
+    </div>
+  </div>
+</section>
+
+<!-- START -->
+<section class="sec" id="arranque">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Tu edificio funcionando en un día</h2>
+      <p>Sin obras, sin equipo especial y con acompañamiento en el arranque.</p>
+    </div>
+    <div class="start" id="start" role="list">
+      <span class="line" aria-hidden="true"></span>
+      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-database"/></svg></div><h3>Cargamos tu padrón</h3><p>Torres, departamentos y residentes desde un archivo, con indivisos. Y tu reglamento, para que el asistente lo conozca.</p></div>
+      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-smartphone"/></svg></div><h3>La caseta se instala</h3><p>Un teléfono o tablet con la app de guardia. Los turnos se dan de alta en el panel.</p></div>
+      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-users"/></svg></div><h3>Los residentes entran</h3><p>Reciben su acceso y agregan a quienes viven con ellos. Quien no quiera app, sigue atendido.</p></div>
+      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-monitor"/></svg></div><h3>Administras desde la web y el celular</h3><p>Panel web y app de administración con todo el edificio: paquetes, visitas, cuotas, avisos y asambleas.</p></div>
     </div>
   </div>
 </section>
@@ -1380,73 +1450,6 @@
   </div>
 </section>
 
-<!-- START -->
-<section class="sec" id="arranque">
-  <div class="wrap">
-    <div class="head reveal">
-      <h2>Tu edificio funcionando en un día</h2>
-      <p>Sin obras, sin equipo especial y con acompañamiento en el arranque.</p>
-    </div>
-    <div class="start" id="start" role="list">
-      <span class="line" aria-hidden="true"></span>
-      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-database"/></svg></div><h3>Cargamos tu padrón</h3><p>Torres, departamentos y residentes desde un archivo, con indivisos. Y tu reglamento, para que el asistente lo conozca.</p></div>
-      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-smartphone"/></svg></div><h3>La caseta se instala</h3><p>Un teléfono o tablet con la app de guardia. Los turnos se dan de alta en el panel.</p></div>
-      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-users"/></svg></div><h3>Los residentes entran</h3><p>Reciben su acceso y agregan a quienes viven con ellos. Quien no quiera app, sigue atendido.</p></div>
-      <div role="listitem"><div class="dot"><svg class="ico"><use href="#i-monitor"/></svg></div><h3>Administras desde la web y el celular</h3><p>Panel web y app de administración con todo el edificio: paquetes, visitas, cuotas, avisos y asambleas.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ROLES -->
-<section class="sec alt" id="roles">
-  <div class="wrap roles">
-    <div class="head reveal" style="margin:0">
-      <h2>Una app, tres vistas</h2>
-      <p>Cada quien ve solo lo que necesita para su trabajo.</p>
-    </div>
-    <div class="reveal d1">
-      <div class="seg" role="tablist" aria-label="Vistas por persona">
-        <button role="tab" id="r-res" aria-selected="true" aria-controls="rp-res"><svg class="ico"><use href="#i-smartphone"/></svg>Residente</button>
-        <button role="tab" id="r-gua" aria-selected="false" aria-controls="rp-gua" tabindex="-1"><svg class="ico"><use href="#i-shield"/></svg>Caseta</button>
-        <button role="tab" id="r-adm" aria-selected="false" aria-controls="rp-adm" tabindex="-1"><svg class="ico"><use href="#i-monitor"/></svg>Administración</button>
-      </div>
-      <div class="role-panel" role="tabpanel" id="rp-res" aria-labelledby="r-res">
-        <h3>Todo desde el teléfono</h3>
-        <ul>
-          <li><svg class="ico"><use href="#i-check"/></svg>Aviso al instante de paquetes y visitas</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Pases QR para sus invitados</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Reserva amenidades y sube sus pagos</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Vota en asambleas sin ir a la casa club</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Reporta fugas o ruido y ve el avance</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Pregunta al asistente del edificio a cualquier hora</li>
-        </ul>
-      </div>
-      <div class="role-panel" role="tabpanel" id="rp-gua" aria-labelledby="r-gua" hidden>
-        <h3>Rápido y sin errores</h3>
-        <ul>
-          <li><svg class="ico"><use href="#i-check"/></svg>Registra paquetes con foto o dictando por voz</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Escanea pases y gafetes de salida</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Sabe a quién avisar por interfón</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Funciona aunque se caiga el internet</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Ve los pases y visitas esperadas del día</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Cada guardia entra con su nombre de turno</li>
-        </ul>
-      </div>
-      <div class="role-panel" role="tabpanel" id="rp-adm" aria-labelledby="r-adm" hidden>
-        <h3>Control total del edificio</h3>
-        <ul>
-          <li><svg class="ico"><use href="#i-check"/></svg>Padrón, torres, guardias y turnos</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Cuotas, recargos y comprobantes</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Asambleas con indiviso y acta</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Historial auditable con responsable</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>App móvil y panel web, con varios condominios</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Asistente para cobranza, incidencias y avisos</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- FAQ -->
 <section class="sec" id="faq">
   <div class="wrap">
@@ -1489,7 +1492,7 @@
         <p>Paquetería, visitas, amenidades, cuotas, asambleas y un asistente con IA para condominios y edificios residenciales. Hecho en México.</p>
       </div>
       <div class="foot-cols">
-        <div class="foot-col"><h4>Producto</h4><a href="#como">Cómo funciona</a><a href="#modulos">Módulos</a><a href="#ia">Asistente IA</a><a href="#admin">App de administración</a><a href="#precios">Precios</a></div>
+        <div class="foot-col"><h4>Producto</h4><a href="#como">Cómo funciona</a><a href="#modulos">Módulos</a><a href="#ia">Asistente IA</a><a href="#admin">App de administración</a><a href="#edificio">Vecinos sin app</a><a href="#precios">Precios</a></div>
         <div class="foot-col"><h4>Empresa</h4><a href="#demo">Contacto</a><a href="#faq">Preguntas</a><a href="#">Aviso de privacidad</a></div>
         <div class="foot-col"><h4>Contacto</h4><a href="mailto:hola@urbantia.mx">hola@urbantia.mx</a><a href="#demo">Solicitar demo</a></div>
       </div>
@@ -1501,6 +1504,10 @@
   </div>
 </footer>
 
+<div class="dock" id="dock">
+  <a href="#precios" class="btn btn-primary">Calcular precio</a>
+  <a href="#demo" class="btn btn-ghost">Pedir demo</a>
+</div>
 <div class="toast-msg" id="toast" role="status" aria-live="polite"><svg class="ico"><use href="#i-check"/></svg><span id="toastTxt"></span></div>
 
 <script>
@@ -1537,7 +1544,7 @@
     if (!e.isIntersecting) return;
     links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['como', 'modulos', 'ia', 'admin', 'sin-app', 'olvidados', 'precios', 'arranque', 'roles', 'faq', 'demo'].forEach(id => spy.observe(document.getElementById(id)));
+  ['como', 'modulos', 'ia', 'admin', 'edificio', 'arranque', 'precios', 'faq', 'demo'].forEach(id => spy.observe(document.getElementById(id)));
 
   /* Reveal on scroll */
   if (reduce) $$('.reveal').forEach(el => el.classList.add('visible'));
@@ -1582,7 +1589,18 @@
     });
   };
   tabs($('.mx-tabs'));
-  tabs($('#roles .seg'));
+  tabs($('#edificio .seg'));
+  // Old links to #sin-app / #olvidados open the right tab
+  const openCase = () => { const t = { '#sin-app': '#e-sin', '#olvidados': '#e-olv' }[location.hash]; if (t) { $(t).click(); $('#edificio').scrollIntoView(); } };
+  openCase(); addEventListener('hashchange', openCase);
+
+  /* Mobile dock: visible after the hero, hidden while pricing or the final CTA are on screen */
+  const dock = $('#dock');
+  let pastHero = false, ctaVisible = new Set();
+  const paintDock = () => { const on = pastHero && !ctaVisible.size; dock.classList.toggle('on', on); document.body.classList.toggle('dock-on', on); };
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; paintDock(); }, { threshold: 0 }).observe($('#top'));
+  const ctaIO = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? ctaVisible.add(e.target) : ctaVisible.delete(e.target)); paintDock(); });
+  ['#precios', '#demo', 'footer'].forEach(sel => ctaIO.observe($(sel)));
 
   /* AI assistant demo: scripted conversations, no network */
   const CHAT = {
