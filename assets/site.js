@@ -1,0 +1,525 @@
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* Nav glass + reading progress */
+  const nav = $('#nav'), bar = $('#progress');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', scrollY > 24);
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+  };
+  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+
+  /* Mobile menu */
+  const mBtn = $('#menuBtn'), menu = $('#mobileMenu');
+  const setMenu = (open) => {
+    menu.classList.toggle('open', open);
+    mBtn.setAttribute('aria-expanded', open);
+    mBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    $('use', mBtn).setAttribute('href', open ? '#i-x' : '#i-menu');
+    if (open) nav.classList.add('scrolled'); else onScroll();
+  };
+  mBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); mBtn.focus(); } });
+
+  /* Current page in the nav */
+  const here = location.pathname.split('/').pop() || 'index.html';
+  $$('.nav-links a, .mobile-menu a').forEach(a => { if (a.getAttribute('href') === here) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); } });
+
+  /* Reveal on scroll */
+  if (reduce) $$('.reveal').forEach(el => el.classList.add('visible'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    $$('.reveal').forEach(el => io.observe(el));
+  }
+
+  /* Story: the active step drives the phone screen */
+  const stage = $('#stage'), steps = $$('.st');
+  if (stage) {
+  const stepIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    steps.forEach(s => s.classList.toggle('on', s === e.target));
+    stage.dataset.step = e.target.dataset.step;
+  }), { rootMargin: matchMedia('(max-width:900px)').matches ? '-72% 0px -26% 0px' : '-48% 0px -48% 0px' });
+  steps.forEach(s => stepIO.observe(s));
+  }
+
+  /* Toast */
+  const toast = $('#toast'); let tT;
+  const say = (msg) => { $('#toastTxt').textContent = msg; toast.classList.add('show'); clearTimeout(tT); tT = setTimeout(() => toast.classList.remove('show'), 2400); };
+
+  /* Tabs helper (modules + roles), with arrow-key support */
+  const tabs = (list, onSelect) => {
+    if (!list) return;
+    const ts = $$('[role=tab]', list);
+    const select = (t, focus) => {
+      ts.forEach(x => {
+        const on = x === t;
+        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) t.focus();
+      onSelect && onSelect(t);
+    };
+    ts.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => {
+        const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (d) { e.preventDefault(); select(ts[(i + d + ts.length) % ts.length], true); }
+      });
+    });
+  };
+  tabs($('#edificio .seg'));
+  // Old links to #sin-app / #olvidados open the right tab
+  const openCase = () => { const t = { '#sin-app': '#e-sin', '#olvidados': '#e-olv' }[location.hash]; if (t && $(t)) { $(t).click(); $('#edificio').scrollIntoView(); } };
+  openCase(); addEventListener('hashchange', openCase);
+
+  /* Hero orbit */
+  const orbit = $('#orbit');
+  if (orbit) {
+    const orbs = $$('.orb', orbit), scrs = $$('.oscr', orbit);
+    const show = (k) => { scrs.forEach(x => x.classList.toggle('on', x.dataset.s === k)); orbs.forEach(o => o.classList.toggle('on', o.dataset.scr === k)); };
+    // QR pattern for the visit pass
+    const qr = $('#qrSvg'); let seed = 7, cells = '';
+    const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#0B2545"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#0B2545"/>`;
+    for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) {
+      const inF = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+      if (!inF && rnd() > .52) cells += `<rect x="${x}" y="${y}" width="1" height="1" fill="#0B2545"/>`;
+    }
+    qr.innerHTML = cells + finder(0, 0) + finder(18, 0) + finder(0, 18);
+    const order = orbs.map(o => o.dataset.scr);
+    let i = -1, timer = null, paused = false;
+    const tick = () => { if (paused) return; i = (i + 1) % order.length; show(order[i]); };
+    const start = () => { if (reduce || timer) return; timer = setInterval(tick, 2800); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    new IntersectionObserver(([e]) => e.isIntersecting ? start() : stop()).observe(orbit);
+    orbs.forEach(o => {
+      const enter = () => { paused = true; i = order.indexOf(o.dataset.scr); show(o.dataset.scr); };
+      o.addEventListener('mouseenter', enter); o.addEventListener('focus', enter);
+      o.addEventListener('mouseleave', () => { paused = false; }); o.addEventListener('blur', () => { paused = false; });
+    });
+  }
+
+  /* Mobile dock: visible after the hero, hidden while pricing or the final CTA are on screen */
+  const dock = $('#dock');
+  let pastHero = false, ctaVisible = new Set();
+  const paintDock = () => { const on = pastHero && !ctaVisible.size; dock.classList.toggle('on', on); document.body.classList.toggle('dock-on', on); };
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; paintDock(); }, { threshold: 0 }).observe($('#orbit') || $('.page-hero'));
+  const ctaIO = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? ctaVisible.add(e.target) : ctaVisible.delete(e.target)); paintDock(); });
+  ['#precios', '#demo', '#siguiente', 'footer'].forEach(sel => $(sel) && ctaIO.observe($(sel)));
+
+  /* AI assistant demo: scripted conversations, no network */
+  const CHAT = {
+    res: {
+      sub: 'Torre A · 101 · Miguel',
+      hello: 'Hola, Miguel. Pregúntame del reglamento, tus paquetes, tu saldo o las amenidades.',
+      qs: [
+        { q: '¿Hasta qué hora puedo usar la alberca?', a: 'La alberca abre de <b>7:00 a 21:00</b>, todos los días menos el lunes, que es de mantenimiento. Puedes llevar hasta <b>4 invitados</b> por departamento.', src: 'Reglamento interno · art. 18' },
+        { q: '¿Cuánto debo de mantenimiento?', a: 'Tienes pendiente la cuota de diciembre: <b class="num">$1,850.00</b>. Vence el día <b>10</b>; después se aplica un recargo de 5%.', src: 'Tu estado de cuenta' },
+        { q: 'Apártame el asador el sábado a las 2', a: 'El Asador 2 está libre el sábado de 14:00 a 18:00. Te dejo la reserva lista:', card: { k: 'Reserva', i: 'calendar', tone: 'cyan', t: 'Asador 2', m: 'Sábado · 14:00 a 18:00 · hasta 15 personas', ok: 'Reservado. Lo ves en tus reservas.' } },
+        { q: '¿Se permiten mascotas en el elevador?', a: 'No encontré eso en los documentos del edificio y prefiero no adivinar. <b>Le pasé tu pregunta a la administración</b> para que la responda.', src: 'Enviada a la administración', gap: true },
+      ],
+    },
+    adm: {
+      sub: 'Administración · 120 departamentos',
+      hello: 'Hola, Laura. Puedo revisar cobranza, adeudos, comprobantes, incidencias y reservas, o preparar un aviso.',
+      qs: [
+        { q: '¿Quién debe más de dos cuotas?', a: '<b>3 departamentos</b> deben dos cuotas o más:', rows: [['Torre B · 204', '3 cuotas', '$5,550.00'], ['Torre A · 302', '2 cuotas', '$3,700.00'], ['Torre C · 110', '2 cuotas', '$3,700.00']], foot: 'Total vencido: <b class="num">$12,950.00</b>', src: 'Finanzas · hoy' },
+        { q: '¿Qué comprobantes faltan por revisar?', a: 'Tienes <b>4 comprobantes</b> por revisar, por <b class="num">$7,400.00</b> en total. El más antiguo es de Torre A · 101, subido hace 3 días.', src: 'Finanzas · comprobantes' },
+        { q: '¿Cuántas incidencias siguen abiertas?', a: 'Hay <b>5 abiertas</b>: 2 fugas, 2 luminarias y 1 de ruido. La más antigua es la fuga de Torre B, reportada hace 6 días.', src: 'Incidencias' },
+        { q: 'Avisa que mañana cortan el agua de 9 a 13 h', a: 'Preparé el aviso para todos los residentes. Revísalo antes de publicarlo:', card: { k: 'Aviso', i: 'bell', tone: 'amber', t: 'Corte de agua mañana', m: 'Mañana de 9:00 a 13:00 no habrá agua en ninguna torre. Te recomendamos guardar agua desde hoy.', ok: 'Publicado. Ya les llegó a los residentes.' } },
+      ],
+    },
+  };
+  const log = $('#chatLog'), chips = $('#chatChips'), sub = $('#chatSub');
+  if (log) {
+    let who = 'res', used = new Set(), busy = false, gen = 0;
+    const ico = (id) => `<svg class="ico"><use href="#i-${id}"/></svg>`;
+    const add = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
+    const renderChips = () => {
+      const left = CHAT[who].qs.filter((_, i) => !used.has(i));
+      chips.innerHTML = '';
+      if (!left.length) {
+        chips.innerHTML = `<p class="chat-done">Eso es todo en la demo. <button type="button" id="chatAgain">Empezar de nuevo</button></p>`;
+        $('#chatAgain').addEventListener('click', () => reset(who, true));
+        return;
+      }
+      CHAT[who].qs.forEach((x, i) => {
+        if (used.has(i)) return;
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip'; b.disabled = busy;
+        b.innerHTML = ico('send') + x.q;
+        b.addEventListener('click', () => ask(i));
+        chips.appendChild(b);
+      });
+    };
+    const answer = (x) => {
+      let h = x.a;
+      if (x.rows) h += '<div class="rows">' + x.rows.map(r => `<div>${r[0]}<span>${r[1]}</span><span class="num">${r[2]}</span></div>`).join('') + '</div>';
+      if (x.foot) h += `<p class="foot-l">${x.foot}</p>`;
+      if (x.src) h += `<span class="src${x.gap ? ' gap' : ''}">${ico(x.gap ? 'message' : 'file')}${x.src}</span>`;
+      add('msg bot', h);
+      if (!x.card) return;
+      const c = x.card;
+      const card = add('propose', `<div class="k"><span class="s-bub tone-${c.tone}">${ico(c.i)}</span>${c.k} · por confirmar</div><b>${c.t}</b><p>${c.m}</p><div class="acts"><button type="button" class="yes">Confirmar</button><button type="button" class="no">Cancelar</button></div>`);
+      const done = (ok) => {
+        $('.acts', card).remove();
+        if (ok) card.insertAdjacentHTML('beforeend', `<div class="ok">${ico('check')}${c.ok}</div>`);
+        else { card.classList.add('off'); card.insertAdjacentHTML('beforeend', `<p style="margin-top:8px">Cancelado. No se hizo ningún cambio.</p>`); }
+        log.scrollTop = log.scrollHeight;
+      };
+      $('.yes', card).addEventListener('click', () => done(true));
+      $('.no', card).addEventListener('click', () => done(false));
+    };
+    const ask = (i) => {
+      if (busy) return;
+      const x = CHAT[who].qs[i], g = gen;
+      used.add(i); busy = true; renderChips();
+      add('msg me', x.q);
+      const t = add('msg bot typing', '<i></i><i></i><i></i>');
+      t.setAttribute('aria-label', 'Escribiendo');
+      setTimeout(() => {
+        if (g !== gen) return;
+        t.remove(); answer(x); busy = false; renderChips();
+      }, reduce ? 0 : 950);
+    };
+    const reset = (w, keepFocus) => {
+      gen++; who = w; used = new Set(); busy = false;
+      $$('.seg-ink button').forEach(b => b.setAttribute('aria-pressed', b.dataset.who === w));
+      sub.textContent = CHAT[w].sub;
+      log.innerHTML = '';
+      add('msg bot', CHAT[w].hello);
+      renderChips();
+      if (keepFocus) { const f = $('.chip', chips); f && f.focus(); }
+    };
+    $$('.seg-ink button').forEach(b => b.addEventListener('click', () => { if (b.dataset.who !== who) reset(b.dataset.who); }));
+    reset('res');
+  }
+
+
+  /* "Nobody left out" board */
+if ($('#pending')) {
+  const pend = $('#pending');
+  $$('.board button.act').forEach(b => b.addEventListener('click', () => {
+    const row = b.closest('.row-n');
+    if (row.classList.contains('done')) return;
+    const now = new Date(), hh = String(now.getHours()).padStart(2, '0'), mm = String(now.getMinutes()).padStart(2, '0');
+    row.classList.add('done');
+    b.innerHTML = `<svg class="ico"><use href="#i-check"/></svg>${b.dataset.done} ${hh}:${mm}`;
+    b.setAttribute('aria-disabled', 'true');
+    const left = $$('.board .row-n:not(.done)').length;
+    pend.textContent = left;
+    if (!left) say('Todo avisado. Queda registrado con hora y guardia.');
+  }));
+  }
+
+  /* Forgotten packages day scrubber */
+if ($('#days')) {
+  const days = $('#days'), fill = $('#fill'), thumb = $('#thumb');
+  const fmt = (d) => { const t = new Date(2026, 11, 17); t.setDate(t.getDate() + d); return t.toLocaleDateString('es-MX', { day: 'numeric', month: 'long' }); };
+  const stageFor = (d) => {
+    if (d < 3) return { pill: ['Recién llegado', 'p-blue'], rT: 'Aviso de llegada', rP: 'Recibió su código de retiro al momento.', aT: 'En caseta', aP: 'El paquete aparece en la lista de pendientes.' };
+    if (d < 15) {
+      const n = Math.floor((d - 3) / 4) + 1, next = 3 + n * 4;
+      const today = (d - 3) % 4 === 0;
+      return { pill: [`Recordatorio ${n}`, 'p-blue'], rT: today ? `Recordatorio ${n} enviado hoy` : `Recordatorio ${n} enviado`, rP: `UrbantIA le recuerda cada 4 días. Siguiente: día ${next < 15 ? next : 15}.`, aT: 'En caseta', aP: 'Si no tiene app, la caseta lo ve en "Por avisar" para avisarle por interfón.' };
+    }
+    if (d < 30) return { pill: ['Olvidado', 'p-amber'], rT: 'Último aviso', rP: `"Tu paquete se devolverá el ${fmt(30 - d)}." Fecha real de devolución incluida.`, aT: 'Alerta en "Olvidados"', aP: 'Administración y caseta lo ven con los días que lleva y la fecha de devolución.' };
+    return { pill: ['Por devolver', 'p-red'], rT: 'Aviso de devolución', rP: 'Recibe el aviso de que su paquete fue devuelto, con fecha y motivo.', aT: 'El guardia lo marca devuelto', aP: 'Queda registrado quién lo devolvió, cuándo y por qué.' };
+  };
+  const paintDays = () => {
+    const d = +days.value, p = d / 30 * 100, s = stageFor(d);
+    fill.style.width = p + '%'; thumb.style.left = p + '%';
+    $('#dayN').textContent = d;
+    $('#dayLbl').textContent = d === 1 ? 'día en caseta' : 'días en caseta';
+    const pill = $('#dayPill'); pill.textContent = s.pill[0]; pill.className = 'pill ' + s.pill[1];
+    $('#resT').textContent = s.rT; $('#resP').textContent = s.rP;
+    $('#admT').textContent = s.aT; $('#admP').textContent = s.aP;
+    days.setAttribute('aria-valuetext', `${d} días: ${s.pill[0]}`);
+    $$('.track .mk.big').forEach((m, i) => m.classList.toggle('hit', d >= [0, 15, 30][i]));
+  };
+  days.addEventListener('input', () => { stopPlay(); paintDays(); });
+  paintDays();
+  let playT = null;
+  const stopPlay = () => { if (playT) { clearInterval(playT); playT = null; } };
+  const play = (to = 30) => {
+    stopPlay(); if (+days.value >= to) days.value = 0;
+    playT = setInterval(() => { days.value = +days.value + 1; paintDays(); if (+days.value >= to) stopPlay(); }, reduce ? 0 : 110);
+  };
+  $('#playDays').addEventListener('click', () => play(30));
+  if (!reduce) {
+    const fio = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { fio.disconnect(); setTimeout(() => { if (+days.value === 0) play(15); }, 500); }
+    }), { threshold: .6 });
+    fio.observe($('#track'));
+  }
+  }
+
+  /* Pricing calculator: three account types, each with its own features and quantity.
+     PRICES is the single source of truth for every number shown in the calculator. */
+if ($('#precios')) {
+  const PRICES = {
+    res: { n: 'Residente', unit: 'depto', unitPl: 'deptos', all: 14, min: 40, volFrom: 301, volDisc: .10, f: {
+      paq:    { n: 'Avisos de paquetes', d: 'Aviso al instante con foto y código de retiro, recordatorios', p: 3, i: 'package', t: 'blue' },
+      pases:  { n: 'Pases QR para visitas', d: 'Invitados y personal con horario, aviso cuando llegan', p: 3, i: 'qr', t: 'violet' },
+      amen:   { n: 'Reservar amenidades', d: 'Horarios, aforo y reglas, sin dobles reservas', p: 2, i: 'calendar', t: 'cyan' },
+      avisos: { n: 'Avisos y reportes', d: 'Comunicados oficiales y reportes con seguimiento', p: 2, i: 'bell', t: 'amber' },
+      asam:   { n: 'Votar en asambleas', d: 'Asistencia y voto desde el teléfono', p: 2, i: 'vote', t: 'violet' },
+      cuenta: { n: 'Estado de cuenta y pagos', d: 'Adeudos, saldo y subir comprobantes', p: 3, i: 'dollar', t: 'green' },
+      ia:     { n: 'Asistente con IA', d: 'Responde con el reglamento y sus datos; prepara reservas y pases', p: 3, i: 'sparkle', t: 'blue' },
+    } },
+    cas: { n: 'Caseta', unit: 'caseta', unitPl: 'casetas', all: 299, min: 1, f: {
+      paq:    { n: 'Recepción de paquetes', d: 'Lectura de la guía con foto o dictado, entrega con código o firma', p: 199, i: 'scan', t: 'blue' },
+      vis:    { n: 'Control de visitas', d: 'Escaneo de pases QR, gafete de salida y bitácora', p: 149, i: 'qr', t: 'violet' },
+    }, incl: 'Incluye sin costo: funciona sin internet, turnos de guardias y lista de vecinos sin app.' },
+    adm: { n: 'Administración', unit: 'administrador', unitPl: 'administradores', all: 349, min: 1, extra: 99, f: {
+      base:   { n: 'Panel web y app de administración', d: 'Padrón, avisos, incidencias, amenidades y reportes', p: 149, i: 'monitor', t: 'blue', fixed: true },
+      fin:    { n: 'Finanzas', d: 'Cuotas, recargos, comprobantes y exportar a Excel', p: 149, i: 'dollar', t: 'green' },
+      asam:   { n: 'Asambleas', d: 'Convocatoria, quórum por indiviso, votos y acta', p: 79, i: 'vote', t: 'violet' },
+      ia:     { n: 'Asistente con IA', d: 'Cobranza, adeudos e incidencias al momento; redacta avisos', p: 79, i: 'sparkle', t: 'cyan' },
+    } },
+  };
+  // Module bundles used by the quick presets and the "Agregar a mi cotización" buttons in Módulos
+  const BUNDLES = {
+    caseta:    { n: 'Caseta', res: ['paq', 'pases'], cas: ['paq', 'vis'], adm: [] },
+    comunidad: { n: 'Comunidad', res: ['amen', 'avisos', 'asam'], cas: [], adm: ['asam'] },
+    finanzas:  { n: 'Finanzas', res: ['cuenta'], cas: [], adm: ['fin'] },
+    ia:        { n: 'Asistente con IA', res: ['ia'], cas: [], adm: ['ia'] },
+  };
+  // A feature on one account that needs its counterpart on another to work
+  const NEEDS = [
+    [['res', 'paq'], ['cas', 'paq'], 'Para avisar paquetes, la caseta necesita <b>Recepción de paquetes</b>.'],
+    [['cas', 'paq'], ['res', 'paq'], 'Agrega <b>Avisos de paquetes</b> para que cada residente reciba su código.'],
+    [['res', 'pases'], ['cas', 'vis'], 'Para validar los pases QR, la caseta necesita <b>Control de visitas</b>.'],
+    [['cas', 'vis'], ['res', 'pases'], 'Agrega <b>Pases QR para visitas</b> para que los residentes autoricen desde su app.'],
+    [['res', 'cuenta'], ['adm', 'fin'], 'Para mostrar estados de cuenta, la administración necesita <b>Finanzas</b>.'],
+    [['res', 'asam'], ['adm', 'asam'], 'Para votar, la administración necesita <b>Asambleas</b>.'],
+  ];
+  const ACCTS = ['res', 'cas', 'adm'];
+  const money = (n, dec = 0) => '$' + n.toLocaleString('es-MX', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const uR = $('#unitsR'), uN = $('#unitsN'), sw = $('#switching');
+  const qtyEl = { cas: $('#qty-cas'), adm: $('#qty-adm') };
+
+  ACCTS.forEach(a => {
+    const A = PRICES[a];
+    $(`#mods-${a}`).innerHTML = Object.entries(A.f).map(([k, f]) => `
+      <label class="mod-opt${f.fixed ? ' fixed' : ''}">
+        <input type="checkbox" name="f-${a}" value="${k}"${f.fixed ? ' checked disabled' : ''} />
+        <span class="box"><svg class="ico"><use href="#i-check"/></svg></span>
+        <span class="bub tone-${f.t}"><svg class="ico"><use href="#i-${f.i}"/></svg></span>
+        <span><b>${f.n}</b><small>${f.d}${f.fixed ? ' · siempre incluido' : ''}</small></span>
+        <span class="pr num">${money(f.p)}<small> /${A.unit}</small></span>
+      </label>`).join('') + (A.incl ? `<p class="incl"><svg class="ico"><use href="#i-check"/></svg>${A.incl}</p>` : '');
+    $(`[data-bundle="${a}"]`).innerHTML = `Todas: <span class="num">${money(A.all)}</span> /${A.unit}`;
+  });
+  const boxes = (a) => $$(`input[name=f-${a}]`);
+  const sel = (a) => boxes(a).filter(b => b.checked).map(b => b.value);
+  const setSel = (a, list) => boxes(a).forEach(b => { if (!PRICES[a].f[b.value].fixed) b.checked = list.includes(b.value); });
+  const has = ([a, k]) => sel(a).includes(k);
+
+  // Price of one account with the chosen features; everything selected (or more expensive) = "all" price
+  const acctRate = (a, fs) => {
+    const A = PRICES[a], keys = Object.keys(A.f);
+    const list = fs.reduce((s, k) => s + A.f[k].p, 0);
+    const optional = keys.filter(k => !A.f[k].fixed);
+    const onlyFixed = fs.every(k => A.f[k].fixed);
+    const allOn = keys.every(k => fs.includes(k));
+    const capped = !allOn && list >= A.all;
+    return { list, rate: allOn || capped ? A.all : list, allOn, capped, onlyFixed, optional };
+  };
+
+  const calc = () => {
+    const units = Math.max(1, Math.min(5000, Math.round(+uN.value || 0)));
+    const out = { units, acct: {}, monthly: 0, list: 0 };
+    for (const a of ACCTS) {
+      const A = PRICES[a], fs = sel(a), r = acctRate(a, fs);
+      let qty = a === 'res' ? units : Math.max(A.min, Math.round(+qtyEl[a].value || A.min));
+      const active = a === 'adm' ? true : fs.length > 0;
+      const billable = a === 'res' ? Math.max(units, A.min) : qty;
+      const disc = a === 'res' && r.allOn && units >= A.volFrom ? A.volDisc : 0;
+      const rate = active ? +(r.rate * (1 - disc)).toFixed(2) : 0;
+      // Additional administrators share the first one's features at a flat price
+      const extraN = A.extra && active ? billable - 1 : 0;
+      const sub = +((A.extra ? Math.min(billable, 1) : billable) * rate + extraN * (A.extra || 0)).toFixed(2);
+      out.acct[a] = { ...r, fs, qty, billable, disc, rate, sub, active, extraN };
+      out.monthly += sub;
+      out.list += active ? (A.extra ? r.list + extraN * A.extra : billable * r.list) : 0;
+    }
+    out.monthly = +out.monthly.toFixed(2);
+    out.free = sw.getAttribute('aria-checked') === 'true' ? 2 : 1;
+    out.firstYear = out.monthly * (12 - out.free);
+    out.allEverything = ACCTS.every(a => out.acct[a].allOn);
+    return out;
+  };
+
+  const tip = () => {
+    for (const [from, to, msg] of NEEDS) if (has(from) && !has(to)) return { msg, add: to };
+    const q = calc();
+    for (const a of ACCTS) {
+      const A = PRICES[a], r = q.acct[a];
+      if (!r.active || r.allOn || r.onlyFixed) continue;
+      const missing = Object.keys(A.f).filter(k => !r.fs.includes(k));
+      const extra = A.all - r.rate;
+      if (missing.length && extra <= Math.min(...missing.map(k => A.f[k].p)))
+        return { msg: extra <= 0 ? `${A.n}: con lo que elegiste, <b>todas las funciones</b> te salen al mismo precio.` : `${A.n}: agrega lo que falta por solo <b class="num">${money(extra)}</b> más por ${A.unit} y tienes todas las funciones.`, addAll: a };
+    }
+    if (q.acct.res.allOn && q.units >= 250 && q.units < PRICES.res.volFrom) return { msg: `A partir de ${PRICES.res.volFrom} departamentos, residentes con todas las funciones tiene 10% de descuento.` };
+    return null;
+  };
+
+  let lastTotal = null;
+  const render = () => {
+    const q = calc();
+    const any = q.monthly > 0;
+    $('#qBody').hidden = !any; $('#qEmpty').hidden = any;
+    ACCTS.forEach(a => {
+      const r = q.acct[a];
+      $(`#sub-${a}`).textContent = r.active ? money(r.sub) : '—';
+      $(`[data-bundle="${a}"]`).classList.toggle('on', r.allOn || r.capped);
+    });
+    $('#planName').textContent = q.allEverything ? 'Todo incluido' : 'A tu medida';
+    $$('.add-btn').forEach(b => {
+      const B = BUNDLES[b.dataset.add], on = ACCTS.every(a => B[a].every(k => sel(a).includes(k)));
+      b.setAttribute('aria-pressed', on);
+      b.innerHTML = on ? '<svg class="ico"><use href="#i-check"/></svg>En tu cotización' : '<svg class="ico"><use href="#i-plus"/></svg>Agregar a mi cotización';
+    });
+    if (!any) { $('#srTotal').textContent = 'Sin funciones seleccionadas'; return; }
+
+    const tot = $('#total'); tot.textContent = money(q.monthly);
+    if (lastTotal !== null && lastTotal !== q.monthly && !reduce) { tot.classList.remove('bump'); void tot.offsetWidth; tot.classList.add('bump'); }
+    lastTotal = q.monthly;
+    $('#perU').textContent = money(q.monthly / q.units, 2);
+
+    const L = [];
+    for (const a of ACCTS) {
+      const A = PRICES[a], r = q.acct[a];
+      if (!r.active) continue;
+      const what = r.allOn ? 'todas las funciones' : r.capped ? 'todas las funciones, al mismo precio que tu selección' : r.fs.map(k => A.f[k].n).join(', ');
+      const qtyTxt = r.extraN ? `1 × ${money(r.rate)} + ${r.extraN} adicional${r.extraN > 1 ? 'es' : ''} × ${money(A.extra)}` : `${r.billable} ${r.billable === 1 ? A.unit : A.unitPl} × ${money(r.rate, r.rate % 1 ? 2 : 0)}`;
+      L.push([`<b>${A.n}</b> · ${qtyTxt}<small>${what}</small>`, money(r.sub)]);
+    }
+    const saved = q.list - q.monthly;
+    if (saved > 0.5) L.push(['Ahorro por elegir todas las funciones', '−' + money(saved) + ' /mes', 'save']);
+    if (q.acct.res.disc) L.push(['Incluye descuento por volumen (10%)', '', 'save']);
+    if (q.acct.res.active && q.units < PRICES.res.min) L.push([`Mínimo facturable: ${PRICES.res.min} deptos`, `tienes ${q.units}`]);
+    L.push([`Primer año (${q.free === 2 ? '2 meses gratis' : '1 mes de prueba gratis'})`, money(q.firstYear), 'first']);
+    $('#lines').innerHTML = L.map(([a, b, c]) => `<div class="ln ${c || ''}"><span>${a}</span><span class="num">${b}</span></div>`).join('');
+
+    const t = tip(), tp = $('#tip'), tt = $('#tipTxt');
+    tp.hidden = !t;
+    if (t) {
+      tt.innerHTML = t.msg + (t.add || t.addAll ? ' <button type="button" id="tipAdd">Agregar</button>' : '');
+      const ab = $('#tipAdd', tt);
+      if (ab) ab.addEventListener('click', () => {
+        if (t.add) setSel(t.add[0], [...sel(t.add[0]), t.add[1]]);
+        else setSel(t.addAll, Object.keys(PRICES[t.addAll].f));
+        render(); say('Agregado a tu cotización');
+      });
+    }
+    $('#srTotal').textContent = `Total: ${money(q.monthly)} al mes más IVA`;
+
+    const lines = ACCTS.filter(a => q.acct[a].active).map(a => {
+      const A = PRICES[a], r = q.acct[a];
+      const qtyTxt = r.extraN ? `1 × ${money(r.rate)} + ${r.extraN} adicional(es) × ${money(A.extra)}` : `${r.billable} ${r.billable === 1 ? A.unit : A.unitPl} × ${money(r.rate, 2)}`;
+      return `${A.n}: ${qtyTxt} = ${money(r.sub)} (${r.allOn || r.capped ? 'todas las funciones' : r.fs.map(k => A.f[k].n).join(', ')})`;
+    });
+    const body = [`Hola, me interesa UrbantIA para mi condominio.`, ``, `Departamentos: ${q.units}`, ...lines, `Total estimado: ${money(q.monthly)} al mes + IVA`, q.free === 2 ? 'Vengo de otro sistema.' : '', ``, `Cotización: ${shareURL()}`].filter(x => x !== '').join('\n');
+    $('#mailQuote').href = `mailto:hola@urbantia.mx?subject=${encodeURIComponent('Cotización UrbantIA · ' + q.units + ' deptos')}&body=${encodeURIComponent(body)}`;
+  };
+
+  const shareURL = () => {
+    const q = calc(), u = new URL(location.href);
+    u.hash = 'precios'; u.search = '';
+    u.searchParams.set('deptos', q.units);
+    u.searchParams.set('residente', sel('res').join(','));
+    u.searchParams.set('casetas', q.acct.cas.qty);
+    u.searchParams.set('caseta', sel('cas').join(','));
+    u.searchParams.set('admins', q.acct.adm.qty);
+    u.searchParams.set('admin', sel('adm').filter(k => !PRICES.adm.f[k].fixed).join(','));
+    if (q.free === 2) u.searchParams.set('cambio', '1');
+    return u.toString();
+  };
+
+  const applyBundles = (names) => {
+    ACCTS.forEach(a => setSel(a, [...new Set(names.flatMap(n => BUNDLES[n][a]))]));
+  };
+
+  const setUnits = (v, from) => {
+    v = Math.max(1, Math.min(5000, Math.round(+v || 0)));
+    if (from !== 'n') uN.value = v;
+    uR.value = Math.min(1000, Math.max(10, v));
+    uR.style.setProperty('--p', ((uR.value - 10) / 990 * 100) + '%');
+    render();
+  };
+  const setQty = (a, v) => {
+    const el = qtyEl[a];
+    el.value = Math.max(+el.min, Math.min(+el.max, Math.round(+v || +el.min)));
+    render();
+  };
+  uR.addEventListener('input', () => setUnits(uR.value, 'r'));
+  uN.addEventListener('input', () => { if (uN.value !== '') setUnits(uN.value, 'n'); });
+  uN.addEventListener('blur', () => setUnits(uN.value));
+  $$('.presets button[data-u]').forEach(b => b.addEventListener('click', () => setUnits(b.dataset.u)));
+  $$('.stepper').forEach(s => {
+    const a = s.dataset.qty, el = qtyEl[a];
+    $$('button', s).forEach(b => b.addEventListener('click', () => setQty(a, +el.value + +b.dataset.d)));
+    el.addEventListener('input', () => { if (el.value !== '') render(); });
+    el.addEventListener('blur', () => setQty(a, el.value));
+  });
+  $$('[data-quick]').forEach(b => b.addEventListener('click', () => {
+    applyBundles(b.dataset.quick === 'all' ? Object.keys(BUNDLES) : b.dataset.quick.split(','));
+    render(); say(`${b.textContent} aplicado en las tres cuentas`);
+  }));
+  ACCTS.forEach(a => boxes(a).forEach(b => b.addEventListener('change', render)));
+  sw.addEventListener('click', () => { sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') !== 'true'); render(); });
+  tabs($('.acct-tabs'));
+
+  $$('.add-btn').forEach(b => b.addEventListener('click', () => {
+    const B = BUNDLES[b.dataset.add], on = !ACCTS.every(a => B[a].every(k => sel(a).includes(k)));
+    ACCTS.forEach(a => setSel(a, on ? [...new Set([...sel(a), ...B[a]])] : sel(a).filter(k => !B[a].includes(k))));
+    render();
+    say(on ? `${B.n} agregado a tu cotización` : `${B.n} quitado de tu cotización`);
+  }));
+
+  $('#copyQuote').addEventListener('click', async () => {
+    const url = shareURL();
+    try { await navigator.clipboard.writeText(url); say('Enlace copiado'); }
+    catch { prompt('Copia este enlace:', url); }
+  });
+
+  $('#fine').textContent = `Precios en MXN al mes, más IVA. Residentes: por departamento, mínimo ${PRICES.res.min} departamentos facturables y 10% de descuento con todas las funciones a partir de ${PRICES.res.volFrom}. Caseta: por teléfono o tablet de acceso. Administración: precio del primer administrador según sus funciones; cada adicional $${PRICES.adm.extra} con las mismas funciones. 1 mes de prueba gratis.`;
+
+  // Restore a shared quote from the URL (default: Caseta). Old links with ?funciones= still work.
+  const P = new URLSearchParams(location.search);
+  const list = (k) => (P.get(k) || '').split(',').filter(Boolean);
+  if (P.has('residente') || P.has('caseta') || P.has('admin')) {
+    setSel('res', list('residente')); setSel('cas', list('caseta')); setSel('adm', list('admin'));
+    qtyEl.cas.value = P.get('casetas') || 1; qtyEl.adm.value = P.get('admins') || 1;
+  } else if (P.has('funciones')) {
+    const old = list('funciones'), map = { paqueteria: 'caseta', visitas: 'caseta', amenidades: 'comunidad', avisos: 'comunidad', asambleas: 'comunidad', finanzas: 'finanzas' };
+    applyBundles([...new Set(old.map(k => map[k]).filter(Boolean))]);
+  } else if (P.has('agregar')) {
+    applyBundles([...new Set(['caseta', ...list('agregar').filter(k => BUNDLES[k])])]);
+    say('Agregado a tu cotización');
+  } else applyBundles(['caseta']);
+  if (P.get('cambio') === '1') sw.setAttribute('aria-checked', 'true');
+  setUnits(P.get('deptos') || 120);
+  }
+
+  /* "Start" line draws when visible */
+  const sIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('drawn'); sIO.disconnect(); } }), { threshold: .4 });
+  if ($('#start')) sIO.observe($('#start'));
+
+  /* FAQ accordion (one open at a time) */
+  $$('.qa button').forEach(b => b.addEventListener('click', () => {
+    const qa = b.closest('.qa'), open = !qa.classList.contains('open');
+    $$('.qa').forEach(x => { x.classList.remove('open'); $('button', x).setAttribute('aria-expanded', 'false'); });
+    if (open) { qa.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  }));
+})();
