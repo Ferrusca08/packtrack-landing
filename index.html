@@ -127,100 +127,25 @@
 
 <main id="main">
 <section class="hero on-ink" id="top">
-  <div class="wrap hero-c">
-    <h1 class="reveal">Tu condominio, <em>en orden.</em></h1>
-    <p class="lead reveal d1">Caseta, residentes y administración en una sola app, con asistente de IA.</p>
-    <div class="hero-actions reveal d2">
-      <a href="#precios" class="btn btn-primary">Calcula tu precio <svg class="ico"><use href="#i-arrow"/></svg></a>
-      <a href="#demo" class="btn btn-line">Pedir demo</a>
+  <div class="wrap hero-t">
+    <div class="hero-copy">
+      <h1 class="reveal">Tu condominio, <em>en orden.</em></h1>
+      <p class="lead reveal d1">Caseta, residentes y administración en una sola app, con asistente de IA.</p>
+      <div class="hero-actions reveal d2">
+        <a href="#precios" class="btn btn-primary">Arma tu plan <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a href="#demo" class="btn btn-line">Pedir demo</a>
+      </div>
+      <p class="hero-note reveal d2">Pagas solo las funciones que tu edificio usa.</p>
+    </div>
+    <div class="ht" id="heroTower" data-mount="mountHero">
+      <div class="ht-svg" role="img" aria-label="Un edificio en tres capas que se encienden: caseta, residentes y administración"><svg viewBox="0 36 440 364" aria-hidden="true"></svg></div>
+      <nav class="ht-labs" aria-label="Explora UrbantIA">
+      <div class="ht-lab" data-layer="adm"><b><i></i>Administración</b><span>Cobranza, asambleas y asistente en tu celular</span><span class="ht-links"><a href="administracion.html">Administración<svg class="ico"><use href="#i-arrow"/></svg></a><a href="cuotas.html">Cuotas y pagos<svg class="ico"><use href="#i-arrow"/></svg></a></span></div>
+      <div class="ht-lab" data-layer="res"><b><i></i>Residentes</b><span>Avisos de paquetes, pases QR, amenidades y asistente</span><span class="ht-links"><a href="comunidad.html">Comunidad<svg class="ico"><use href="#i-arrow"/></svg></a><a href="asistente.html">Asistente IA<svg class="ico"><use href="#i-arrow"/></svg></a></span></div>
+      <div class="ht-lab" data-layer="cas"><b><i></i>Caseta</b><span>Paquetes y visitas, aun sin internet</span><span class="ht-links"><a href="paquetes.html">Paquetes<svg class="ico"><use href="#i-arrow"/></svg></a><a href="visitas.html">Visitas QR<svg class="ico"><use href="#i-arrow"/></svg></a></span></div>
+      </nav>
     </div>
   </div>
-
-  <nav class="wrap orbit reveal d2" id="orbit" aria-label="Explora UrbantIA">
-    <div class="orb-col l">
-      <a class="orb" href="paquetes.html" data-scr="paq"><span class="ob tone-blue"><svg class="ico"><use href="#i-package"/></svg></span><span><b>Paquetes</b><small>Foto y aviso al instante</small></span></a>
-      <a class="orb" href="visitas.html" data-scr="vis"><span class="ob tone-violet"><svg class="ico"><use href="#i-qr"/></svg></span><span><b>Visitas QR</b><small>Pases con horario</small></span></a>
-      <a class="orb" href="comunidad.html" data-scr="com"><span class="ob tone-cyan"><svg class="ico"><use href="#i-users"/></svg></span><span><b>Comunidad</b><small>Amenidades y asambleas</small></span></a>
-    </div>
-
-    <div class="orb-phone" aria-hidden="true">
-      <div class="phone">
-        <div class="island"></div>
-        <div class="screen" id="orbScreen">
-          <div class="oscr on" data-s="home">
-            <div class="s-hero"><div class="s-eyebrow">Torre A · 101</div><div class="s-title">Hola, Miguel</div>
-              <div class="s-stats"><div class="s-stat"><b>1</b><small>Por recoger</small></div><div class="s-stat"><b>2</b><small>Pases</small></div><div class="s-stat"><b>$0</b><small>Saldo</small></div></div></div>
-            <div class="s-body">
-              <div class="s-card"><div class="s-bub tone-blue"><svg class="ico"><use href="#i-package"/></svg></div><div><div class="t">Amazon</div><div class="m">Llegó hoy · 10:42</div></div><span class="s-chip" style="background:var(--primary-l);color:var(--primary)">En caseta</span></div>
-              <div class="s-card"><div class="s-bub tone-violet"><svg class="ico"><use href="#i-vote"/></svg></div><div><div class="t">Asamblea ordinaria</div><div class="m">3 puntos por votar</div></div></div>
-              <div class="s-card"><div class="s-bub tone-cyan"><svg class="ico"><use href="#i-calendar"/></svg></div><div><div class="t">Asador</div><div class="m">Sábado · 14:00</div></div></div>
-            </div>
-            <div class="s-tab"><span class="on"><svg class="ico"><use href="#i-home"/></svg>Inicio</span><span><svg class="ico"><use href="#i-package"/></svg>Paquetes</span><span><svg class="ico"><use href="#i-qr"/></svg>Visitas</span><span><svg class="ico"><use href="#i-sparkle"/></svg>Asistente</span></div>
-          </div>
-
-          <div class="oscr" data-s="paq">
-            <div class="s-hero"><div class="s-eyebrow">Paquetes</div><div class="s-title">Llegó tu paquete</div></div>
-            <div class="s-body">
-              <div class="s-photo"><div class="lb"><i></i><i></i><i class="w"></i><span>TORRE A · 101</span></div></div>
-              <div class="s-card"><div class="s-bub tone-blue"><svg class="ico"><use href="#i-package"/></svg></div><div><div class="t">Amazon</div><div class="m">En caseta · 10:42</div></div></div>
-              <div class="s-big"><small>Código de retiro</small><b class="num">971801</b></div>
-            </div>
-          </div>
-
-          <div class="oscr" data-s="vis">
-            <div class="s-hero"><div class="s-eyebrow">Visitas</div><div class="s-title">Pase para Carmen</div></div>
-            <div class="s-body">
-              <div class="s-qr"><svg viewBox="0 0 25 25" id="qrSvg" shape-rendering="crispEdges"></svg></div>
-              <div class="s-card"><div class="s-bub tone-violet"><svg class="ico"><use href="#i-clock"/></svg></div><div><div class="t">Hoy · 18:00 a 22:00</div><div class="m">Una entrada</div></div><span class="s-chip" style="background:var(--success-l);color:#0B6B36">Activo</span></div>
-            </div>
-          </div>
-
-          <div class="oscr" data-s="com">
-            <div class="s-hero"><div class="s-eyebrow">Comunidad</div><div class="s-title">Asamblea en vivo</div></div>
-            <div class="s-body">
-              <div class="s-card col"><div class="t">Quórum por indiviso</div><div class="quorum"><i style="width:68%"></i></div><div class="m">68.4% presente · se requiere 51%</div></div>
-              <div class="s-card col"><div class="t">Impermeabilización</div><div class="s-vote"><span class="yes">A favor</span><span>En contra</span></div></div>
-              <div class="s-card"><div class="s-bub tone-cyan"><svg class="ico"><use href="#i-calendar"/></svg></div><div><div class="t">Asador 2</div><div class="m">Sábado · 14:00</div></div><span class="s-chip" style="background:var(--primary-l);color:var(--primary)">Reservado</span></div>
-            </div>
-          </div>
-
-          <div class="oscr" data-s="ia">
-            <div class="s-hero"><div class="s-eyebrow">Asistente</div><div class="s-title">Pregúntame</div></div>
-            <div class="s-body">
-              <div class="s-msg me">¿Hasta qué hora abre la alberca?</div>
-              <div class="s-msg bot">De <b>7:00 a 21:00</b>, con hasta 4 invitados.<small>Reglamento · art. 18</small></div>
-              <div class="s-msg me">Apártame el asador el sábado</div>
-              <div class="s-msg bot">Listo para confirmar: <b>Asador 2, sábado 14:00</b>.</div>
-            </div>
-          </div>
-
-          <div class="oscr" data-s="adm">
-            <div class="s-hero"><div class="s-eyebrow">Administración</div><div class="s-title">Buenos días, Laura</div>
-              <div class="s-stats"><div class="s-stat"><b>87%</b><small>Cobranza</small></div><div class="s-stat"><b>4</b><small>Por revisar</small></div><div class="s-stat"><b>5</b><small>Incidencias</small></div></div></div>
-            <div class="s-body">
-              <div class="s-card"><div class="s-bub tone-amber"><svg class="ico"><use href="#i-upload"/></svg></div><div><div class="t">Comprobantes</div><div class="m">4 · $7,400.00</div></div><span class="s-chip" style="background:var(--warning-l);color:var(--warning)">Revisar</span></div>
-              <div class="s-card"><div class="s-bub tone-red"><svg class="ico"><use href="#i-alert"/></svg></div><div><div class="t">Fuga en Torre B</div><div class="m">Hace 6 días</div></div><span class="s-chip" style="background:var(--error-l);color:var(--error)">Abierta</span></div>
-            </div>
-          </div>
-
-          <div class="oscr" data-s="fin">
-            <div class="s-hero"><div class="s-eyebrow">Estado de cuenta</div><div class="s-title num">$1,850.00</div><div class="s-sub">Diciembre · vence el día 10</div></div>
-            <div class="s-body">
-              <div class="s-btn"><svg class="ico"><use href="#i-upload"/></svg>Subir comprobante</div>
-              <div class="s-card"><div class="s-bub tone-green"><svg class="ico"><use href="#i-check"/></svg></div><div><div class="t">Noviembre</div><div class="m">$1,850.00</div></div><span class="s-chip" style="background:var(--success-l);color:#0B6B36">Pagado</span></div>
-              <div class="s-card"><div class="s-bub tone-green"><svg class="ico"><use href="#i-check"/></svg></div><div><div class="t">Octubre</div><div class="m">$1,850.00</div></div><span class="s-chip" style="background:var(--success-l);color:#0B6B36">Pagado</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="orb-col r">
-      <a class="orb" href="asistente.html" data-scr="ia"><span class="ob tone-cyan"><svg class="ico"><use href="#i-sparkle"/></svg></span><span><b>Asistente IA</b><small>Responde con tu reglamento</small></span></a>
-      <a class="orb" href="administracion.html" data-scr="adm"><span class="ob tone-amber"><svg class="ico"><use href="#i-monitor"/></svg></span><span><b>Administración</b><small>Cobranza en tu celular</small></span></a>
-      <a class="orb" href="cuotas.html" data-scr="fin"><span class="ob tone-green"><svg class="ico"><use href="#i-dollar"/></svg></span><span><b>Cuotas y pagos</b><small>Estado de cuenta por depto</small></span></a>
-    </div>
-  </nav>
 </section>
 
 <section class="sec alt" id="precios">

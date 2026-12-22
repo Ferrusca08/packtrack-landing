@@ -80,38 +80,67 @@
   const openCase = () => { const t = { '#sin-app': '#e-sin', '#olvidados': '#e-olv' }[location.hash]; if (t && $(t)) { $(t).click(); $('#edificio').scrollIntoView(); } };
   openCase(); addEventListener('hashchange', openCase);
 
-  /* Hero orbit */
-  const orbit = $('#orbit');
-  if (orbit) {
-    const orbs = $$('.orb', orbit), scrs = $$('.oscr', orbit);
-    const show = (k) => { scrs.forEach(x => x.classList.toggle('on', x.dataset.s === k)); orbs.forEach(o => o.classList.toggle('on', o.dataset.scr === k)); };
-    // QR pattern for the visit pass
-    const qr = $('#qrSvg'); let seed = 7, cells = '';
-    const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-    const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#0B2545"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#0B2545"/>`;
-    for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) {
-      const inF = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
-      if (!inF && rnd() > .52) cells += `<rect x="${x}" y="${y}" width="1" height="1" fill="#0B2545"/>`;
+  /* Hero tower: the building's three layers light in order (Caseta → Residentes → Administración),
+     then separate as the hero scrolls away. SVG for everyone; tower3d.js mountHero adds WebGL on desktops.
+     Both read the same classes (l-cas, l-res, l-adm) and the same 'urb:hero' scroll progress. */
+  const ht = $('#heroTower');
+  if (ht) {
+    const svg = $('.ht-svg svg', ht);
+    const RES = 7, FL = 9, FH = 20, X0 = 110, W = 130, BASE = 330, wW = (W - 16) / RES;
+    let res = '';
+    for (let f = 0; f < FL; f++) {
+      const y = BASE - (f + 1) * FH;
+      res += `<path class="side" d="M${X0 + W} ${y}l34 -16v${FH}l-34 16z"/><rect class="face" x="${X0}" y="${y}" width="${W}" height="${FH}"/>`;
+      for (let c = 0; c < RES; c++) res += `<rect class="w" style="--c:${c}" x="${(X0 + 8 + c * wW).toFixed(1)}" y="${y + 5}" width="${(wW - 4).toFixed(1)}" height="${FH - 10}" rx="1.5"/>`;
+      for (let c = 0; c < 3; c++) res += `<path class="ws" style="--c:${c + 4}" d="M${X0 + W + 6 + c * 10} ${y + 2 - c * 4.7}l7 -3.3v${FH - 10}l-7 3.3z"/>`;
     }
-    qr.innerHTML = cells + finder(0, 0) + finder(18, 0) + finder(0, 18);
-    const order = orbs.map(o => o.dataset.scr);
-    let i = -1, timer = null, paused = false;
-    const tick = () => { if (paused) return; i = (i + 1) % order.length; show(order[i]); };
-    const start = () => { if (reduce || timer) return; timer = setInterval(tick, 2800); };
-    const stop = () => { clearInterval(timer); timer = null; };
-    new IntersectionObserver(([e]) => e.isIntersecting ? start() : stop()).observe(orbit);
-    orbs.forEach(o => {
-      const enter = () => { paused = true; i = order.indexOf(o.dataset.scr); show(o.dataset.scr); };
-      o.addEventListener('mouseenter', enter); o.addEventListener('focus', enter);
-      o.addEventListener('mouseleave', () => { paused = false; }); o.addEventListener('blur', () => { paused = false; });
-    });
+    const top = BASE - FL * FH;
+    const adm = `<path class="side" d="M${X0 + W} ${top - 28}l34 -16v28l-34 16z"/><rect class="face" x="${X0}" y="${top - 28}" width="${W}" height="28"/>` +
+      [0, 1, 2, 3].map(i => `<rect class="c" style="--c:${i}" x="${X0 + 8 + i * 29}" y="${top - 18}" width="25" height="8" rx="2"/>`).join('');
+    const cas = `<path class="side" d="M${X0 + W} ${BASE}l34 -16v32l-34 16z"/><rect class="lobby" x="${X0}" y="${BASE}" width="${W}" height="32"/><rect class="door" x="${X0 + W / 2 - 20}" y="${BASE + 12}" width="40" height="20" rx="2"/>` +
+      [0, 1].map(b => `<rect class="face" x="${X0 - 42 - b * 36}" y="${BASE + 8}" width="28" height="24" rx="3"/>` + [0, 1].map(j => `<rect class="l" style="--c:${b * 2 + j}" x="${X0 - 38 - b * 36 + j * 11}" y="${BASE + 14}" width="8" height="7" rx="1.5"/>`).join('')).join('');
+    svg.innerHTML = `<ellipse class="gnd" cx="${X0 + W / 2 + 10}" cy="${BASE + 34}" rx="170" ry="26"/><g data-layer="cas">${cas}</g><g data-layer="res">${res}</g><g data-layer="adm">${adm}</g>`;
+
+    // Intro: the layers light in order; with reduced motion they are all on from the start
+    const steps = [['l-cas', 350], ['l-res', 950], ['l-adm', 1550]];
+    if (reduce) ht.classList.add('l-cas', 'l-res', 'l-adm');
+    else steps.forEach(([c, ms]) => setTimeout(() => ht.classList.add(c), ms));
+
+    // Labels follow their layer (desktop); on narrow screens they are a plain list under the tower
+    const wide = matchMedia('(min-width: 1080px)');
+    const placeLabels = () => {
+      if (!wide.matches || ht.classList.contains('gl')) return;
+      const hr = ht.getBoundingClientRect();
+      $$('.ht-lab', ht).forEach(el => {
+        const g = $(`g[data-layer="${el.dataset.layer}"]`, svg).getBoundingClientRect();
+        el.style.setProperty('--x', `${g.right - hr.left + 14}px`);
+        el.style.setProperty('--y', `${g.top + g.height / 2 - hr.top}px`);
+      });
+    };
+    // Scroll progress through the hero separates the layers (never pinned, never hijacked)
+    const hero = $('#top');
+    let ticking = false, lastP = -1;
+    const onScroll = () => {
+      ticking = false;
+      const p = reduce ? 0.4 : Math.max(0, Math.min(1, scrollY / (hero.offsetHeight * 0.6)));
+      if (Math.abs(p - lastP) < 0.005) return;
+      lastP = p;
+      ht.style.setProperty('--sep', (p * 26).toFixed(1));
+      placeLabels();
+      window.dispatchEvent(new CustomEvent('urb:hero', { detail: { p } }));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    addEventListener('resize', () => { lastP = -1; onScroll(); });
+    onScroll(); placeLabels();
+    // The SVG transition moves the layers; keep labels on them while it runs
+    svg.addEventListener('transitionend', placeLabels);
   }
 
   /* Mobile dock: visible after the hero, hidden while pricing or the final CTA are on screen */
   const dock = $('#dock');
   let pastHero = false, ctaVisible = new Set();
   const paintDock = () => { const on = pastHero && !ctaVisible.size; dock.classList.toggle('on', on); document.body.classList.toggle('dock-on', on); };
-  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; paintDock(); }, { threshold: 0 }).observe($('#orbit') || $('.page-hero'));
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; paintDock(); }, { threshold: 0 }).observe($('#heroTower') || $('.page-hero'));
   const ctaIO = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? ctaVisible.add(e.target) : ctaVisible.delete(e.target)); paintDock(); });
   ['#precios', '#demo', '#siguiente', 'footer'].forEach(sel => $(sel) && ctaIO.observe($(sel)));
 
@@ -267,24 +296,24 @@ if ($('#days')) {
 if ($('#precios')) {
   const PRICES = {
     res: { n: 'Residente', unit: 'depto', unitPl: 'deptos', all: 14, min: 40, volFrom: 301, volDisc: .10, f: {
-      paq:    { n: 'Avisos de paquetes', d: 'Aviso al instante con foto y código de retiro, recordatorios', p: 3, i: 'package', t: 'blue' },
-      pases:  { n: 'Pases QR para visitas', d: 'Invitados y personal con horario, aviso cuando llegan', p: 3, i: 'qr', t: 'violet' },
+      paq:    { n: 'Avisos de paquetes', d: 'Aviso al instante con foto y código de retiro, recordatorios, y enviar a alguien más por él', p: 3, i: 'package', t: 'blue' },
+      pases:  { n: 'Pases QR para visitas', d: 'Invitados, eventos con cupo y personal con horario; aviso cuando llegan', p: 3, i: 'qr', t: 'violet' },
       amen:   { n: 'Reservar amenidades', d: 'Horarios, aforo y reglas, sin dobles reservas', p: 2, i: 'calendar', t: 'cyan' },
-      avisos: { n: 'Avisos y reportes', d: 'Comunicados oficiales y reportes con seguimiento', p: 2, i: 'bell', t: 'amber' },
-      asam:   { n: 'Votar en asambleas', d: 'Asistencia y voto desde el teléfono', p: 2, i: 'vote', t: 'violet' },
-      cuenta: { n: 'Estado de cuenta y pagos', d: 'Adeudos, saldo y subir comprobantes', p: 3, i: 'dollar', t: 'green' },
-      ia:     { n: 'Asistente con IA', d: 'Responde con el reglamento y sus datos; prepara reservas y pases', p: 3, i: 'sparkle', t: 'blue' },
-    } },
+      avisos: { n: 'Avisos y reportes', d: 'Comunicados oficiales y reportes con foto y seguimiento', p: 2, i: 'bell', t: 'amber' },
+      asam:   { n: 'Votar en asambleas', d: 'Asistencia, voto desde el teléfono y resultados', p: 2, i: 'vote', t: 'violet' },
+      cuenta: { n: 'Estado de cuenta y pagos', d: 'Adeudos, saldo, referencia SPEI para pagar y subir comprobantes', p: 3, i: 'dollar', t: 'green' },
+      ia:     { n: 'Asistente con IA', d: 'Responde con el reglamento y sus datos; prepara reservas, pases y reportes para que el residente confirme', p: 3, i: 'sparkle', t: 'blue' },
+    }, incl: 'Incluye sin costo: reglamento y documentos, horarios de servicios y mantenimiento, y la familia en la misma cuenta.' },
     cas: { n: 'Caseta', unit: 'caseta', unitPl: 'casetas', all: 299, min: 1, f: {
-      paq:    { n: 'Recepción de paquetes', d: 'Lectura de la guía con foto o dictado, entrega con código o firma', p: 199, i: 'scan', t: 'blue' },
-      vis:    { n: 'Control de visitas', d: 'Escaneo de pases QR, gafete de salida y bitácora', p: 149, i: 'qr', t: 'violet' },
+      paq:    { n: 'Recepción de paquetes', d: 'Lectura de la guía con foto o dictado; entrega con código, firma o identificación; recordatorios y devoluciones', p: 199, i: 'scan', t: 'blue' },
+      vis:    { n: 'Control de visitas', d: 'Escaneo de pases QR, invitados de eventos, gafete de salida y bitácora', p: 149, i: 'qr', t: 'violet' },
     }, incl: 'Incluye sin costo: funciona sin internet, turnos de guardias y lista de vecinos sin app.' },
     adm: { n: 'Administración', unit: 'administrador', unitPl: 'administradores', all: 349, min: 1, extra: 99, f: {
-      base:   { n: 'Panel web y app de administración', d: 'Padrón, avisos, incidencias, amenidades y reportes', p: 149, i: 'monitor', t: 'blue', fixed: true },
-      fin:    { n: 'Finanzas', d: 'Cuotas, recargos, comprobantes y exportar a Excel', p: 149, i: 'dollar', t: 'green' },
-      asam:   { n: 'Asambleas', d: 'Convocatoria, quórum por indiviso, votos y acta', p: 79, i: 'vote', t: 'violet' },
+      base:   { n: 'Panel web y app de administración', d: 'Padrón e invitaciones, torres y deptos, guardias y turnos, documentos, horarios y mantenimiento', p: 149, i: 'monitor', t: 'blue', fixed: true },
+      fin:    { n: 'Finanzas', d: 'Cargos del mes, recargos y condonaciones, comprobantes, saldos por depto y exportar a Excel', p: 149, i: 'dollar', t: 'green' },
+      asam:   { n: 'Asambleas', d: 'Convocatoria, indivisos, quórum, mayoría simple o calificada, voto presencial y acta', p: 79, i: 'vote', t: 'violet' },
       ia:     { n: 'Asistente con IA', d: 'Cobranza, adeudos e incidencias al momento; redacta avisos', p: 79, i: 'sparkle', t: 'cyan' },
-    } },
+    }, incl: 'Incluye sin costo: administrar lo que contrates para residentes (avisos, reportes, amenidades), varios condominios en una cuenta y modo caseta en tu teléfono.' },
   };
   // Module bundles used by the quick presets and the "Agregar a mi cotización" buttons in Módulos
   const BUNDLES = {
@@ -303,6 +332,12 @@ if ($('#precios')) {
     [['res', 'asam'], ['adm', 'asam'], 'Para votar, la administración necesita <b>Asambleas</b>.'],
   ];
   const ACCTS = ['res', 'cas', 'adm'];
+  // Building modules switched on by each feature (same names as the admin panel's plan)
+  const MODULES = [
+    ['Paquetes', [['res', 'paq'], ['cas', 'paq']]], ['Visitas', [['res', 'pases'], ['cas', 'vis']]],
+    ['Amenidades', [['res', 'amen']]], ['Comunidad', [['res', 'avisos']]], ['Asambleas', [['res', 'asam'], ['adm', 'asam']]],
+    ['Finanzas', [['res', 'cuenta'], ['adm', 'fin']]], ['Asistente', [['res', 'ia']]], ['Asistente de administración', [['adm', 'ia']]],
+  ];
   const money = (n, dec = 0) => '$' + n.toLocaleString('es-MX', { minimumFractionDigits: dec, maximumFractionDigits: dec });
   const uR = $('#unitsR'), uN = $('#unitsN'), sw = $('#switching');
   const qtyEl = { cas: $('#qty-cas'), adm: $('#qty-adm') };
@@ -476,7 +511,8 @@ if ($('#precios')) {
       const qtyTxt = r.extraN ? `1 × ${money(r.rate)} + ${r.extraN} adicional(es) × ${money(A.extra)}` : `${r.billable} ${r.billable === 1 ? A.unit : A.unitPl} × ${money(r.rate, 2)}`;
       return `${A.n}: ${qtyTxt} = ${money(r.sub)} (${r.allOn || r.capped ? 'todas las funciones' : r.fs.map(k => A.f[k].n).join(', ')})`;
     });
-    const body = [`Hola, me interesa UrbantIA para mi condominio.`, ``, `Departamentos: ${q.units}`, ...lines, `Total estimado: ${money(q.monthly)} al mes + IVA`, q.free === 2 ? 'Vengo de otro sistema.' : '', ``, `Cotización: ${shareURL()}`].filter(x => x !== '').join('\n');
+    const mods = MODULES.filter(([, need]) => need.some(([a, k]) => q.acct[a].active && q.acct[a].fs.includes(k))).map(([n]) => n);
+    const body = [`Hola, me interesa UrbantIA para mi condominio.`, ``, `Departamentos: ${q.units}`, ...lines, `Total estimado: ${money(q.monthly)} al mes + IVA`, `Módulos: ${mods.join(', ') || 'ninguno'}`, q.free === 2 ? 'Vengo de otro sistema.' : '', ``, `Cotización: ${shareURL()}`].filter(x => x !== '').join('\n');
     $('#mailQuote').href = `mailto:hola@urbantia.mx?subject=${encodeURIComponent('Cotización UrbantIA · ' + q.units + ' deptos')}&body=${encodeURIComponent(body)}`;
   };
 
@@ -540,7 +576,7 @@ if ($('#precios')) {
     catch { prompt('Copia este enlace:', url); }
   });
 
-  $('#fine').textContent = `Precios en MXN al mes, más IVA. Residentes: por departamento, mínimo ${PRICES.res.min} departamentos facturables y 10% de descuento con todas las funciones a partir de ${PRICES.res.volFrom}. Caseta: por teléfono o tablet de acceso. Administración: precio del primer administrador según sus funciones; cada adicional $${PRICES.adm.extra} con las mismas funciones. 1 mes de prueba gratis.`;
+  $('#fine').textContent = `Precios en MXN al mes, más IVA. Residentes: por departamento, mínimo ${PRICES.res.min} departamentos facturables y 10% de descuento con todas las funciones a partir de ${PRICES.res.volFrom}. Caseta: por teléfono o tablet de acceso. Administración: precio del primer administrador según sus funciones; cada adicional $${PRICES.adm.extra} con las mismas funciones. Asistente con IA: hasta 10 preguntas al día por residente y 20 por administrador. 1 mes de prueba gratis.`;
 
   // Restore a shared quote from the URL (default: Caseta). Old links with ?funciones= still work.
   const P = new URLSearchParams(location.search);
@@ -627,11 +663,12 @@ if ($('#precios')) {
     const io = new IntersectionObserver(es => {
       if (!es.some(e => e.isIntersecting)) return;
       io.disconnect();
-      const go = () => import(ASSETS + file).then(m => m.mount(el)).catch(err => console.warn('3D desactivado:', err));
+      const go = () => import(ASSETS + file).then(m => m[el.dataset.mount || 'mount'](el)).catch(err => console.warn('3D desactivado:', err));
       'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 200);
     }, { rootMargin: '200px' });
     io.observe(el);
   };
+  lazyScene($('#heroTower'), 'tower3d.js');
   lazyScene($('#tower'), 'tower3d.js');
   lazyScene($('#parcels'), 'parcels.js');
 })();
