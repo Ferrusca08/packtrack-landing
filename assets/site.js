@@ -1,5 +1,6 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ASSETS = document.currentScript ? new URL('.', document.currentScript.src).href : 'assets/';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -373,9 +374,55 @@ if ($('#precios')) {
     return null;
   };
 
+  /* Live tower: the quote's building lights a layer per account and a window column per feature.
+     The SVG is the baseline everyone sees; assets/tower3d.js replaces it with WebGL on capable desktops
+     and listens to the same 'urb:plan' event. */
+  const TW = { res: Object.keys(PRICES.res.f), cas: Object.keys(PRICES.cas.f), adm: Object.keys(PRICES.adm.f) };
+  const towerEl = $('#tower');
+  const floorsFor = (u) => Math.max(3, Math.min(12, Math.round(Math.sqrt(u) * 0.55)));
+  if (towerEl) {
+    const FH = 9, X0 = 132, W = 104, BASE = 140, S = '<svg viewBox="0 0 320 176" aria-hidden="true">';
+    const win = (f, i) => { const w = (W - 14) / 7; return `<rect class="w" data-k="${TW.res[i]}" x="${(X0 + 8 + i * w).toFixed(1)}" y="${BASE - (f + 1) * FH + 2}" width="${(w - 3).toFixed(1)}" height="${FH - 4}" rx="1"/>`; };
+    let floors = '';
+    for (let f = 0; f < 12; f++) floors += `<g class="fl" data-f="${f}" style="--d:${f * 30}ms"><path class="side" d="M${X0 + W} ${BASE - (f + 1) * FH}l26 -12v${FH}l-26 12z"/><rect class="face" x="${X0}" y="${BASE - (f + 1) * FH}" width="${W}" height="${FH}"/>${TW.res.map((_, i) => win(f, i)).join('')}</g>`;
+    const crown = `<g class="crown"><path class="side" d="M${X0 + W} ${BASE - 14}l26 -12v14l-26 12z"/><rect class="face" x="${X0}" y="${BASE - 14}" width="${W}" height="14"/>${TW.adm.map((k, i) => `<rect class="c" data-k="${k}" x="${X0 + 6 + i * 24}" y="${BASE - 10}" width="20" height="6" rx="1.5"/>`).join('')}</g>`;
+    const booths = [0, 1, 2].map(i => `<g class="bo" data-b="${i}"><rect class="face" x="${108 - i * 34}" y="${BASE + 2}" width="26" height="20" rx="2"/>${TW.cas.map((k, j) => `<rect class="l" data-k="${k}" x="${112 - i * 34 + j * 10}" y="${BASE + 8}" width="7" height="6" rx="1"/>`).join('')}</g>`).join('');
+    towerEl.innerHTML = `<div class="tw-svg">${S}<line class="gnd" x1="20" x2="300" y1="${BASE + 24}" y2="${BASE + 24}"/>${floors}${crown}<rect class="lobby" x="${X0}" y="${BASE}" width="${W}" height="24"/><path class="side" d="M${X0 + W} ${BASE}l26 -12v24l-26 12z"/>${booths}<text class="more" x="20" y="${BASE + 16}"></text></svg></div>
+      <div class="tw-legend"><span class="adm"><i></i>Administración <b class="num" data-n="adm"></b></span><span class="res"><i></i>Residentes <b class="num" data-n="res"></b></span><span class="cas"><i></i>Caseta <b class="num" data-n="cas"></b></span></div>`;
+  }
+  const paintTower = (q) => {
+    if (!towerEl) return;
+    const n = floorsFor(q.units), on = { res: q.acct.res.active ? q.acct.res.fs : [], cas: q.acct.cas.active ? q.acct.cas.fs : [], adm: q.acct.adm.fs };
+    $$('.fl', towerEl).forEach(g => g.classList.toggle('on', +g.dataset.f < n));
+    $$('.w', towerEl).forEach(r => r.classList.toggle('lit', on.res.includes(r.dataset.k)));
+    $$('.c', towerEl).forEach(r => r.classList.toggle('lit', on.adm.includes(r.dataset.k)));
+    const nb = Math.min(3, q.acct.cas.qty);
+    $$('.bo', towerEl).forEach(g => g.classList.toggle('on', +g.dataset.b < nb));
+    $$('.l', towerEl).forEach(r => r.classList.toggle('lit', on.cas.includes(r.dataset.k)));
+    $('.crown', towerEl).style.transform = `translateY(${-n * 9}px)`;
+    $('.more', towerEl).textContent = q.acct.cas.qty > 3 ? `+${q.acct.cas.qty - 3}` : '';
+    for (const a of ACCTS) $(`[data-n="${a}"]`, towerEl).textContent = `${on[a].length}/${TW[a].length}`;
+    towerEl.setAttribute('aria-label', `Tu edificio: ${q.units} departamentos, ${q.acct.cas.qty} caseta${q.acct.cas.qty > 1 ? 's' : ''}. Encendidas: ${on.res.length} de ${TW.res.length} funciones de residente, ${on.cas.length} de ${TW.cas.length} de caseta y ${on.adm.length} de ${TW.adm.length} de administración.`);
+    window.urbPlan = { floors: n, units: q.units, casetas: q.acct.cas.qty, keys: TW, on };
+    window.dispatchEvent(new CustomEvent('urb:plan', { detail: window.urbPlan }));
+  };
+  // Price counts to its new value in 300 ms; with reduced motion it changes at once
+  let countT = null;
+  const countTo = (el, from, to) => {
+    cancelAnimationFrame(countT);
+    if (reduce || from === null || from === to) { el.textContent = money(to); return; }
+    const t0 = performance.now(), step = (t) => {
+      const k = Math.min(1, (t - t0) / 300), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = money(Math.round(from + (to - from) * e));
+      if (k < 1) countT = requestAnimationFrame(step); else el.textContent = money(to);
+    };
+    countT = requestAnimationFrame(step);
+  };
+
   let lastTotal = null;
   const render = () => {
     const q = calc();
+    paintTower(q);
     const any = q.monthly > 0;
     $('#qBody').hidden = !any; $('#qEmpty').hidden = any;
     ACCTS.forEach(a => {
@@ -391,8 +438,8 @@ if ($('#precios')) {
     });
     if (!any) { $('#srTotal').textContent = 'Sin funciones seleccionadas'; return; }
 
-    const tot = $('#total'); tot.textContent = money(q.monthly);
-    if (lastTotal !== null && lastTotal !== q.monthly && !reduce) { tot.classList.remove('bump'); void tot.offsetWidth; tot.classList.add('bump'); }
+    const tot = $('#total'); countTo(tot, lastTotal, q.monthly);
+    if (lastTotal !== null && lastTotal !== q.monthly) { tot.classList.remove('bump'); void tot.offsetWidth; tot.classList.add('bump'); }
     lastTotal = q.monthly;
     $('#perU').textContent = money(q.monthly / q.units, 2);
 
@@ -522,4 +569,69 @@ if ($('#precios')) {
     $$('.qa').forEach(x => { x.classList.remove('open'); $('button', x).setAttribute('aria-expanded', 'false'); });
     if (open) { qa.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
   }));
+
+  /* Parcel story (paquetes.html): read the label (photo or dictation) → confirm → the parcel lands
+     in its apartment's bin → the resident is notified. Under 4 s; with reduced motion it shows the end state.
+     parcels.js adds real physics on capable desktops; without it the bin simply lights up. */
+  const pk = $('#parcels');
+  if (pk) {
+    const RUNS = [
+      { d: '302', bin: 3, name: 'MIGUEL ORTEGA', carrier: 'amazon', carrierN: 'Amazon', code: '971801', mode: 'ocr', size: 0 },
+      { d: '101', bin: 0, name: 'LAURA PÉREZ', carrier: 'DHL', carrierN: 'DHL', code: '384120', mode: 'voz', size: 2 },
+      { d: '201', bin: 2, name: 'CARMEN RUIZ', carrier: 'Mercado Libre', carrierN: 'Mercado Libre', code: '550912', mode: 'ocr', size: 3 },
+      { d: '102', bin: 1, name: 'JORGE SALAS', carrier: 'Estafeta', carrierN: 'Estafeta', code: '207346', mode: 'voz', size: 1 },
+    ];
+    const F = (k) => $(`[data-f="${k}"]`, pk);
+    let i = 0, timers = [], busy = false;
+    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const done = (r) => {
+      pk.classList.add('s-done');
+      $$('.pk-svg .bin', pk).forEach((b, j) => b.classList.toggle('lit', j === r.bin));
+      busy = false;
+    };
+    const run = (r) => {
+      timers.forEach(clearTimeout); timers = []; busy = true;
+      pk.classList.remove('s-read', 's-ok', 's-done');
+      pk.dataset.mode = r.mode;
+      F('carrier').textContent = r.carrier; F('name').textContent = r.name; F('addr').textContent = `TORRE A · DEPTO ${r.d}`;
+      F('d').textContent = r.d; F('carrier2').textContent = r.carrierN; F('code').textContent = r.code;
+      if (reduce) { pk.classList.add('s-read', 's-ok'); done(r); return; }
+      void pk.offsetWidth;
+      pk.classList.add('s-read');
+      later(1150, () => {
+        pk.classList.add('s-ok');
+        window.dispatchEvent(new CustomEvent('urb:parcel', { detail: { bin: r.bin, size: r.size } }));
+        const onLand = (e) => { if (e.detail.bin === r.bin) { window.removeEventListener('urb:parcel-landed', onLand); done(r); } };
+        window.addEventListener('urb:parcel-landed', onLand);
+        // Without physics (or if it stalls) the bin lights after the fall would have ended
+        later(window.parcelGL ? 3200 : 900, () => { window.removeEventListener('urb:parcel-landed', onLand); if (busy) done(r); });
+      });
+    };
+    $('.pk-again', pk).addEventListener('click', () => { i = (i + 1) % RUNS.length; run(RUNS[i]); });
+    if (reduce) run(RUNS[0]);
+    else {
+      const pio = new IntersectionObserver(es => { if (es[0].isIntersecting) { pio.disconnect(); setTimeout(() => run(RUNS[0]), window.parcelGL ? 200 : 600); } }, { threshold: 0.5 });
+      // Give the physics scene a moment to load before the first run
+      setTimeout(() => pio.observe(pk), 900);
+    }
+  }
+
+  /* WebGL scenes: only on desktops that can afford them, never with reduced motion.
+     The page is complete without them; each scene mounts when it is 200px from the viewport. */
+  const canGL = (() => {
+    if (reduce || !matchMedia('(min-width: 900px)').matches || (navigator.hardwareConcurrency || 8) <= 4) return false;
+    try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
+  })();
+  const lazyScene = (el, file) => {
+    if (!el || !canGL) return;
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      const go = () => import(ASSETS + file).then(m => m.mount(el)).catch(err => console.warn('3D desactivado:', err));
+      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 200);
+    }, { rootMargin: '200px' });
+    io.observe(el);
+  };
+  lazyScene($('#tower'), 'tower3d.js');
+  lazyScene($('#parcels'), 'parcels.js');
 })();

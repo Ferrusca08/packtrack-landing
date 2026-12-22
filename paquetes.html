@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="assets/logo-mark.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
@@ -58,7 +58,7 @@
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></symbol>
   <symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
-  <symbol id="i-undo" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><polyline points="21 3 21 8 16 8"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
   <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
@@ -110,8 +110,33 @@
   <div class="wrap">
     <a class="back" href="index.html"><svg class="ico"><use href="#i-arrow"/></svg>Inicio</a>
     <span class="eyebrow"><svg class="ico"><use href="#i-package"/></svg>Paquetes</span>
-    <h1>Ningún paquete perdido en caseta</h1>
-    <p class="lead">Foto, aviso al instante y recordatorios hasta que se entrega.</p>
+    <div class="ph-split">
+      <div>
+        <h1>Ningún paquete perdido en caseta</h1>
+        <p class="lead">Foto o dictado, aviso al instante y recordatorios hasta que se entrega.</p>
+      </div>
+      <figure class="pk" id="parcels" data-mode="ocr" aria-labelledby="pkCap">
+        <figcaption class="sr-only" id="pkCap">Demostración: la caseta toma foto a la etiqueta o dicta los datos, UrbantIA identifica el departamento, el paquete queda en su lugar y el residente recibe su aviso con un código de retiro.</figcaption>
+        <div class="pk-label" aria-hidden="true">
+          <div class="pk-mode"><span class="ocr"><svg class="ico"><use href="#i-scan"/></svg>Foto de la etiqueta</span><span class="voz"><svg class="ico"><use href="#i-mic"/></svg>Dictado</span></div>
+          <div class="pk-card">
+            <div class="carrier" data-f="carrier">amazon</div>
+            <div class="k">Destinatario</div><div class="v"><span data-f="name">MIGUEL ORTEGA</span></div>
+            <div class="k">Domicilio</div><div class="v"><span data-f="addr">TORRE A · DEPTO 302</span></div>
+            <div class="bars"></div>
+            <i class="beam"></i>
+            <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="pk-ok"><svg class="ico"><use href="#i-check"/></svg>Depto <b data-f="d">302</b> encontrado</div>
+        </div>
+        <div class="pk-bins" aria-hidden="true">
+          <svg class="pk-svg" viewBox="0 64 384 104"><rect class="wall" x="8" y="70" width="5" height="90" rx="1"/><rect class="wall" x="101" y="70" width="5" height="90" rx="1"/><rect class="wall" x="194" y="70" width="5" height="90" rx="1"/><rect class="wall" x="287" y="70" width="5" height="90" rx="1"/><rect class="wall" x="380" y="70" width="5" height="90" rx="1"/><g class="bin"><rect class="back" x="14" y="76" width="85" height="84" rx="2"/><rect class="pad" x="14" y="156" width="85" height="4" rx="1"/></g><g class="bin"><rect class="back" x="107" y="76" width="85" height="84" rx="2"/><rect class="pad" x="107" y="156" width="85" height="4" rx="1"/></g><g class="bin"><rect class="back" x="200" y="76" width="85" height="84" rx="2"/><rect class="pad" x="200" y="156" width="85" height="4" rx="1"/></g><g class="bin"><rect class="back" x="293" y="76" width="85" height="84" rx="2"/><rect class="pad" x="293" y="156" width="85" height="4" rx="1"/></g><rect class="bx" x="24" y="122" width="44" height="28" rx="3"/><rect class="bx" x="112" y="126" width="40" height="24" rx="3"/><rect class="bx" x="206" y="118" width="54" height="32" rx="3"/><rect class="bx" x="210" y="96" width="38" height="22" rx="3"/><rect class="bx" x="298" y="124" width="48" height="26" rx="3"/><rect class="floor" x="4" y="160" width="376" height="5" rx="2"/></svg>
+          <div class="pk-tags"><span>101</span><span>102</span><span>201</span><span>302</span></div>
+        </div>
+        <div class="pk-notif" aria-hidden="true"><span class="s-bub tone-blue"><svg class="ico"><use href="#i-package"/></svg></span><div><b>Llegó tu paquete</b><p><span data-f="carrier2">Amazon</span> en caseta · código <span class="num" data-f="code">971801</span></p></div></div>
+        <button type="button" class="pk-again"><svg class="ico"><use href="#i-refresh"/></svg>Registrar otro paquete</button>
+      </figure>
+    </div>
   </div>
 </section>
 
