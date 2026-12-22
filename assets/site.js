@@ -1,6 +1,7 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ASSETS = document.currentScript ? new URL('.', document.currentScript.src).href : 'assets/';
+  const VER = document.currentScript ? new URL(document.currentScript.src).search : '';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -101,10 +102,29 @@
       [0, 1].map(b => `<rect class="face" x="${X0 - 42 - b * 36}" y="${BASE + 8}" width="28" height="24" rx="3"/>` + [0, 1].map(j => `<rect class="l" style="--c:${b * 2 + j}" x="${X0 - 38 - b * 36 + j * 11}" y="${BASE + 14}" width="8" height="7" rx="1.5"/>`).join('')).join('');
     svg.innerHTML = `<ellipse class="gnd" cx="${X0 + W / 2 + 10}" cy="${BASE + 34}" rx="170" ry="26"/><g data-layer="cas">${cas}</g><g data-layer="res">${res}</g><g data-layer="adm">${adm}</g>`;
 
-    // Intro: the layers light in order; with reduced motion they are all on from the start
-    const steps = [['l-cas', 350], ['l-res', 950], ['l-adm', 1550]];
-    if (reduce) ht.classList.add('l-cas', 'l-res', 'l-adm');
-    else steps.forEach(([c, ms]) => setTimeout(() => ht.classList.add(c), ms));
+    // Separation of the layers, 0 = assembled. SVG moves 40 units per step; WebGL reads the same value.
+    let introDone = reduce;
+    const setSep = (v) => {
+      window.urbHeroSep = v;
+      ht.style.setProperty('--sep', (v * 40).toFixed(1));
+      window.dispatchEvent(new CustomEvent('urb:hero', { detail: { sep: v } }));
+    };
+    // Intro, under 3 s: the building assembles in front of the visitor. Caseta lights, the residents'
+    // floors drop onto it and light column by column, then the administration crown closes it.
+    // It starts when the tower is really on screen (WebGL ready, or the SVG when there is no WebGL).
+    let introStarted = false;
+    const heroIntro = () => {
+      if (introStarted) return; introStarted = true;
+      if (reduce) { ht.classList.add('l-cas', 'l-res', 'l-adm'); return; }
+      const at = (ms, fn) => setTimeout(fn, ms);
+      at(250, () => ht.classList.add('l-cas'));
+      at(800, () => { setSep(0.8); ht.classList.add('l-res'); });
+      at(1600, () => { setSep(0); ht.classList.add('l-adm'); });
+      at(2300, () => { introDone = true; lastP = -1; onScroll(); });
+    };
+    if (!reduce) setSep(1.6);
+    window.addEventListener('urb:hero-ready', heroIntro, { once: true });
+    window.urbHeroIntro = heroIntro;
 
     // Labels follow their layer (desktop); on narrow screens they are a plain list under the tower
     const wide = matchMedia('(min-width: 1080px)');
@@ -122,16 +142,17 @@
     let ticking = false, lastP = -1;
     const onScroll = () => {
       ticking = false;
-      const p = reduce ? 0.4 : Math.max(0, Math.min(1, scrollY / (hero.offsetHeight * 0.6)));
+      if (!introDone) return;
+      const p = reduce ? 0.5 : Math.max(0, Math.min(1, scrollY / (hero.offsetHeight * 0.55)));
       if (Math.abs(p - lastP) < 0.005) return;
       lastP = p;
-      ht.style.setProperty('--sep', (p * 26).toFixed(1));
+      setSep(p);
       placeLabels();
-      window.dispatchEvent(new CustomEvent('urb:hero', { detail: { p } }));
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
     addEventListener('resize', () => { lastP = -1; onScroll(); });
-    onScroll(); placeLabels();
+    if (reduce) setSep(0.5);
+    placeLabels();
     // The SVG transition moves the layers; keep labels on them while it runs
     svg.addEventListener('transitionend', placeLabels);
   }
@@ -663,12 +684,14 @@ if ($('#precios')) {
     const io = new IntersectionObserver(es => {
       if (!es.some(e => e.isIntersecting)) return;
       io.disconnect();
-      const go = () => import(ASSETS + file).then(m => m[el.dataset.mount || 'mount'](el)).catch(err => console.warn('3D desactivado:', err));
-      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 200);
+      const go = () => import(ASSETS + file + VER).then(m => m[el.dataset.mount || 'mount'](el)).catch(err => { console.warn('3D desactivado:', err); if (el.id === 'heroTower') window.urbHeroIntro?.(); });
+      if (el.id === 'heroTower') go();
+      else 'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 200);
     }, { rootMargin: '200px' });
     io.observe(el);
   };
   lazyScene($('#heroTower'), 'tower3d.js');
+  if (window.urbHeroIntro) { if (canGL) setTimeout(window.urbHeroIntro, 3500); else setTimeout(window.urbHeroIntro, 300); }
   lazyScene($('#tower'), 'tower3d.js');
   lazyScene($('#parcels'), 'parcels.js');
 })();

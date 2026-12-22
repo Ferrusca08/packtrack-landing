@@ -169,7 +169,7 @@ export function mount(host) {
 
 /* ── The hero tower ── */
 const HERO_KEYS = { res: ['paq', 'pases', 'amen', 'avisos', 'asam', 'cuenta', 'ia'], cas: ['paq', 'vis'], adm: ['base', 'fin', 'asam', 'ia'] };
-const HERO_FLOORS = 9, SEP = 0.55;
+const HERO_FLOORS = 9, SEP = 0.75;
 
 export function mountHero(host) {
   const box = host.querySelector('.ht-svg');
@@ -182,7 +182,7 @@ export function mountHero(host) {
   T.layers.res.children.forEach(g => { g.userData.y = g.userData.ty; g.userData.a = 1; g.position.y = g.userData.y; });
   T.layers.adm.children[0].userData.y = T.layers.adm.children[0].userData.ty;
 
-  let sep = 0, tsep = 0, yaw = 0, tyaw = 0;
+  let sep = (window.urbHeroSep || 0) * SEP, tsep = sep, yaw = 0, tyaw = 0, pyaw = 0, syaw = 0;
   const h = T.height(HERO_FLOORS);
   const v = new THREE.Vector3();
   // Crown label at its top edge, caseta at the base, residents in the middle: keeps the three apart
@@ -227,7 +227,10 @@ export function mountHero(host) {
   };
   new MutationObserver(sync).observe(host, { attributes: true, attributeFilter: ['class'] });
   // Scrolling the hero away separates the layers; scrolling back puts them together
-  window.addEventListener('urb:hero', (e) => { tsep = e.detail.p * SEP; tyaw = e.detail.p * 0.25; kick(); });
+  window.addEventListener('urb:hero', (e) => { tsep = e.detail.sep * SEP; syaw = Math.min(1, e.detail.sep) * 0.25; tyaw = syaw + pyaw; kick(); });
+  // The pointer turns the building a little (at most ±9°), so it reads as an object, not a picture
+  host.addEventListener('pointermove', (e) => { const r = host.getBoundingClientRect(); pyaw = ((e.clientX - r.left) / r.width - 0.5) * 0.32; tyaw = syaw + pyaw; kick(); });
+  host.addEventListener('pointerleave', () => { pyaw = 0; tyaw = syaw; kick(); });
   const resize = () => {
     const r = box.getBoundingClientRect();
     renderer.setSize(r.width, r.height, false);
@@ -239,5 +242,5 @@ export function mountHero(host) {
   };
   new ResizeObserver(resize).observe(box);
   resize(); sync();
-  requestAnimationFrame(() => host.classList.add('gl'));
+  requestAnimationFrame(() => { host.classList.add('gl'); window.dispatchEvent(new Event('urb:hero-ready')); });
 }
