@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261223b" />
+<link rel="stylesheet" href="assets/site.css?v=20261223c" />
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -156,13 +156,32 @@
     </div>
     <div class="calc">
       <div class="calc-in reveal">
-        <div class="presets quick" aria-label="Combinaciones rápidas">
-          <span>Empieza con:</span>
-          <button type="button" data-quick="caseta">Caseta</button>
-          <button type="button" data-quick="caseta,comunidad">Caseta + Comunidad</button>
-          <button type="button" data-quick="all">Todo</button>
+        <div class="field">
+          <div class="field-h"><label for="unitsN">¿Cuántos departamentos?</label><small>Una cuenta por departamento; quienes viven ahí la comparten</small></div>
+          <div class="units">
+            <input type="range" class="rng" id="unitsR" min="10" max="1000" step="1" value="120" aria-label="Departamentos" />
+            <input type="number" id="unitsN" min="1" max="5000" value="120" inputmode="numeric" enterkeyhint="done" />
+          </div>
+          <div class="presets" aria-label="Tamaños comunes">
+            <button type="button" data-u="40">40 deptos</button>
+            <button type="button" data-u="120">120</button>
+            <button type="button" data-u="250">250</button>
+            <button type="button" data-u="500">500</button>
+          </div>
         </div>
 
+        <div class="field">
+          <div class="field-h"><span class="lbl" id="lbl-plan">Elige un paquete</span><small>Precio al mes para tu edificio. Después puedes ajustar cada función.</small></div>
+          <div class="plans" role="group" aria-labelledby="lbl-plan">
+            <button type="button" class="plan" data-quick="caseta" data-name="Caseta" aria-pressed="false"><b>Caseta</b><small>Paquetes y visitas QR</small><span class="num" data-pp="caseta"></span></button>
+            <button type="button" class="plan" data-quick="caseta,comunidad" data-name="Caseta + Comunidad" aria-pressed="false"><b>Caseta + Comunidad</b><small>Más amenidades, avisos y asambleas</small><span class="num" data-pp="caseta,comunidad"></span></button>
+            <button type="button" class="plan" data-quick="all" data-name="Todo" aria-pressed="false"><b>Todo</b><small>Además cuotas y pagos, y asistente con IA</small><span class="num" data-pp="all"></span></button>
+          </div>
+        </div>
+
+        <div class="custom" id="custom">
+        <button type="button" class="custom-t" id="customT" aria-expanded="false" aria-controls="customB"><span><b>Personalizar funciones</b><small id="customSum"></small></span><svg class="ico"><use href="#i-chev"/></svg></button>
+        <div class="custom-b" id="customB">
         <div class="acct-tabs" role="tablist" aria-label="Tipo de cuenta">
           <button type="button" role="tab" id="ct-res" aria-selected="true" aria-controls="cp-res" data-acct="res"><svg class="ico"><use href="#i-smartphone"/></svg><span>Residente<small class="num" id="sub-res">$0</small></span></button>
           <button type="button" role="tab" id="ct-cas" aria-selected="false" aria-controls="cp-cas" data-acct="cas" tabindex="-1"><svg class="ico"><use href="#i-shield"/></svg><span>Caseta<small class="num" id="sub-cas">$0</small></span></button>
@@ -170,19 +189,6 @@
         </div>
 
         <div class="acct-panel" role="tabpanel" id="cp-res" aria-labelledby="ct-res">
-          <div class="field">
-            <div class="field-h"><label for="unitsN">¿Cuántos departamentos?</label><small>Una cuenta por departamento; quienes viven ahí la comparten</small></div>
-            <div class="units">
-              <input type="range" class="rng" id="unitsR" min="10" max="1000" step="1" value="120" aria-label="Departamentos" />
-              <input type="number" id="unitsN" min="1" max="5000" value="120" inputmode="numeric" />
-            </div>
-            <div class="presets" aria-label="Tamaños comunes">
-              <button type="button" data-u="40">40 deptos</button>
-              <button type="button" data-u="120">120</button>
-              <button type="button" data-u="250">250</button>
-              <button type="button" data-u="500">500</button>
-            </div>
-          </div>
           <fieldset class="field" style="border:0;margin-bottom:0">
             <div class="field-h"><legend class="lbl">Funciones del residente</legend><span class="bundle" data-bundle="res"></span></div>
             <div class="grp-items" id="mods-res"></div>
@@ -214,6 +220,8 @@
             <div class="grp-items" id="mods-adm"></div>
           </fieldset>
         </div>
+        </div>
+        </div>
 
         <div class="switch-row" style="margin-top:26px">
           <div><b id="swLbl">Vengo de otro sistema</b><small>Te damos 2 meses gratis y migramos tus datos sin costo</small></div>
@@ -232,8 +240,9 @@
         </div>
         <p class="empty-q" id="qEmpty" hidden>Elige al menos una función para ver tu precio.</p>
         <div class="quote-actions">
-          <a class="btn btn-white" id="mailQuote" href="#demo">Pedir esta cotización <svg class="ico"><use href="#i-mail"/></svg></a>
-          <button type="button" class="btn btn-line" id="copyQuote"><svg class="ico"><use href="#i-copy"/></svg>Copiar enlace para compartir</button>
+          <a class="btn btn-white js-wa" id="waQuote" href="https://wa.me/525615419178" target="_blank" rel="noopener"><svg class="ico"><use href="#i-message"/></svg>Pedir por WhatsApp</a>
+          <button type="button" class="btn btn-line js-share"><svg class="ico"><use href="#i-copy"/></svg><span>Copiar enlace para compartir</span></button>
+          <a class="q-mail js-mail" id="mailQuote" href="mailto:hola@urbantia.mx"><svg class="ico"><use href="#i-mail"/></svg>o envíala por correo</a>
         </div>
         <p class="fine" id="fine"></p>
         <p class="sr-only" aria-live="polite" id="srTotal"></p>
@@ -248,9 +257,10 @@
       <h2>Pon tu condominio en orden este mes</h2>
       <p>Agenda una demo de 15 minutos. Te lo mostramos con la estructura de tu edificio.</p>
       <div class="actions">
-        <a href="mailto:hola@urbantia.mx?subject=Quiero%20una%20demo%20de%20UrbantIA" class="btn btn-white">Solicitar demo gratis <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a href="https://wa.me/525615419178?text=Hola%2C%20quiero%20agendar%20una%20demo%20de%20UrbantIA." target="_blank" rel="noopener" class="btn btn-white"><svg class="ico"><use href="#i-message"/></svg>Pedir demo por WhatsApp</a>
         <a href="preguntas.html" class="btn btn-line">Preguntas frecuentes</a>
       </div>
+      <p class="cta-alt">¿Prefieres correo? Escríbenos a <a href="mailto:hola@urbantia.mx?subject=Quiero%20una%20demo%20de%20UrbantIA">hola@urbantia.mx</a></p>
     </div>
   </div>
 </section>
@@ -266,7 +276,7 @@
       <div class="foot-cols">
         <div class="foot-col"><h4>Producto</h4><a href="paquetes.html">Paquetes</a><a href="visitas.html">Visitas QR</a><a href="comunidad.html">Comunidad</a><a href="cuotas.html">Cuotas y pagos</a><a href="asistente.html">Asistente IA</a><a href="administracion.html">Administración</a></div>
         <div class="foot-col"><h4>Empresa</h4><a href="index.html#precios">Precios</a><a href="preguntas.html">Preguntas</a><a href="#">Aviso de privacidad</a></div>
-        <div class="foot-col"><h4>Contacto</h4><a href="mailto:hola@urbantia.mx">hola@urbantia.mx</a><a href="index.html#demo">Solicitar demo</a></div>
+        <div class="foot-col"><h4>Contacto</h4><a href="https://wa.me/525615419178" target="_blank" rel="noopener">WhatsApp 56 1541 9178</a><a href="mailto:hola@urbantia.mx">hola@urbantia.mx</a><a href="index.html#demo">Solicitar demo</a></div>
       </div>
     </div>
     <div class="foot-bot">
@@ -280,8 +290,25 @@
   <a href="index.html#precios" class="btn btn-primary">Calcular precio</a>
   <a href="index.html#demo" class="btn btn-ghost">Pedir demo</a>
 </div>
+<div class="qbar" id="qbar">
+  <button type="button" class="qbar-b" id="qbarOpen" aria-haspopup="dialog" aria-controls="qsheet">
+    <span class="qbar-t"><b class="num" id="qbTotal">$0</b><small>al mes + IVA · <span class="num" id="qbPer">$0</span> por depto</small></span>
+    <span class="qbar-go">Ver desglose<svg class="ico"><use href="#i-chev"/></svg></span>
+  </button>
+</div>
+<dialog class="qsheet on-ink" id="qsheet" aria-labelledby="qsH">
+  <div class="qs-h"><b id="qsH">Tu cotización</b><button type="button" class="qs-x" id="qsClose" aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="total"><span class="num" id="qsTotal">$0</span><small>al mes + IVA</small></div>
+  <p class="per-u">Equivale a <b id="qsPer">$0.00</b> por depto al mes</p>
+  <div class="lines" id="qsLines"></div>
+  <div class="quote-actions">
+    <a class="btn btn-white js-wa" href="https://wa.me/525615419178" target="_blank" rel="noopener"><svg class="ico"><use href="#i-message"/></svg>Pedir por WhatsApp</a>
+    <button type="button" class="btn btn-line js-share"><svg class="ico"><use href="#i-copy"/></svg><span>Copiar enlace para compartir</span></button>
+    <a class="q-mail js-mail" href="mailto:hola@urbantia.mx"><svg class="ico"><use href="#i-mail"/></svg>o envíala por correo</a>
+  </div>
+</dialog>
 <div class="toast-msg" id="toast" role="status" aria-live="polite"><svg class="ico"><use href="#i-check"/></svg><span id="toastTxt"></span></div>
 
-<script src="assets/site.js?v=20261223b"></script>
+<script src="assets/site.js?v=20261223c"></script>
 </body>
 </html>

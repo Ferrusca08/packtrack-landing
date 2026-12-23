@@ -391,11 +391,12 @@ if ($('#precios')) {
     return { list, rate: allOn || capped ? A.all : list, allOn, capped, onlyFixed, optional };
   };
 
-  const calc = () => {
+  // S: optional {res, cas, adm} feature lists to price a package without touching the checkboxes
+  const calc = (S) => {
     const units = Math.max(1, Math.min(5000, Math.round(+uN.value || 0)));
     const out = { units, acct: {}, monthly: 0, list: 0 };
     for (const a of ACCTS) {
-      const A = PRICES[a], fs = sel(a), r = acctRate(a, fs);
+      const A = PRICES[a], fs = S ? S[a] : sel(a), r = acctRate(a, fs);
       let qty = a === 'res' ? units : Math.max(A.min, Math.round(+qtyEl[a].value || A.min));
       const active = a === 'adm' ? true : fs.length > 0;
       const billable = a === 'res' ? Math.max(units, A.min) : qty;
@@ -475,12 +476,31 @@ if ($('#precios')) {
     countT = requestAnimationFrame(step);
   };
 
+  // Packages: the same bundles the quick buttons apply, priced for the current building
+  const WA = '525615419178';
+  const FIXED = (a) => Object.keys(PRICES[a].f).filter(k => PRICES[a].f[k].fixed);
+  const planNames = (q) => q === 'all' ? Object.keys(BUNDLES) : q.split(',');
+  const bundleSel = (names) => Object.fromEntries(ACCTS.map(a => [a, [...new Set([...FIXED(a), ...names.flatMap(n => BUNDLES[n][a])])]]));
+  const sameSel = (S) => ACCTS.every(a => { const cur = sel(a); return cur.length === S[a].length && S[a].every(k => cur.includes(k)); });
+  const custom = $('#custom'), customT = $('#customT');
+  const openCustom = (on) => { custom.classList.toggle('open', on); customT.setAttribute('aria-expanded', on); };
+  customT.addEventListener('click', () => openCustom(!custom.classList.contains('open')));
+  const TOTAL_F = ACCTS.reduce((n, a) => n + Object.keys(PRICES[a].f).length, 0);
+
   let lastTotal = null;
   const render = () => {
     const q = calc();
     paintTower(q);
+    $$('.plan').forEach(b => {
+      const S = bundleSel(planNames(b.dataset.quick));
+      $('[data-pp]', b).textContent = money(calc(S).monthly) + ' /mes';
+      b.setAttribute('aria-pressed', sameSel(S));
+    });
+    const nSel = ACCTS.reduce((n, a) => n + sel(a).length, 0);
+    $('#customSum').textContent = `${nSel} de ${TOTAL_F} funciones elegidas`;
     const any = q.monthly > 0;
     $('#qBody').hidden = !any; $('#qEmpty').hidden = any;
+    $('#qbar').classList.toggle('empty', !any);
     ACCTS.forEach(a => {
       const r = q.acct[a];
       $(`#sub-${a}`).textContent = r.active ? money(r.sub) : '—';
@@ -498,6 +518,8 @@ if ($('#precios')) {
     if (lastTotal !== null && lastTotal !== q.monthly) { tot.classList.remove('bump'); void tot.offsetWidth; tot.classList.add('bump'); }
     lastTotal = q.monthly;
     $('#perU').textContent = money(q.monthly / q.units, 2);
+    $('#qbTotal').textContent = $('#qsTotal').textContent = money(q.monthly);
+    $('#qbPer').textContent = $('#qsPer').textContent = money(q.monthly / q.units, 2);
 
     const L = [];
     for (const a of ACCTS) {
@@ -512,7 +534,7 @@ if ($('#precios')) {
     if (q.acct.res.disc) L.push(['Incluye descuento por volumen (10%)', '', 'save']);
     if (q.acct.res.active && q.units < PRICES.res.min) L.push([`Mínimo facturable: ${PRICES.res.min} deptos`, `tienes ${q.units}`]);
     L.push([`Primer año (${q.free === 2 ? '2 meses gratis' : '1 mes de prueba gratis'})`, money(q.firstYear), 'first']);
-    $('#lines').innerHTML = L.map(([a, b, c]) => `<div class="ln ${c || ''}"><span>${a}</span><span class="num">${b}</span></div>`).join('');
+    $('#lines').innerHTML = $('#qsLines').innerHTML = L.map(([a, b, c]) => `<div class="ln ${c || ''}"><span>${a}</span><span class="num">${b}</span></div>`).join('');
 
     const t = tip(), tp = $('#tip'), tt = $('#tipTxt');
     tp.hidden = !t;
@@ -534,8 +556,12 @@ if ($('#precios')) {
     });
     const mods = MODULES.filter(([, need]) => need.some(([a, k]) => q.acct[a].active && q.acct[a].fs.includes(k))).map(([n]) => n);
     const body = [`Hola, me interesa UrbantIA para mi condominio.`, ``, `Departamentos: ${q.units}`, ...lines, `Total estimado: ${money(q.monthly)} al mes + IVA`, `Módulos: ${mods.join(', ') || 'ninguno'}`, q.free === 2 ? 'Vengo de otro sistema.' : '', ``, `Cotización: ${shareURL()}`].filter(x => x !== '').join('\n');
-    $('#mailQuote').href = `mailto:hola@urbantia.mx?subject=${encodeURIComponent('Cotización UrbantIA · ' + q.units + ' deptos')}&body=${encodeURIComponent(body)}`;
+    const mail = `mailto:hola@urbantia.mx?subject=${encodeURIComponent('Cotización UrbantIA · ' + q.units + ' deptos')}&body=${encodeURIComponent(body)}`;
+    $$('.js-mail').forEach(a => { a.href = mail; });
+    $$('.js-wa').forEach(a => { a.href = `https://wa.me/${WA}?text=${encodeURIComponent(body)}`; });
+    shareText = `Cotización UrbantIA para ${q.units} departamentos: ${money(q.monthly)} al mes + IVA (${money(q.monthly / q.units, 2)} por depto).`;
   };
+  let shareText = '';
 
   const shareURL = () => {
     const q = calc(), u = new URL(location.href);
@@ -577,8 +603,8 @@ if ($('#precios')) {
     el.addEventListener('blur', () => setQty(a, el.value));
   });
   $$('[data-quick]').forEach(b => b.addEventListener('click', () => {
-    applyBundles(b.dataset.quick === 'all' ? Object.keys(BUNDLES) : b.dataset.quick.split(','));
-    render(); say(`${b.textContent} aplicado en las tres cuentas`);
+    applyBundles(planNames(b.dataset.quick));
+    render(); say(`Paquete ${b.dataset.name} elegido`);
   }));
   ACCTS.forEach(a => boxes(a).forEach(b => b.addEventListener('change', render)));
   sw.addEventListener('click', () => { sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') !== 'true'); render(); });
@@ -591,11 +617,38 @@ if ($('#precios')) {
     say(on ? `${B.n} agregado a tu cotización` : `${B.n} quitado de tu cotización`);
   }));
 
-  $('#copyQuote').addEventListener('click', async () => {
-    const url = shareURL();
-    try { await navigator.clipboard.writeText(url); say('Enlace copiado'); }
-    catch { prompt('Copia este enlace:', url); }
+  // Phones open the system share sheet (WhatsApp, Mensajes, correo); elsewhere the link is copied
+  const canShare = !!navigator.share && matchMedia('(pointer: coarse)').matches;
+  $$('.js-share').forEach(b => {
+    if (canShare) { $('span', b).textContent = 'Compartir cotización'; $('use', b).setAttribute('href', '#i-send'); }
+    b.addEventListener('click', async () => {
+      const url = shareURL();
+      if (canShare) {
+        try { await navigator.share({ title: 'Cotización UrbantIA', text: shareText, url }); } catch (e) { /* closed by the user */ }
+        return;
+      }
+      try { await navigator.clipboard.writeText(url); say('Enlace copiado'); }
+      catch { prompt('Copia este enlace:', url); }
+    });
   });
+
+  /* Phones: a price bar stays at the bottom while choosing features, so every change shows its price.
+     It hides when the full quote is on screen or the keyboard is up, and opens the breakdown as a sheet. */
+  const qbar = $('#qbar'), sheet = $('#qsheet'), quoteEl = $('.quote');
+  let inCalc = false, quoteOn = false, typing = false;
+  const paintBar = () => {
+    const on = inCalc && !quoteOn && !typing && !sheet.open;
+    qbar.classList.toggle('on', on); document.body.classList.toggle('qbar-on', on);
+  };
+  new IntersectionObserver(([e]) => { inCalc = e.isIntersecting; paintBar(); }, { rootMargin: '-30% 0px 0px 0px' }).observe($('.calc-in'));
+  new IntersectionObserver(([e]) => { quoteOn = e.isIntersecting; paintBar(); }, { threshold: .25 }).observe(quoteEl);
+  $('.calc-in').addEventListener('focusin', e => { if (e.target.type === 'number') { typing = true; paintBar(); } });
+  $('.calc-in').addEventListener('focusout', () => { typing = false; paintBar(); });
+  const closeSheet = () => { sheet.classList.remove('up'); setTimeout(() => { sheet.close(); paintBar(); }, reduce ? 0 : 220); };
+  $('#qbarOpen').addEventListener('click', () => { sheet.showModal(); requestAnimationFrame(() => sheet.classList.add('up')); paintBar(); });
+  $('#qsClose').addEventListener('click', closeSheet);
+  sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
+  sheet.addEventListener('cancel', e => { e.preventDefault(); closeSheet(); });
 
   $('#fine').textContent = `Precios en MXN al mes, más IVA. Residentes: por departamento, mínimo ${PRICES.res.min} departamentos facturables y 10% de descuento con todas las funciones a partir de ${PRICES.res.volFrom}. Caseta: por teléfono o tablet de acceso. Administración: precio del primer administrador según sus funciones; cada adicional $${PRICES.adm.extra} con las mismas funciones. Asistente con IA: hasta 10 preguntas al día por residente y 20 por administrador. 1 mes de prueba gratis.`;
 
@@ -614,6 +667,8 @@ if ($('#precios')) {
   } else applyBundles(['caseta']);
   if (P.get('cambio') === '1') sw.setAttribute('aria-checked', 'true');
   setUnits(P.get('deptos') || 120);
+  // A shared or added selection that is not one of the packages opens the detail right away
+  if (!$$('.plan').some(b => b.getAttribute('aria-pressed') === 'true')) openCustom(true);
   }
 
   /* "Start" line draws when visible */
