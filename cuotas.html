@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Cuotas y pagos — UrbantIA</title>
 <meta name="description" content="Cada departamento ve su saldo; tú apruebas los comprobantes." />
-<meta name="theme-color" content="#0B2545" />
+<meta name="theme-color" content="#CFE3F8" />
 <link rel="canonical" href="https://ferrusca08.github.io/packtrack-landing/cuotas.html" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
@@ -26,9 +26,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261224a" />
+<link rel="preload" as="image" href="assets/maqueta/cuotas.webp" fetchpriority="high" />
+<link rel="stylesheet" href="assets/site.css?v=20261225a" />
 </head>
-<body>
+<body class="home sub">
 <script>document.documentElement.classList.add('js')</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -106,64 +107,66 @@
 </nav>
 
 <main id="main">
-<section class="page-hero on-ink">
-  <div class="wrap">
-    <a class="back" href="index.html"><svg class="ico"><use href="#i-arrow"/></svg>Inicio</a>
-    <span class="eyebrow"><svg class="ico"><use href="#i-dollar"/></svg>Cuotas y pagos</span>
-    <h1>Cuotas claras para todos</h1>
-    <p class="lead">Cada departamento ve su saldo; tú apruebas los comprobantes.</p>
+<div class="world" id="top">
+  <div class="w-stage" id="world" data-mount="mountWorld" data-route='{"hero":"fin","zoom":1.45,"path":["fin","fin","fin","fin","fin"],"day":[0.52,0.8]}'>
+    <div class="w-sky" aria-hidden="true"></div>
+    <div class="w-canvas"></div>
+    <div class="w-sky w-veil" aria-hidden="true"></div>
+    <div class="w-sky w-veil w-top" aria-hidden="true"></div>
+    <div class="w-sky w-veil w-low" aria-hidden="true"></div>
   </div>
-</section>
-
-<section class="sec alt">
-  <div class="wrap">
-    <article class="mx-panel reveal">
-          <div class="mx-in">
-            <div class="mx-copy">
-              <ul class="feat">
-                <li><svg class="ico"><use href="#i-dollar"/></svg><div><b>Cargos y recargos en un toque</b><span>Genera la cuota del mes de todos los deptos y aplica el recargo según tus días de gracia.</span></div></li>
-                <li><svg class="ico"><use href="#i-upload"/></svg><div><b>Comprobantes por revisar</b><span>El residente sube su transferencia; la administración la aprueba.</span></div></li>
-                <li><svg class="ico"><use href="#i-file"/></svg><div><b>Estado de cuenta por depto</b><span>Adeudos, pagos y saldo a favor, visibles en la app.</span></div></li>
-                <li><svg class="ico"><use href="#i-send"/></svg><div><b>Referencia SPEI por depto</b><span>Cada residente ve la CLABE y su referencia para pagar, y sube su comprobante.</span></div></li>
-                <li><svg class="ico"><use href="#i-check"/></svg><div><b>Condonaciones con registro</b><span>Perdona un cargo con su motivo y queda en el historial.</span></div></li>
-              </ul>
-              <div class="add"><a class="btn btn-primary" href="index.html?agregar=finanzas#precios"><svg class="ico"><use href="#i-plus"/></svg>Agregar a mi cotización</a><span class="add-note">Residentes <span class="num">$3</span> por depto · finanzas para la administración <span class="num">$149</span></span></div>
-            </div>
-            <div class="mx-vis" aria-hidden="true">
-              <div class="mini">
-                <div class="mini-h"><span>Comprobantes por revisar</span><span class="pill p-amber">4</span></div>
-                <div class="mini-row">Torre A 101 · diciembre<span class="num">$1,850.00</span></div>
-                <div class="mini-row">Torre B 204 · diciembre<span class="num">$1,850.00</span></div>
-              </div>
-              <div class="mini">
-                <div class="mini-h"><span>Cobranza de diciembre</span><span class="num" style="color:var(--success)">87%</span></div>
-                <div class="quorum"><i style="width:87%;background:var(--success)"></i></div>
-                <div class="mini-row" style="border:0;font-size:12.5px;color:var(--muted)">9 deptos con adeudo · recargo el día 10</div>
-              </div>
-            </div>
-          </div>
-        </article>
-  </div>
-</section>
-
-<section class="sec alt next" id="siguiente">
+  <section class="w-hero">
+    <div class="w-copy">
+      <h1>Cuotas claras <em>para todos.</em></h1>
+      <p class="lead">Cada departamento ve su saldo; tú apruebas los comprobantes.</p>
+    </div>
+    <div class="w-free" id="freeA"><img src="assets/maqueta/cuotas.webp" alt="Edificio al atardecer con una cuota pagada" width="1000" height="800" fetchpriority="high" /><span class="w-hint" aria-hidden="true"><svg class="ico"><use href="#i-undo"/></svg>Gíralo con el dedo</span></div>
+    <div class="w-act">
+      <a href="index.html?agregar=finanzas#precios" class="btn btn-primary">Agregar a mi plan</a>
+      <a href="https://wa.me/525615419178?text=Hola%2C%20quiero%20una%20demo%20de%20UrbantIA.%20Me%20interesa%3A%20las%20cuotas%20y%20pagos." target="_blank" rel="noopener" class="btn btn-ghost"><svg class="ico"><use href="#i-message"/></svg>Pedir demo</a>
+      <p>$3 por depto y $149 para la administración al mes, más IVA.</p>
+    </div>
+  </section>
+  <section class="w-tour" id="recorrido" aria-labelledby="tourH">
+    <h2 id="tourH">Del cobro al comprobante</h2>
+    <div class="w-free" id="freeB"><div class="t-phone" role="img" aria-label="Pantallas reales de la app de UrbantIA, con datos de ejemplo"><div class="t-scr"><img src="assets/app/a_cargos.webp" alt="" width="585" height="1191" style="--f:60" class=on loading="lazy" decoding="async" /><img src="assets/app/r_fin.webp" alt="" width="585" height="1191" style="--f:40" loading="lazy" decoding="async" /><img src="assets/app/a_pagos.webp" alt="" width="585" height="1191" style="--f:0" loading="lazy" decoding="async" /><img src="assets/app/r_fin2.webp" alt="" width="585" height="1191" style="--f:300" loading="lazy" decoding="async" /><img src="assets/app/a_cargo1.webp" alt="" width="585" height="1191" style="--f:230" loading="lazy" decoding="async" /></div></div></div>
+    <div class="t-ui">
+      <div class="t-chips" role="group" aria-label="Temas">
+        <button type="button" data-i="0" aria-pressed="true" aria-label="Cargos"><svg class="ico"><use href="#i-dollar"/></svg><span>Cargos</span></button>
+        <button type="button" data-i="1" aria-pressed="false" aria-label="SPEI"><svg class="ico"><use href="#i-send"/></svg><span>SPEI</span></button>
+        <button type="button" data-i="2" aria-pressed="false" aria-label="Pagos"><svg class="ico"><use href="#i-upload"/></svg><span>Pagos</span></button>
+        <button type="button" data-i="3" aria-pressed="false" aria-label="Estado"><svg class="ico"><use href="#i-file"/></svg><span>Estado</span></button>
+        <button type="button" data-i="4" aria-pressed="false" aria-label="Ajustes"><svg class="ico"><use href="#i-check"/></svg><span>Ajustes</span></button>
+      </div>
+      <div class="t-cards" id="tourCards" tabindex="0" role="group" aria-label="Desliza para ver cada función">
+        <article class="t-card"><h3>Cobra en un toque</h3><p>Genera la cuota del mes de todos los deptos y aplica el recargo según tus días de gracia.</p></article>
+        <article class="t-card"><h3>Referencia SPEI por depto</h3><p>Cada residente ve la CLABE y su referencia para pagar.</p></article>
+        <article class="t-card"><h3>Comprobantes por revisar</h3><p>El residente sube su transferencia y la administración la aprueba.</p></article>
+        <article class="t-card"><h3>Estado de cuenta por depto</h3><p>Adeudos, pagos y saldo a favor, visibles en la app.</p></article>
+        <article class="t-card"><h3>Condonaciones con registro</h3><p>Perdona un cargo con su motivo y queda en el historial.</p></article>
+      </div>
+    </div>
+  </section>
+</div>
+<section class="sec over next" id="siguiente">
   <div class="wrap">
     <div class="cta on-ink reveal">
+      <img class="cta-img" src="assets/maqueta/noche.webp" alt="" width="1150" height="750" loading="lazy" />
       <h2>¿Cuánto costaría en tu edificio?</h2>
       <p>Calcúlalo en 30 segundos o agenda una demo de 15 minutos.</p>
       <div class="actions">
         <a href="index.html#precios" class="btn btn-white">Calcular mi precio <svg class="ico"><use href="#i-arrow"/></svg></a>
-        <a href="index.html#demo" class="btn btn-line">Pedir demo</a>
+        <a href="https://wa.me/525615419178?text=Hola%2C%20quiero%20agendar%20una%20demo%20de%20UrbantIA." target="_blank" rel="noopener" class="btn btn-line"><svg class="ico"><use href="#i-message"/></svg>Pedir demo</a>
       </div>
     </div>
-    <nav class="more reveal" aria-label="Más funciones">
-      <p>Sigue explorando</p>
-      <div class="more-grid">
-        <a href="paquetes.html"><span class="s-bub tone-blue"><svg class="ico"><use href="#i-package"/></svg></span><b>Paquetes</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
-        <a href="visitas.html"><span class="s-bub tone-violet"><svg class="ico"><use href="#i-qr"/></svg></span><b>Visitas QR</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
-        <a href="comunidad.html"><span class="s-bub tone-cyan"><svg class="ico"><use href="#i-users"/></svg></span><b>Comunidad</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
-        <a href="asistente.html"><span class="s-bub tone-cyan"><svg class="ico"><use href="#i-sparkle"/></svg></span><b>Asistente IA</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
-        <a href="administracion.html"><span class="s-bub tone-amber"><svg class="ico"><use href="#i-monitor"/></svg></span><b>Administración</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
+    <nav class="x-more reveal" aria-labelledby="moreH">
+      <h2 id="moreH">Sigue el recorrido</h2>
+      <div class="x-grid">
+        <a class="x-card d2" href="asistente.html"><img src="assets/maqueta/asistente.webp" alt="" width="1000" height="800" loading="lazy" /><b>Asistente IA</b><span>Contesta con tu reglamento</span></a>
+        <a class="x-card d0" href="administracion.html"><img src="assets/maqueta/administracion.webp" alt="" width="1000" height="800" loading="lazy" /><b>Administración</b><span>Cobranza e incidencias</span></a>
+        <a class="x-card d0" href="paquetes.html"><img src="assets/maqueta/paquetes.webp" alt="" width="1000" height="800" loading="lazy" /><b>Paquetes</b><span>Foto, aviso y entrega</span></a>
+        <a class="x-card d0" href="visitas.html"><img src="assets/maqueta/visitas.webp" alt="" width="1000" height="800" loading="lazy" /><b>Visitas QR</b><span>Pases sin libreta</span></a>
+        <a class="x-card d1" href="comunidad.html"><img src="assets/maqueta/comunidad.webp" alt="" width="1000" height="800" loading="lazy" /><b>Comunidad</b><span>Amenidades, avisos y asambleas</span></a>
       </div>
     </nav>
   </div>
@@ -190,12 +193,12 @@
   </div>
 </footer>
 
-<div class="dock" id="dock">
-  <a href="index.html#precios" class="btn btn-primary">Calcular precio</a>
-  <a href="index.html#demo" class="btn btn-ghost">Pedir demo</a>
+<div class="dock bar" id="dock">
+  <p><b class="num">$3</b> por depto al mes<small>+ $149 de administración</small></p>
+  <a href="index.html?agregar=finanzas#precios" class="btn btn-primary">Agregar</a>
 </div>
 <div class="toast-msg" id="toast" role="status" aria-live="polite"><svg class="ico"><use href="#i-check"/></svg><span id="toastTxt"></span></div>
 
-<script src="assets/site.js?v=20261224a"></script>
+<script src="assets/site.js?v=20261225a"></script>
 </body>
 </html>

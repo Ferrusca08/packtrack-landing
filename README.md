@@ -11,6 +11,8 @@ Publicada en GitHub Pages: https://ferrusca08.github.io/packtrack-landing/
 | `index.html` | Portada: maqueta 3D, recorrido por funciones, cotizador, preguntas y contacto. |
 | `assets/site.css`, `assets/site.js` | Estilos y comportamiento de todas las páginas. |
 | `src/maqueta.js` → `assets/maqueta.js` | Maqueta 3D (three.js). El segundo se genera con el comando de abajo. |
+| `paquetes`, `visitas`, `comunidad`, `cuotas`, `asistente`, `administracion`, `preguntas` `.html` | Una página por tema, con el mismo patrón. `data-route` en `#world` define qué enfoca la cámara en la portada y en cada tarjeta. |
+| `assets/app/*.webp` | Pantallas reales de la app con datos ficticios. |
 | `assets/maqueta/*.webp` | Imágenes de la maqueta para la primera carga y para equipos sin 3D. |
 | `assets/` | Logo de UrbantIA (`logo.png`, `logo-mark.png`), el mismo de la app. |
 | `PRICING.md` | Propuesta de precios: costos de infraestructura + cobro por residente activo. |

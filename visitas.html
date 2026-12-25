@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Visitas QR — UrbantIA</title>
 <meta name="description" content="Invitados y personal con horario, sin libretas." />
-<meta name="theme-color" content="#0B2545" />
+<meta name="theme-color" content="#CFE3F8" />
 <link rel="canonical" href="https://ferrusca08.github.io/packtrack-landing/visitas.html" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
@@ -26,9 +26,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261224a" />
+<link rel="preload" as="image" href="assets/maqueta/visitas.webp" fetchpriority="high" />
+<link rel="stylesheet" href="assets/site.css?v=20261225a" />
 </head>
-<body>
+<body class="home sub">
 <script>document.documentElement.classList.add('js')</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -106,65 +107,66 @@
 </nav>
 
 <main id="main">
-<section class="page-hero on-ink">
-  <div class="wrap">
-    <a class="back" href="index.html"><svg class="ico"><use href="#i-arrow"/></svg>Inicio</a>
-    <span class="eyebrow"><svg class="ico"><use href="#i-qr"/></svg>Visitas QR</span>
-    <h1>Visitas con pase QR</h1>
-    <p class="lead">Invitados y personal con horario, sin libretas.</p>
+<div class="world" id="top">
+  <div class="w-stage" id="world" data-mount="mountWorld" data-route='{"hero":"vis","zoom":1.45,"path":["vis","vis","amen","vis","paq"],"day":[0.15,0.4]}'>
+    <div class="w-sky" aria-hidden="true"></div>
+    <div class="w-canvas"></div>
+    <div class="w-sky w-veil" aria-hidden="true"></div>
+    <div class="w-sky w-veil w-top" aria-hidden="true"></div>
+    <div class="w-sky w-veil w-low" aria-hidden="true"></div>
   </div>
-</section>
-
-<section class="sec alt">
-  <div class="wrap">
-    <article class="mx-panel reveal">
-          <div class="mx-in">
-            <div class="mx-copy">
-              <ul class="feat">
-                <li><svg class="ico"><use href="#i-package"/></svg><div><b>Paquetería con foto</b><span>Lee la etiqueta, avisa con código y manda recordatorios.</span></div></li>
-                <li><svg class="ico"><use href="#i-qr"/></svg><div><b>Visitas con pase QR</b><span>De un día, de varios días o de una sola entrada. Gafete de salida incluido.</span></div></li>
-                <li><svg class="ico"><use href="#i-clock"/></svg><div><b>Pases de personal con horario</b><span>Limpieza, niñeras o jardineros, solo los días y horas autorizados.</span></div></li>
-                <li><svg class="ico"><use href="#i-users"/></svg><div><b>Pases para eventos</b><span>Un solo QR para la reunión, con cupo; la caseta ve cuántos han entrado.</span></div></li>
-                <li><svg class="ico"><use href="#i-wifioff"/></svg><div><b>Funciona sin internet</b><span>Registros y entregas se guardan en el teléfono y se sincronizan solos.</span></div></li>
-              </ul>
-              <div class="add"><a class="btn btn-primary" href="index.html?agregar=caseta#precios"><svg class="ico"><use href="#i-plus"/></svg>Agregar a mi cotización</a><span class="add-note">Residentes <span class="num">$6</span> por depto · caseta <span class="num">$299</span> al mes por acceso</span></div>
-            </div>
-            <div class="mx-vis" aria-hidden="true">
-              <div class="mini">
-                <div class="mini-h"><span>Visitas esperadas hoy</span><span class="pill p-blue">3</span></div>
-                <div class="mini-row"><span class="s-bub tone-violet" style="width:28px;height:28px"><svg class="ico" style="width:14px;height:14px"><use href="#i-qr"/></svg></span>Carmen Ruiz<span class="pill p-green" style="margin-left:auto">Entró 9:15</span></div>
-                <div class="mini-row"><span class="s-bub tone-cyan" style="width:28px;height:28px"><svg class="ico" style="width:14px;height:14px"><use href="#i-clock"/></svg></span>Rosa M. · limpieza<span class="pill p-blue" style="margin-left:auto">L·M·V 8–14</span></div>
-                <div class="mini-row"><span class="s-bub tone-amber" style="width:28px;height:28px"><svg class="ico" style="width:14px;height:14px"><use href="#i-usercheck"/></svg></span>Técnico de gas<span class="pill p-amber" style="margin-left:auto">Una entrada</span></div>
-              </div>
-              <div class="mini">
-                <div class="mini-h"><span>Paquetes en caseta</span><span class="num">12</span></div>
-                <div class="mini-row">DHL · Torre B 304<span class="num">2 días</span></div>
-                <div class="mini-row">Estafeta · Torre A 101<span class="num">hoy</span></div>
-              </div>
-            </div>
-          </div>
-        </article>
-  </div>
-</section>
-
-<section class="sec alt next" id="siguiente">
+  <section class="w-hero">
+    <div class="w-copy">
+      <h1>Visitas <em>con pase QR.</em></h1>
+      <p class="lead">Invitados y personal con horario, sin libretas ni llamadas.</p>
+    </div>
+    <div class="w-free" id="freeA"><img src="assets/maqueta/visitas.webp" alt="Auto llegando a la pluma del condominio con un pase QR" width="1000" height="800" fetchpriority="high" /><span class="w-hint" aria-hidden="true"><svg class="ico"><use href="#i-undo"/></svg>Gíralo con el dedo</span></div>
+    <div class="w-act">
+      <a href="index.html?agregar=visitas#precios" class="btn btn-primary">Agregar a mi plan</a>
+      <a href="https://wa.me/525615419178?text=Hola%2C%20quiero%20una%20demo%20de%20UrbantIA.%20Me%20interesa%3A%20las%20visitas%20con%20QR." target="_blank" rel="noopener" class="btn btn-ghost"><svg class="ico"><use href="#i-message"/></svg>Pedir demo</a>
+      <p>$3 por depto y $149 por caseta al mes, más IVA.</p>
+    </div>
+  </section>
+  <section class="w-tour" id="recorrido" aria-labelledby="tourH">
+    <h2 id="tourH">Un pase para cada visita</h2>
+    <div class="w-free" id="freeB"><div class="t-phone" role="img" aria-label="Pantallas reales de la app de UrbantIA, con datos de ejemplo"><div class="t-scr"><img src="assets/app/r_pase2.webp" alt="" width="585" height="1191" style="--f:60" class=on loading="lazy" decoding="async" /><img src="assets/app/r_pase3.webp" alt="" width="585" height="1191" style="--f:60" loading="lazy" decoding="async" /><img src="assets/app/r_pase4.webp" alt="" width="585" height="1191" style="--f:60" loading="lazy" decoding="async" /><img src="assets/app/g_vis.webp" alt="" width="585" height="1191" style="--f:0" loading="lazy" decoding="async" /><img src="assets/app/g_off.webp" alt="" width="585" height="1191" style="--f:0" loading="lazy" decoding="async" /></div></div></div>
+    <div class="t-ui">
+      <div class="t-chips" role="group" aria-label="Temas">
+        <button type="button" data-i="0" aria-pressed="true" aria-label="Pase"><svg class="ico"><use href="#i-qr"/></svg><span>Pase</span></button>
+        <button type="button" data-i="1" aria-pressed="false" aria-label="Personal"><svg class="ico"><use href="#i-clock"/></svg><span>Personal</span></button>
+        <button type="button" data-i="2" aria-pressed="false" aria-label="Eventos"><svg class="ico"><use href="#i-users"/></svg><span>Eventos</span></button>
+        <button type="button" data-i="3" aria-pressed="false" aria-label="Caseta"><svg class="ico"><use href="#i-scan"/></svg><span>Caseta</span></button>
+        <button type="button" data-i="4" aria-pressed="false" aria-label="Sin internet"><svg class="ico"><use href="#i-wifioff"/></svg><span>Sin internet</span></button>
+      </div>
+      <div class="t-cards" id="tourCards" tabindex="0" role="group" aria-label="Desliza para ver cada función">
+        <article class="t-card"><h3>Un QR para tu invitado</h3><p>De un día, de varios días o de una sola entrada. Lo mandas por WhatsApp.</p></article>
+        <article class="t-card"><h3>Personal con horario</h3><p>Limpieza, niñeras o jardineros, solo los días y horas autorizados.</p></article>
+        <article class="t-card"><h3>Un solo QR para la fiesta</h3><p>Con cupo. La caseta ve cuántos invitados han entrado.</p></article>
+        <article class="t-card"><h3>La caseta solo escanea</h3><p>Registra la entrada y da un gafete de salida. Sin libreta.</p></article>
+        <article class="t-card"><h3>Funciona sin internet</h3><p>Los registros se guardan en el teléfono y se envían solos al volver la señal.</p></article>
+      </div>
+    </div>
+  </section>
+</div>
+<section class="sec over next" id="siguiente">
   <div class="wrap">
     <div class="cta on-ink reveal">
+      <img class="cta-img" src="assets/maqueta/noche.webp" alt="" width="1150" height="750" loading="lazy" />
       <h2>¿Cuánto costaría en tu edificio?</h2>
       <p>Calcúlalo en 30 segundos o agenda una demo de 15 minutos.</p>
       <div class="actions">
         <a href="index.html#precios" class="btn btn-white">Calcular mi precio <svg class="ico"><use href="#i-arrow"/></svg></a>
-        <a href="index.html#demo" class="btn btn-line">Pedir demo</a>
+        <a href="https://wa.me/525615419178?text=Hola%2C%20quiero%20agendar%20una%20demo%20de%20UrbantIA." target="_blank" rel="noopener" class="btn btn-line"><svg class="ico"><use href="#i-message"/></svg>Pedir demo</a>
       </div>
     </div>
-    <nav class="more reveal" aria-label="Más funciones">
-      <p>Sigue explorando</p>
-      <div class="more-grid">
-        <a href="paquetes.html"><span class="s-bub tone-blue"><svg class="ico"><use href="#i-package"/></svg></span><b>Paquetes</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
-        <a href="comunidad.html"><span class="s-bub tone-cyan"><svg class="ico"><use href="#i-users"/></svg></span><b>Comunidad</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
-        <a href="cuotas.html"><span class="s-bub tone-green"><svg class="ico"><use href="#i-dollar"/></svg></span><b>Cuotas y pagos</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
-        <a href="asistente.html"><span class="s-bub tone-cyan"><svg class="ico"><use href="#i-sparkle"/></svg></span><b>Asistente IA</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
-        <a href="administracion.html"><span class="s-bub tone-amber"><svg class="ico"><use href="#i-monitor"/></svg></span><b>Administración</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
+    <nav class="x-more reveal" aria-labelledby="moreH">
+      <h2 id="moreH">Sigue el recorrido</h2>
+      <div class="x-grid">
+        <a class="x-card d1" href="comunidad.html"><img src="assets/maqueta/comunidad.webp" alt="" width="1000" height="800" loading="lazy" /><b>Comunidad</b><span>Amenidades, avisos y asambleas</span></a>
+        <a class="x-card d1" href="cuotas.html"><img src="assets/maqueta/cuotas.webp" alt="" width="1000" height="800" loading="lazy" /><b>Cuotas y pagos</b><span>Saldos y comprobantes</span></a>
+        <a class="x-card d2" href="asistente.html"><img src="assets/maqueta/asistente.webp" alt="" width="1000" height="800" loading="lazy" /><b>Asistente IA</b><span>Contesta con tu reglamento</span></a>
+        <a class="x-card d0" href="administracion.html"><img src="assets/maqueta/administracion.webp" alt="" width="1000" height="800" loading="lazy" /><b>Administración</b><span>Cobranza e incidencias</span></a>
+        <a class="x-card d0" href="paquetes.html"><img src="assets/maqueta/paquetes.webp" alt="" width="1000" height="800" loading="lazy" /><b>Paquetes</b><span>Foto, aviso y entrega</span></a>
       </div>
     </nav>
   </div>
@@ -191,12 +193,12 @@
   </div>
 </footer>
 
-<div class="dock" id="dock">
-  <a href="index.html#precios" class="btn btn-primary">Calcular precio</a>
-  <a href="index.html#demo" class="btn btn-ghost">Pedir demo</a>
+<div class="dock bar" id="dock">
+  <p><b class="num">$3</b> por depto al mes<small>+ $149 por caseta</small></p>
+  <a href="index.html?agregar=visitas#precios" class="btn btn-primary">Agregar</a>
 </div>
 <div class="toast-msg" id="toast" role="status" aria-live="polite"><svg class="ico"><use href="#i-check"/></svg><span id="toastTxt"></span></div>
 
-<script src="assets/site.js?v=20261224a"></script>
+<script src="assets/site.js?v=20261225a"></script>
 </body>
 </html>

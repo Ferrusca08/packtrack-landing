@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Asistente IA — UrbantIA</title>
 <meta name="description" content="Responde con tu reglamento y con los datos reales del condominio." />
-<meta name="theme-color" content="#0B2545" />
+<meta name="theme-color" content="#CFE3F8" />
 <link rel="canonical" href="https://ferrusca08.github.io/packtrack-landing/asistente.html" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
@@ -26,9 +26,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261224a" />
+<link rel="preload" as="image" href="assets/maqueta/asistente.webp" fetchpriority="high" />
+<link rel="stylesheet" href="assets/site.css?v=20261225a" />
 </head>
-<body>
+<body class="home sub">
 <script>document.documentElement.classList.add('js')</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -106,25 +107,49 @@
 </nav>
 
 <main id="main">
-<section class="page-hero on-ink">
-  <div class="wrap">
-    <a class="back" href="index.html"><svg class="ico"><use href="#i-arrow"/></svg>Inicio</a>
-    <span class="eyebrow"><svg class="ico"><use href="#i-sparkle"/></svg>Asistente IA</span>
-    <h1>Un asistente que conoce tu edificio</h1>
-    <p class="lead">Responde con tu reglamento y con los datos reales del condominio.</p>
+<div class="world" id="top">
+  <div class="w-stage" id="world" data-mount="mountWorld" data-route='{"hero":"ia","zoom":1.35,"path":["ia","ia","ia","ia"],"day":[0.96,1]}'>
+    <div class="w-sky" aria-hidden="true"></div>
+    <div class="w-canvas"></div>
+    <div class="w-sky w-veil" aria-hidden="true"></div>
+    <div class="w-sky w-veil w-top" aria-hidden="true"></div>
+    <div class="w-sky w-veil w-low" aria-hidden="true"></div>
   </div>
-</section>
-
-<section class="sec ai on-ink" id="ia">
-  <div class="wrap ai-grid">
-      <ul class="ai-trust">
-        <li class="reveal"><span class="bub"><svg class="ico"><use href="#i-file"/></svg></span><div><b>Responde con tus documentos</b><span>Y dice de dónde sale cada respuesta.</span></div></li>
-        <li class="reveal d1"><span class="bub"><svg class="ico"><use href="#i-check"/></svg></span><div><b>No inventa datos</b><span>Si no lo sabe, lo dice.</span></div></li>
-        <li class="reveal d2"><span class="bub"><svg class="ico"><use href="#i-lock"/></svg></span><div><b>Cada quien ve lo suyo</b><span>Nunca muestra datos de otros vecinos.</span></div></li>
-        <li class="reveal d3"><span class="bub"><svg class="ico"><use href="#i-usercheck"/></svg></span><div><b>Nada pasa sin confirmación</b><span>Reservas, pases y avisos esperan tu «Confirmar».</span></div></li>
-      </ul>
-
-    <div class="chat reveal d1">
+  <section class="w-hero">
+    <div class="w-copy">
+      <h1>Un asistente que <em>conoce tu edificio.</em></h1>
+      <p class="lead">Responde con tu reglamento y con los datos reales del condominio.</p>
+    </div>
+    <div class="w-free" id="freeA"><img src="assets/maqueta/asistente.webp" alt="Edificio de noche con el asistente contestando en un teléfono" width="1000" height="800" fetchpriority="high" /><span class="w-hint" aria-hidden="true"><svg class="ico"><use href="#i-undo"/></svg>Gíralo con el dedo</span></div>
+    <div class="w-act">
+      <a href="index.html?agregar=ia#precios" class="btn btn-primary">Agregar a mi plan</a>
+      <a href="https://wa.me/525615419178?text=Hola%2C%20quiero%20una%20demo%20de%20UrbantIA.%20Me%20interesa%3A%20el%20asistente%20con%20IA." target="_blank" rel="noopener" class="btn btn-ghost"><svg class="ico"><use href="#i-message"/></svg>Pedir demo</a>
+      <p>$3 por depto y $79 para la administración al mes, más IVA.</p>
+    </div>
+  </section>
+  <section class="w-tour" id="recorrido" aria-labelledby="tourH">
+    <h2 id="tourH">Contesta solo lo que sabe</h2>
+    <div class="w-free" id="freeB"><div class="t-phone" role="img" aria-label="Pantallas reales de la app de UrbantIA, con datos de ejemplo"><div class="t-scr"><img src="assets/app/r_ia2.webp" alt="" width="585" height="1191" style="--f:0" class=on loading="lazy" decoding="async" /><img src="assets/app/r_ia_gap.webp" alt="" width="585" height="1191" style="--f:0" loading="lazy" decoding="async" /><img src="assets/app/r_ia_debo.webp" alt="" width="585" height="1191" style="--f:0" loading="lazy" decoding="async" /><img src="assets/app/r_ia_res.webp" alt="" width="585" height="1191" style="--f:0" loading="lazy" decoding="async" /></div></div></div>
+    <div class="t-ui">
+      <div class="t-chips" role="group" aria-label="Temas">
+        <button type="button" data-i="0" aria-pressed="true" aria-label="Reglamento"><svg class="ico"><use href="#i-file"/></svg><span>Reglamento</span></button>
+        <button type="button" data-i="1" aria-pressed="false" aria-label="Honesto"><svg class="ico"><use href="#i-check"/></svg><span>Honesto</span></button>
+        <button type="button" data-i="2" aria-pressed="false" aria-label="Privado"><svg class="ico"><use href="#i-lock"/></svg><span>Privado</span></button>
+        <button type="button" data-i="3" aria-pressed="false" aria-label="Confirmas"><svg class="ico"><use href="#i-usercheck"/></svg><span>Confirmas</span></button>
+      </div>
+      <div class="t-cards" id="tourCards" tabindex="0" role="group" aria-label="Desliza para ver cada función">
+        <article class="t-card"><h3>Responde con tus documentos</h3><p>Usa tu reglamento, tus horarios y tus preguntas frecuentes.</p></article>
+        <article class="t-card"><h3>No inventa datos</h3><p>Si no lo sabe, lo dice, y le pasa la pregunta a la administración.</p></article>
+        <article class="t-card"><h3>Cada quien ve lo suyo</h3><p>Nunca muestra datos de otros vecinos.</p></article>
+        <article class="t-card"><h3>Nada pasa sin tu permiso</h3><p>Reservas, pases y avisos esperan a que toques «Confirmar».</p></article>
+      </div>
+    </div>
+  </section>
+</div>
+<section class="sec over" id="ia">
+  <div class="wrap">
+    <div class="head center reveal"><h2>Pregúntale tú</h2><p>Toca una pregunta, como residente o como administración.</p></div>
+    <div class="chat on-ink reveal">
       <div class="seg seg-ink" role="group" aria-label="Ver el asistente como">
         <button type="button" aria-pressed="true" data-who="res"><svg class="ico"><use href="#i-smartphone"/></svg>Residente</button>
         <button type="button" aria-pressed="false" data-who="adm"><svg class="ico"><use href="#i-monitor"/></svg>Administración</button>
@@ -139,24 +164,25 @@
     </div>
   </div>
 </section>
-<section class="sec alt next" id="siguiente">
+<section class="sec next" id="siguiente">
   <div class="wrap">
     <div class="cta on-ink reveal">
+      <img class="cta-img" src="assets/maqueta/noche.webp" alt="" width="1150" height="750" loading="lazy" />
       <h2>¿Cuánto costaría en tu edificio?</h2>
       <p>Calcúlalo en 30 segundos o agenda una demo de 15 minutos.</p>
       <div class="actions">
         <a href="index.html#precios" class="btn btn-white">Calcular mi precio <svg class="ico"><use href="#i-arrow"/></svg></a>
-        <a href="index.html#demo" class="btn btn-line">Pedir demo</a>
+        <a href="https://wa.me/525615419178?text=Hola%2C%20quiero%20agendar%20una%20demo%20de%20UrbantIA." target="_blank" rel="noopener" class="btn btn-line"><svg class="ico"><use href="#i-message"/></svg>Pedir demo</a>
       </div>
     </div>
-    <nav class="more reveal" aria-label="Más funciones">
-      <p>Sigue explorando</p>
-      <div class="more-grid">
-        <a href="paquetes.html"><span class="s-bub tone-blue"><svg class="ico"><use href="#i-package"/></svg></span><b>Paquetes</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
-        <a href="visitas.html"><span class="s-bub tone-violet"><svg class="ico"><use href="#i-qr"/></svg></span><b>Visitas QR</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
-        <a href="comunidad.html"><span class="s-bub tone-cyan"><svg class="ico"><use href="#i-users"/></svg></span><b>Comunidad</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
-        <a href="cuotas.html"><span class="s-bub tone-green"><svg class="ico"><use href="#i-dollar"/></svg></span><b>Cuotas y pagos</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
-        <a href="administracion.html"><span class="s-bub tone-amber"><svg class="ico"><use href="#i-monitor"/></svg></span><b>Administración</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
+    <nav class="x-more reveal" aria-labelledby="moreH">
+      <h2 id="moreH">Sigue el recorrido</h2>
+      <div class="x-grid">
+        <a class="x-card d0" href="administracion.html"><img src="assets/maqueta/administracion.webp" alt="" width="1000" height="800" loading="lazy" /><b>Administración</b><span>Cobranza e incidencias</span></a>
+        <a class="x-card d0" href="paquetes.html"><img src="assets/maqueta/paquetes.webp" alt="" width="1000" height="800" loading="lazy" /><b>Paquetes</b><span>Foto, aviso y entrega</span></a>
+        <a class="x-card d0" href="visitas.html"><img src="assets/maqueta/visitas.webp" alt="" width="1000" height="800" loading="lazy" /><b>Visitas QR</b><span>Pases sin libreta</span></a>
+        <a class="x-card d1" href="comunidad.html"><img src="assets/maqueta/comunidad.webp" alt="" width="1000" height="800" loading="lazy" /><b>Comunidad</b><span>Amenidades, avisos y asambleas</span></a>
+        <a class="x-card d1" href="cuotas.html"><img src="assets/maqueta/cuotas.webp" alt="" width="1000" height="800" loading="lazy" /><b>Cuotas y pagos</b><span>Saldos y comprobantes</span></a>
       </div>
     </nav>
   </div>
@@ -183,12 +209,12 @@
   </div>
 </footer>
 
-<div class="dock" id="dock">
-  <a href="index.html#precios" class="btn btn-primary">Calcular precio</a>
-  <a href="index.html#demo" class="btn btn-ghost">Pedir demo</a>
+<div class="dock bar" id="dock">
+  <p><b class="num">$3</b> por depto al mes<small>+ $79 de administración</small></p>
+  <a href="index.html?agregar=ia#precios" class="btn btn-primary">Agregar</a>
 </div>
 <div class="toast-msg" id="toast" role="status" aria-live="polite"><svg class="ico"><use href="#i-check"/></svg><span id="toastTxt"></span></div>
 
-<script src="assets/site.js?v=20261224a"></script>
+<script src="assets/site.js?v=20261225a"></script>
 </body>
 </html>

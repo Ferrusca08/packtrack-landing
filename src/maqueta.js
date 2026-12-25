@@ -1,7 +1,9 @@
 /* UrbantIA — la maqueta: el condominio en 3D de la portada y el edificio de la cotización.
    Fuente de assets/maqueta.js (ver README, "Maqueta 3D"). site.js manda; este archivo solo dibuja:
    - mountWorld(host): lee window.urbWorld {v, p, freeA, freeB} (posición del scroll y de las tarjetas)
-     y mueve la cámara entre las paradas del recorrido. Avisa 'urb:pins' con dónde quedó cada parada.
+     y mueve la cámara entre las paradas del recorrido. En las páginas de cada función, urbWorld.route
+     {hero, zoom, path, day} dice qué lugar enfoca la portada, cuál cada tarjeta y a qué hora del día.
+     Avisa 'urb:pins' con dónde quedó cada parada.
    - mountQuote(host): el edificio de la cotización; escucha 'urb:plan'.
    Todo se modela aquí con geometría simple: no hay archivos de modelos que descargar. */
 import {
@@ -82,8 +84,9 @@ const PLATES = {
     c.fillStyle = '#E3F6EB'; rr(c, 14, 103, w - 28, 24, 12); c.fill(); txt(c, 'Pase válido', w / 2, 119.5, FONT(800, 12.5), '#0B6B36', 'center');
   }],
   amen: [1.5, 1.16, (c, w) => { c.fillStyle = '#4FB8CC'; rr(c, 0, 0, w, 30, 0); c.fill(); txt(c, 'Sábado', w / 2, 21, FONT(800, 15), INK, 'center'); txt(c, 'Asador 2', w / 2, 57, FONT(800, 18), INK, 'center'); txt(c, '14:00 a 18:00', w / 2, 75, FONT(600, 13), MUT, 'center'); c.fillStyle = '#E3F6EB'; rr(c, 28, 86, w - 56, 22, 11); c.fill(); txt(c, 'Reservado', w / 2, 101.5, FONT(800, 12), '#0B6B36', 'center'); }],
-  fin: [1.5, 1.16, (c, w) => { txt(c, 'Cuota de diciembre', w / 2, 27, FONT(700, 13), MUT, 'center'); txt(c, '$1,850', w / 2, 60, FONT(800, 30), INK, 'center'); c.fillStyle = '#12A150'; rr(c, 32, 77, w - 64, 27, 13.5); c.fill(); tick(c, 51, 90.5, 5); txt(c, 'Pagada', w / 2 + 9, 95.5, FONT(800, 14), '#fff', 'center'); }],
+  fin: [1.5, 1.16, (c, w) => { txt(c, 'Cuota de diciembre', w / 2, 27, FONT(700, 13), MUT, 'center'); txt(c, '$2,400', w / 2, 60, FONT(800, 30), INK, 'center'); c.fillStyle = '#12A150'; rr(c, 32, 77, w - 64, 27, 13.5); c.fill(); tick(c, 51, 90.5, 5); txt(c, 'Pagada', w / 2 + 9, 95.5, FONT(800, 14), '#fff', 'center'); }],
   asam: [1.6, 1.1, (c, w) => { txt(c, 'Pintar la fachada', 16, 27, FONT(800, 15), INK); [['A favor', .78, '#155EEF', '78%'], ['En contra', .22, '#B9C7DA', '22%']].forEach(([n, k, col, l], i) => { const y = 46 + i * 31; txt(c, n, 16, y, FONT(700, 11.5), MUT); txt(c, l, w - 16, y, FONT(800, 11.5), INK, 'right'); c.fillStyle = '#E8EFFE'; rr(c, 16, y + 5, w - 32, 9, 4.5); c.fill(); c.fillStyle = col; rr(c, 16, y + 5, (w - 32) * k, 9, 4.5); c.fill(); }); }],
+  adm: [1.9, 1.06, (c, w) => { txt(c, 'Cobranza del mes', 16, 26, FONT(700, 13), MUT); txt(c, '$259,200', 16, 58, FONT(800, 27), INK); txt(c, '90%', w - 16, 27, FONT(800, 16), '#0B6B36', 'right'); c.fillStyle = '#E2E7EF'; rr(c, 16, 74, w - 32, 11, 5.5); c.fill(); c.fillStyle = '#12A150'; rr(c, 16, 74, (w - 32) * .9, 11, 5.5); c.fill(); }],
   ia: [1.5, 2.3, (c, w, h) => {
     c.fillStyle = '#F4F6FA'; c.fillRect(0, 0, w, h); c.fillStyle = INK; c.fillRect(0, 0, w, 36); txt(c, 'Asistente', w / 2, 24, FONT(800, 14), '#fff', 'center');
     c.fillStyle = '#155EEF'; rr(c, 28, 50, w - 38, 48, 13); c.fill(); txt(c, '¿Hasta qué hora', 38, 69, FONT(600, 12.5), '#fff'); txt(c, 'abre la alberca?', 38, 86, FONT(600, 12.5), '#fff');
@@ -209,6 +212,7 @@ function buildWorld(scene) {
     fin: { at: [1.2, 3.2, -.8], pos: [2.05, 3.55, -.15], s: 1.1 },
     asam: { at: [.2, 5.6, -1.9], pos: [.25, 6.75, -1.7], s: 1.1 },
     ia: { at: [-3.6, 2.4, -1.6], pos: [-3.6, 3.35, 0], s: 1.12 },
+    adm: { at: [0, 3, -.8], pos: [-2.5, 4.3, -.5], s: 1.35 },
   };
   Object.entries(props).forEach(([k, p]) => { p.g = plate(k, .001); p.g.position.set(...p.pos); p.k = 0; root.add(p.g); });
   return { mats, root, van, car, gate, parcel, props };
@@ -224,6 +228,13 @@ const STOPS = [
   { k: 'asam', t: [.2, 6.05, -1.9], yaw: -.25, el: .34, w: 4.6, h: 3.6 },
   { k: 'ia', t: [-3.4, 3.05, -.3], yaw: -.2, el: .14, w: 4.4, h: 4.1 },
 ];
+// Extra stop for the feature pages: the whole building, from the left
+const PLACES = { ...Object.fromEntries(STOPS.map((s) => [s.k, s])), home: HOME, adm: { k: 'adm', t: [-.6, 3.1, -1], yaw: -.42, el: .24, w: 8.4, h: 7.4 } };
+const posesOf = (R) => R._ ??= {
+  hero: { ...PLACES[R.hero], w: PLACES[R.hero].w * (R.zoom || 1), h: PLACES[R.hero].h * (R.zoom || 1) },
+  // Each card turns a little around its place, so swiping always moves the building
+  path: (R.path || []).map((k, i, a) => { const s = PLACES[k], z = k === 'home' ? 1 : 1.3; return { ...s, w: s.w * z, h: s.h * z, yaw: s.yaw + (i - (a.length - 1) / 2) * .17 }; }),
+};
 // Light through the day: 0 = morning, 1 = night
 const DAY = [
   { at: 0, sky: 0xffffff, gnd: 0xb9cfe8, hi: 2.1, sun: 0xfff3dd, si: 2.2, lamp: 0 },
@@ -247,11 +258,13 @@ export function mountWorld(host) {
   // Distance at which a w×h box fills the free area of the screen (the part text does not cover)
   const fit = (s, f) => Math.max(s.h / (2 * TAN * f.h), s.w / (2 * TAN * f.w * (vw / vh)));
   const goal = () => {
-    const { v, p, freeA, freeB } = st(), i = Math.min(STOPS.length - 2, Math.floor(p)), k = smooth(clamp(p - i)), A = STOPS[i], B = STOPS[i + 1], e = smooth(v);
-    const mid = Math.sin(k * Math.PI) * .22; // pull back a little between stops so the trip reads
-    const o = { t: A.t.map((a, j) => lerp(HOME.t[j], lerp(a, B.t[j], k), e)), yaw: lerp(HOME.yaw, lerp(A.yaw, B.yaw, k), e), el: lerp(HOME.el, lerp(A.el, B.el, k), e) };
-    o.dist = lerp(fit(HOME, freeA), lerp(fit(A, freeB), fit(B, freeB), k) * (1 + mid), e);
-    o.cx = lerp(freeA.x, freeB.x, e); o.cy = lerp(freeA.y, freeB.y, e); o.day = window.urbShot?.day ?? e * clamp(p / 5);
+    const { v, p, freeA, freeB, route: R } = st(), H0 = R ? posesOf(R).hero : HOME, list = R ? posesOf(R).path : STOPS, n = list.length;
+    const i = Math.max(0, Math.min(n - 2, Math.floor(p))), k = smooth(clamp(p - i)), A = list[i] || H0, B = list[i + 1] || A, e = smooth(v), fB = freeB || freeA;
+    const mid = Math.sin(k * Math.PI) * (A.k === B.k ? .06 : .22); // pull back a little between stops so the trip reads
+    const o = { t: A.t.map((a, j) => lerp(H0.t[j], lerp(a, B.t[j], k), e)), yaw: lerp(H0.yaw, lerp(A.yaw, B.yaw, k), e), el: lerp(H0.el, lerp(A.el, B.el, k), e) };
+    o.dist = lerp(fit(H0, freeA), lerp(fit(A, fB), fit(B, fB), k) * (1 + mid), e);
+    o.cx = lerp(freeA.x, fB.x, e); o.cy = lerp(freeA.y, fB.y, e);
+    o.day = window.urbShot?.day ?? (R ? lerp(R.day[0], R.day[1], e * clamp(p / Math.max(1, n - 1))) : e * clamp(p / 5));
     return o;
   };
   const wake = (s = 9) => { awake = Math.max(awake, T + s); if (!raf && seen) { last = 0; raf = requestAnimationFrame(tick); } };
@@ -264,16 +277,18 @@ export function mountWorld(host) {
     cam.lookAt(cur.t); cam.setViewOffset(vw, vh, (.5 - cur.cx) * vw, (.5 - cur.cy) * vh, vw, vh);
   };
   const act = (dt) => { // the life of the building
-    const { v, p } = st(), q = T - t0, now = Math.round(p);
+    const { v, p, route: R } = st(), q = T - t0, now = Math.round(p);
+    // Where the visitor is looking, and which plate floats there (feature pages show the phone in the tour instead)
+    const key = R ? (v < .5 || !R.path ? R.hero : R.path[now]) : v > .5 ? STOPS[now].k : null, tag = R ? (v < .4 ? R.hero : null) : v > .55 ? STOPS[now].k : null;
     const vx = q < 2.2 ? lerp(-8.4, -3.1, 1 - Math.pow(1 - clamp(q / 2.2), 3)) : -3.1; W.van.position.x = vx;
-    const visit = v > .5 ? clamp(1 - Math.abs(p - 1) * 1.6) : 0, amen = smooth(clamp(v * p));
-    W.gate.rotation.z = ease(W.gate.rotation.z, visit > .35 ? 1.25 : .03, dt, 5);
-    const cz = v < .5 ? 5.35 : p > 1.4 ? .55 : lerp(5.35, 2.6, visit); W.car.position.z = ease(W.car.position.z, cz, dt, 2.6); W.car.visible = W.car.position.z < 5.2;
+    const visit = R ? (key === 'vis' ? 1 : 0) : v > .5 ? clamp(1 - Math.abs(p - 1) * 1.6) : 0, open = R ? visit && v > .3 : visit > .35;
+    W.gate.rotation.z = ease(W.gate.rotation.z, open ? 1.25 : .03, dt, 5);
+    const cz = R ? (R.hero !== 'vis' ? 5.35 : v < .5 ? 2.6 : .55) : v < .5 ? 5.35 : p > 1.4 ? .55 : lerp(5.35, 2.6, visit); W.car.position.z = ease(W.car.position.z, cz, dt, 2.6); W.car.visible = W.car.position.z < 5.2;
     W.car.scale.setScalar(clamp((5.2 - W.car.position.z) * 2.5, .001, 1));
-    const paqOn = v > .5 && now === 0, hop = window.urbHop && window.urbHop.k === 'paq' ? 1 : 0;
+    const paqOn = tag === 'paq';
     const py = paqOn ? 1.42 + Math.sin(T * 2.2) * .06 : 1.12; W.parcel.position.y = ease(W.parcel.position.y, py, dt, 6); W.parcel.rotation.y = ease(W.parcel.rotation.y, paqOn ? W.parcel.rotation.y + .6 : 0, dt, paqOn ? 1 : 4);
     Object.entries(W.props).forEach(([k, P], i) => {
-      const on = v > .55 && now === i ? 1 : 0; P.vel = (P.vel || 0) + ((on - P.k) * 170 - (P.vel || 0) * 17) * dt; P.k = clamp(P.k + P.vel * dt, 0, 1.2);
+      const on = tag === k ? 1 : 0; P.vel = (P.vel || 0) + ((on - P.k) * 170 - (P.vel || 0) * 17) * dt; P.k = clamp(P.k + P.vel * dt, 0, 1.2);
       const h = window.urbHop, hs = h && h.k === k ? Math.max(0, 1 - (performance.now() - h.t) / 600) : 0;
       P.g.visible = P.k > .01; P.g.scale.setScalar(Math.max(.001, P.k * P.s * (1 + Math.sin(hs * Math.PI) * .16)));
       P.g.position.y = P.pos[1] + Math.sin(T * 1.6 + i) * .04; P.g.quaternion.copy(cam.quaternion);

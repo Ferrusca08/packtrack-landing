@@ -40,17 +40,6 @@
     $$('.reveal').forEach(el => io.observe(el));
   }
 
-  /* Story: the active step drives the phone screen */
-  const stage = $('#stage'), steps = $$('.st');
-  if (stage) {
-  const stepIO = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    steps.forEach(s => s.classList.toggle('on', s === e.target));
-    stage.dataset.step = e.target.dataset.step;
-  }), { rootMargin: matchMedia('(max-width:900px)').matches ? '-72% 0px -26% 0px' : '-48% 0px -48% 0px' });
-  steps.forEach(s => stepIO.observe(s));
-  }
-
   /* Toast */
   const toast = $('#toast'); let tT;
   const say = (msg) => { $('#toastTxt').textContent = msg; toast.classList.add('show'); clearTimeout(tT); tT = setTimeout(() => toast.classList.remove('show'), 2400); };
@@ -81,37 +70,44 @@
   const openCase = () => { const t = { '#sin-app': '#e-sin', '#olvidados': '#e-olv' }[location.hash]; if (t && $(t)) { $(t).click(); $('#edificio').scrollIntoView(); } };
   openCase(); addEventListener('hashchange', openCase);
 
-  /* Home: the 3D condo. One sticky scene behind two screens: the hero and the tour.
+  /* The 3D condo (home and every feature page). One sticky scene behind two screens: the hero and the tour.
      This block only reports where the visitor is: v = 0 hero … 1 tour, p = 0…5 position in the cards.
      maqueta.js turns that into camera and light. Without WebGL (or with reduced motion) images take its place. */
   const world = $('#world');
   if (world) {
-    const hero = $('.w-hero'), tour = $('#recorrido'), cards = $('#tourCards'), chips = $$('.t-chips button'), list = $$('.t-card');
+    const hero = $('.w-hero'), tour = $('#recorrido'), cards = $('#tourCards'), chips = $$('.t-chips button'), list = $$('.t-card'), phone = $('.t-phone'), shots = $$('.t-phone img');
     const U = window.urbWorld = { v: 0, p: 0, freeA: null, freeB: null };
+    // Feature pages: which place the hero frames, one per card, and the time of day
+    if (world.dataset.route) U.route = JSON.parse(world.dataset.route);
     let step = 1, now = -1, ticking = false;
     const rel = (el, base) => { const r = el.getBoundingClientRect(), b = base.getBoundingClientRect(), s = world.getBoundingClientRect(); return { x: (r.left + r.width / 2) / s.width, y: (r.top - b.top + r.height / 2) / s.height, w: r.width / s.width, h: r.height / s.height }; };
-    const measure = () => { U.freeA = rel($('#freeA'), hero); U.freeB = rel($('#freeB'), tour); step = list.length > 1 ? list[1].offsetLeft - list[0].offsetLeft : 1; read(); };
+    const measure = () => { const cp = $('.w-copy'); world.style.setProperty('--copy', `${cp.offsetTop + cp.offsetHeight}px`); U.freeA = rel($('#freeA'), hero); if (tour) U.freeB = rel($('#freeB'), tour); step = list.length > 1 ? list[1].offsetLeft - list[0].offsetLeft : 1; read(); };
     const read = () => {
       ticking = false;
-      U.v = Math.max(0, Math.min(1, scrollY / Math.max(1, tour.offsetTop)));
-      U.p = Math.max(0, Math.min(list.length - 1, cards.scrollLeft / step));
+      if (tour) {
+        U.v = Math.max(0, Math.min(1, scrollY / Math.max(1, tour.offsetTop)));
+        U.p = Math.max(0, Math.min(list.length - 1, cards.scrollLeft / step));
+      }
       const n = Math.round(U.p);
       if (n !== now) {
         now = n;
         chips.forEach((c, i) => c.setAttribute('aria-pressed', i === n)); list.forEach((c, i) => c.classList.toggle('on', i === n));
-        const im = $('#stopImg'); if (!im.hidden) im.src = `${ASSETS}maqueta/${list[n].dataset.k}.webp`;
+        shots.forEach((im, i) => im.classList.toggle('on', i === n));
+        const im = $('#stopImg'); if (im && !im.hidden) im.src = `${ASSETS}maqueta/${list[n].dataset.k}.webp`;
       }
+      // The phone turns with the swipe, then faces front again
+      if (phone && !reduce) phone.style.setProperty('--turn', ((U.p - n) * -34).toFixed(1) + 'deg');
       window.dispatchEvent(new Event('urb:world'));
     };
     const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(read); } };
     const go = (i) => cards.scrollTo({ left: i * step, behavior: reduce ? 'auto' : 'smooth' });
-    addEventListener('scroll', ask, { passive: true }); cards.addEventListener('scroll', ask, { passive: true });
+    addEventListener('scroll', ask, { passive: true }); cards?.addEventListener('scroll', ask, { passive: true });
     new ResizeObserver(measure).observe(hero); addEventListener('load', measure); document.fonts?.ready.then(measure);
     chips.forEach((c, i) => c.addEventListener('click', () => go(i)));
     // A pin on the building goes straight to its stop
     $$('.w-pin').forEach(b => b.addEventListener('click', () => { cards.scrollLeft = +b.dataset.i * step; scrollTo({ top: tour.offsetTop, behavior: reduce ? 'auto' : 'smooth' }); }));
-    cards.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && e.target === cards) { e.preventDefault(); go(Math.max(0, Math.min(list.length - 1, now + d))); } });
-    window.urbNoGL = () => { document.documentElement.classList.add('nogl'); const im = $('#stopImg'); im.hidden = false; im.src = `${ASSETS}maqueta/${list[Math.max(0, now)].dataset.k}.webp`; };
+    cards?.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && e.target === cards) { e.preventDefault(); go(Math.max(0, Math.min(list.length - 1, now + d))); } });
+    window.urbNoGL = () => { document.documentElement.classList.add('nogl'); const im = $('#stopImg'); if (!im) return; im.hidden = false; im.src = `${ASSETS}maqueta/${list[Math.max(0, now)].dataset.k}.webp`; };
     measure();
   }
 
@@ -119,8 +115,8 @@
   const dock = $('#dock');
   let pastHero = false, ctaVisible = new Set();
   const paintDock = () => { const on = pastHero && !ctaVisible.size; dock.classList.toggle('on', on); document.body.classList.toggle('dock-on', on); };
-  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; paintDock(); }, { threshold: 0 }).observe($('#top') || $('.page-hero'));
-  const ctaIO = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? ctaVisible.add(e.target) : ctaVisible.delete(e.target)); paintDock(); });
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; paintDock(); }, $('.sub') ? { rootMargin: '-55% 0px 0px 0px' } : {}).observe($('.sub .w-hero') || $('#top'));
+  const ctaIO = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? ctaVisible.add(e.target) : ctaVisible.delete(e.target)); paintDock(); }, { rootMargin: '0px 0px -100px 0px' });
   ['#precios', '#demo', '#siguiente', 'footer'].forEach(sel => $(sel) && ctaIO.observe($(sel)));
 
   /* AI assistant demo: scripted conversations, no network */
@@ -658,55 +654,8 @@ if ($('#precios')) {
     if (open) { qa.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
   }));
 
-  /* Parcel story (paquetes.html): read the label (photo or dictation) → confirm → the parcel lands
-     in its apartment's bin → the resident is notified. Under 4 s; with reduced motion it shows the end state.
-     parcels.js adds real physics on capable desktops; without it the bin simply lights up. */
-  const pk = $('#parcels');
-  if (pk) {
-    const RUNS = [
-      { d: '302', bin: 3, name: 'MIGUEL ORTEGA', carrier: 'amazon', carrierN: 'Amazon', code: '971801', mode: 'ocr', size: 0 },
-      { d: '101', bin: 0, name: 'LAURA PÉREZ', carrier: 'DHL', carrierN: 'DHL', code: '384120', mode: 'voz', size: 2 },
-      { d: '201', bin: 2, name: 'CARMEN RUIZ', carrier: 'Mercado Libre', carrierN: 'Mercado Libre', code: '550912', mode: 'ocr', size: 3 },
-      { d: '102', bin: 1, name: 'JORGE SALAS', carrier: 'Estafeta', carrierN: 'Estafeta', code: '207346', mode: 'voz', size: 1 },
-    ];
-    const F = (k) => $(`[data-f="${k}"]`, pk);
-    let i = 0, timers = [], busy = false;
-    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
-    const done = (r) => {
-      pk.classList.add('s-done');
-      $$('.pk-svg .bin', pk).forEach((b, j) => b.classList.toggle('lit', j === r.bin));
-      busy = false;
-    };
-    const run = (r) => {
-      timers.forEach(clearTimeout); timers = []; busy = true;
-      pk.classList.remove('s-read', 's-ok', 's-done');
-      pk.dataset.mode = r.mode;
-      F('carrier').textContent = r.carrier; F('name').textContent = r.name; F('addr').textContent = `TORRE A · DEPTO ${r.d}`;
-      F('d').textContent = r.d; F('carrier2').textContent = r.carrierN; F('code').textContent = r.code;
-      if (reduce) { pk.classList.add('s-read', 's-ok'); done(r); return; }
-      void pk.offsetWidth;
-      pk.classList.add('s-read');
-      later(1150, () => {
-        pk.classList.add('s-ok');
-        window.dispatchEvent(new CustomEvent('urb:parcel', { detail: { bin: r.bin, size: r.size } }));
-        const onLand = (e) => { if (e.detail.bin === r.bin) { window.removeEventListener('urb:parcel-landed', onLand); done(r); } };
-        window.addEventListener('urb:parcel-landed', onLand);
-        // Without physics (or if it stalls) the bin lights after the fall would have ended
-        later(window.parcelGL ? 3200 : 900, () => { window.removeEventListener('urb:parcel-landed', onLand); if (busy) done(r); });
-      });
-    };
-    $('.pk-again', pk).addEventListener('click', () => { i = (i + 1) % RUNS.length; run(RUNS[i]); });
-    if (reduce) run(RUNS[0]);
-    else {
-      const pio = new IntersectionObserver(es => { if (es[0].isIntersecting) { pio.disconnect(); setTimeout(() => run(RUNS[0]), window.parcelGL ? 200 : 600); } }, { threshold: 0.5 });
-      // Give the physics scene a moment to load before the first run
-      setTimeout(() => pio.observe(pk), 900);
-    }
-  }
-
   /* WebGL scenes, phones included. Never with reduced motion, data saver or very little memory.
      The page is complete without them; each scene mounts when it is 200px from the viewport. */
-  const wideGL = matchMedia('(min-width: 900px)').matches;
   const canGL = (() => {
     if (reduce || navigator.connection?.saveData || (navigator.deviceMemory || 8) < 2 || (navigator.hardwareConcurrency || 8) < 4) return false;
     try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
@@ -725,5 +674,4 @@ if ($('#precios')) {
   if (world && !canGL) window.urbNoGL();
   lazyScene(world, 'maqueta.js');
   lazyScene($('#tower'), 'maqueta.js');
-  if (wideGL) lazyScene($('#parcels'), 'parcels.js');
 })();

@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Comunidad — UrbantIA</title>
 <meta name="description" content="Amenidades, avisos, reportes y asambleas." />
-<meta name="theme-color" content="#0B2545" />
+<meta name="theme-color" content="#CFE3F8" />
 <link rel="canonical" href="https://ferrusca08.github.io/packtrack-landing/comunidad.html" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
@@ -26,9 +26,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261224a" />
+<link rel="preload" as="image" href="assets/maqueta/comunidad.webp" fetchpriority="high" />
+<link rel="stylesheet" href="assets/site.css?v=20261225a" />
 </head>
-<body>
+<body class="home sub">
 <script>document.documentElement.classList.add('js')</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -106,66 +107,68 @@
 </nav>
 
 <main id="main">
-<section class="page-hero on-ink">
-  <div class="wrap">
-    <a class="back" href="index.html"><svg class="ico"><use href="#i-arrow"/></svg>Inicio</a>
-    <span class="eyebrow"><svg class="ico"><use href="#i-users"/></svg>Comunidad</span>
-    <h1>La vida del condominio, fuera del WhatsApp</h1>
-    <p class="lead">Amenidades, avisos, reportes y asambleas.</p>
+<div class="world" id="top">
+  <div class="w-stage" id="world" data-mount="mountWorld" data-route='{"hero":"amen","zoom":1.45,"path":["amen","fin","amen","asam","ia","home"],"day":[0.32,0.62]}'>
+    <div class="w-sky" aria-hidden="true"></div>
+    <div class="w-canvas"></div>
+    <div class="w-sky w-veil" aria-hidden="true"></div>
+    <div class="w-sky w-veil w-top" aria-hidden="true"></div>
+    <div class="w-sky w-veil w-low" aria-hidden="true"></div>
   </div>
-</section>
-
-<section class="sec alt">
-  <div class="wrap">
-    <article class="mx-panel reveal">
-          <div class="mx-in">
-            <div class="mx-copy">
-              <ul class="feat">
-                <li><svg class="ico"><use href="#i-calendar"/></svg><div><b>Amenidades</b><span>Alberca, salón, gimnasio o asador con horarios, aforo y reglas. Sin dobles reservas.</span></div></li>
-                <li><svg class="ico"><use href="#i-bell"/></svg><div><b>Avisos oficiales</b><span>Llegan a la app, y en papel con acuse para quien no la usa.</span></div></li>
-                <li><svg class="ico"><use href="#i-alert"/></svg><div><b>Reportes con seguimiento</b><span>Fugas, ruido o luminarias, con estado visible para el residente.</span></div></li>
-                <li><svg class="ico"><use href="#i-vote"/></svg><div><b>Asambleas digitales</b><span>Asistencia, voto por indiviso, quórum en vivo, mayoría simple o calificada y acta lista para imprimir.</span></div></li>
-                <li><svg class="ico"><use href="#i-file"/></svg><div><b>Reglamento y documentos</b><span>Siempre a la mano en la app, sin costo extra.</span></div></li>
-                <li><svg class="ico"><use href="#i-clock"/></svg><div><b>Horarios y mantenimiento</b><span>Basura, jardinería y trabajos programados, para que nadie se entere tarde.</span></div></li>
-              </ul>
-              <div class="add"><a class="btn btn-primary" href="index.html?agregar=comunidad#precios"><svg class="ico"><use href="#i-plus"/></svg>Agregar a mi cotización</a><span class="add-note">Residentes <span class="num">$6</span> por depto · asambleas para la administración <span class="num">$79</span></span></div>
-            </div>
-            <div class="mx-vis" aria-hidden="true">
-              <div class="mini">
-                <div class="mini-h"><span>Asamblea ordinaria · en vivo</span><span class="pill p-green">Quórum</span></div>
-                <div class="quorum"><i></i></div>
-                <div class="mini-row" style="border:0;font-size:12.5px;color:var(--muted)">Presente <span class="num" style="color:var(--ink)">68.4%</span> del indiviso · se requiere 51%</div>
-                <div class="mini-row">Punto 2 · Impermeabilización<span class="pill p-violet" style="margin-left:auto">Votando</span></div>
-              </div>
-              <div class="mini">
-                <div class="mini-h"><span>Reservas · sábado</span></div>
-                <div class="mini-row">Asador 2<span class="pill p-blue" style="margin-left:auto">14:00–18:00</span></div>
-                <div class="mini-row">Salón de eventos<span class="pill p-red" style="margin-left:auto">Ocupado</span></div>
-              </div>
-            </div>
-          </div>
-        </article>
-  </div>
-</section>
-
-<section class="sec alt next" id="siguiente">
+  <section class="w-hero">
+    <div class="w-copy">
+      <h1>La vida del condominio, <em>fuera del WhatsApp.</em></h1>
+      <p class="lead">Amenidades, avisos, reportes y asambleas en un solo lugar.</p>
+    </div>
+    <div class="w-free" id="freeA"><img src="assets/maqueta/comunidad.webp" alt="Terraza con alberca del condominio y una reserva confirmada" width="1000" height="800" fetchpriority="high" /><span class="w-hint" aria-hidden="true"><svg class="ico"><use href="#i-undo"/></svg>Gíralo con el dedo</span></div>
+    <div class="w-act">
+      <a href="index.html?agregar=comunidad#precios" class="btn btn-primary">Agregar a mi plan</a>
+      <a href="https://wa.me/525615419178?text=Hola%2C%20quiero%20una%20demo%20de%20UrbantIA.%20Me%20interesa%3A%20comunidad%20y%20amenidades." target="_blank" rel="noopener" class="btn btn-ghost"><svg class="ico"><use href="#i-message"/></svg>Pedir demo</a>
+      <p>$6 por depto y $79 por las asambleas al mes, más IVA.</p>
+    </div>
+  </section>
+  <section class="w-tour" id="recorrido" aria-labelledby="tourH">
+    <h2 id="tourH">Todo lo que comparten</h2>
+    <div class="w-free" id="freeB"><div class="t-phone" role="img" aria-label="Pantallas reales de la app de UrbantIA, con datos de ejemplo"><div class="t-scr"><img src="assets/app/r_amen3.webp" alt="" width="585" height="1191" style="--f:400" class=on loading="lazy" decoding="async" /><img src="assets/app/r_com1.webp" alt="" width="585" height="1191" style="--f:0" loading="lazy" decoding="async" /><img src="assets/app/r_rep1.webp" alt="" width="585" height="1191" style="--f:60" loading="lazy" decoding="async" /><img src="assets/app/r_asm.webp" alt="" width="585" height="1191" style="--f:40" loading="lazy" decoding="async" /><img src="assets/app/r_doc.webp" alt="" width="585" height="1191" style="--f:0" loading="lazy" decoding="async" /><img src="assets/app/r_serv.webp" alt="" width="585" height="1191" style="--f:170" loading="lazy" decoding="async" /></div></div></div>
+    <div class="t-ui">
+      <div class="t-chips" role="group" aria-label="Temas">
+        <button type="button" data-i="0" aria-pressed="true" aria-label="Amenidades"><svg class="ico"><use href="#i-calendar"/></svg><span>Amenidades</span></button>
+        <button type="button" data-i="1" aria-pressed="false" aria-label="Avisos"><svg class="ico"><use href="#i-bell"/></svg><span>Avisos</span></button>
+        <button type="button" data-i="2" aria-pressed="false" aria-label="Reportes"><svg class="ico"><use href="#i-alert"/></svg><span>Reportes</span></button>
+        <button type="button" data-i="3" aria-pressed="false" aria-label="Asambleas"><svg class="ico"><use href="#i-vote"/></svg><span>Asambleas</span></button>
+        <button type="button" data-i="4" aria-pressed="false" aria-label="Reglamento"><svg class="ico"><use href="#i-file"/></svg><span>Reglamento</span></button>
+        <button type="button" data-i="5" aria-pressed="false" aria-label="Horarios"><svg class="ico"><use href="#i-clock"/></svg><span>Horarios</span></button>
+      </div>
+      <div class="t-cards" id="tourCards" tabindex="0" role="group" aria-label="Desliza para ver cada función">
+        <article class="t-card"><h3>Reserva sin pleitos</h3><p>Alberca, salón, gimnasio o asador, con horarios, aforo y reglas. Sin dobles reservas.</p></article>
+        <article class="t-card"><h3>Avisos oficiales</h3><p>Llegan a la app, y en papel con acuse para quien no la usa.</p></article>
+        <article class="t-card"><h3>Reportes con seguimiento</h3><p>Fugas, ruido o luminarias. El vecino ve en qué va su reporte.</p></article>
+        <article class="t-card"><h3>Asambleas digitales</h3><p>Asistencia, voto por indiviso, quórum en vivo y acta lista para imprimir.</p></article>
+        <article class="t-card"><h3>Reglamento y documentos</h3><p>Siempre a la mano en la app, sin costo extra.</p></article>
+        <article class="t-card"><h3>Horarios y mantenimiento</h3><p>Basura, jardinería y trabajos programados, para que nadie se entere tarde.</p></article>
+      </div>
+    </div>
+  </section>
+</div>
+<section class="sec over next" id="siguiente">
   <div class="wrap">
     <div class="cta on-ink reveal">
+      <img class="cta-img" src="assets/maqueta/noche.webp" alt="" width="1150" height="750" loading="lazy" />
       <h2>¿Cuánto costaría en tu edificio?</h2>
       <p>Calcúlalo en 30 segundos o agenda una demo de 15 minutos.</p>
       <div class="actions">
         <a href="index.html#precios" class="btn btn-white">Calcular mi precio <svg class="ico"><use href="#i-arrow"/></svg></a>
-        <a href="index.html#demo" class="btn btn-line">Pedir demo</a>
+        <a href="https://wa.me/525615419178?text=Hola%2C%20quiero%20agendar%20una%20demo%20de%20UrbantIA." target="_blank" rel="noopener" class="btn btn-line"><svg class="ico"><use href="#i-message"/></svg>Pedir demo</a>
       </div>
     </div>
-    <nav class="more reveal" aria-label="Más funciones">
-      <p>Sigue explorando</p>
-      <div class="more-grid">
-        <a href="paquetes.html"><span class="s-bub tone-blue"><svg class="ico"><use href="#i-package"/></svg></span><b>Paquetes</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
-        <a href="visitas.html"><span class="s-bub tone-violet"><svg class="ico"><use href="#i-qr"/></svg></span><b>Visitas QR</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
-        <a href="cuotas.html"><span class="s-bub tone-green"><svg class="ico"><use href="#i-dollar"/></svg></span><b>Cuotas y pagos</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
-        <a href="asistente.html"><span class="s-bub tone-cyan"><svg class="ico"><use href="#i-sparkle"/></svg></span><b>Asistente IA</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
-        <a href="administracion.html"><span class="s-bub tone-amber"><svg class="ico"><use href="#i-monitor"/></svg></span><b>Administración</b><svg class="ico go"><use href="#i-arrow"/></svg></a>
+    <nav class="x-more reveal" aria-labelledby="moreH">
+      <h2 id="moreH">Sigue el recorrido</h2>
+      <div class="x-grid">
+        <a class="x-card d1" href="cuotas.html"><img src="assets/maqueta/cuotas.webp" alt="" width="1000" height="800" loading="lazy" /><b>Cuotas y pagos</b><span>Saldos y comprobantes</span></a>
+        <a class="x-card d2" href="asistente.html"><img src="assets/maqueta/asistente.webp" alt="" width="1000" height="800" loading="lazy" /><b>Asistente IA</b><span>Contesta con tu reglamento</span></a>
+        <a class="x-card d0" href="administracion.html"><img src="assets/maqueta/administracion.webp" alt="" width="1000" height="800" loading="lazy" /><b>Administración</b><span>Cobranza e incidencias</span></a>
+        <a class="x-card d0" href="paquetes.html"><img src="assets/maqueta/paquetes.webp" alt="" width="1000" height="800" loading="lazy" /><b>Paquetes</b><span>Foto, aviso y entrega</span></a>
+        <a class="x-card d0" href="visitas.html"><img src="assets/maqueta/visitas.webp" alt="" width="1000" height="800" loading="lazy" /><b>Visitas QR</b><span>Pases sin libreta</span></a>
       </div>
     </nav>
   </div>
@@ -192,12 +195,12 @@
   </div>
 </footer>
 
-<div class="dock" id="dock">
-  <a href="index.html#precios" class="btn btn-primary">Calcular precio</a>
-  <a href="index.html#demo" class="btn btn-ghost">Pedir demo</a>
+<div class="dock bar" id="dock">
+  <p><b class="num">$6</b> por depto al mes<small>+ $79 por asambleas</small></p>
+  <a href="index.html?agregar=comunidad#precios" class="btn btn-primary">Agregar</a>
 </div>
 <div class="toast-msg" id="toast" role="status" aria-live="polite"><svg class="ico"><use href="#i-check"/></svg><span id="toastTxt"></span></div>
 
-<script src="assets/site.js?v=20261224a"></script>
+<script src="assets/site.js?v=20261225a"></script>
 </body>
 </html>
