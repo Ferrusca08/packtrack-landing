@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>UrbantIA — Gestión inteligente de condominios y edificios</title>
 <meta name="description" content="Paquetería, visitas con QR, amenidades, avisos, cuotas y asambleas en una sola app para residentes, caseta y administración, con un asistente de IA que responde con tu reglamento. App y panel web para la administración. Calcula tu precio al momento." />
-<meta name="theme-color" content="#0B2545" />
+<meta name="theme-color" content="#CFE3F8" />
 <link rel="canonical" href="https://ferrusca08.github.io/packtrack-landing/" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
@@ -46,9 +46,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261223c" />
+<link rel="preload" as="image" href="assets/maqueta/portada.webp" fetchpriority="high" />
+<link rel="stylesheet" href="assets/site.css?v=20261224a" />
 </head>
-<body>
+<body class="home">
 <script>document.documentElement.classList.add('js')</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -126,27 +127,79 @@
 </nav>
 
 <main id="main">
-<section class="hero on-ink" id="top">
-  <div class="wrap hero-t">
-    <div class="hero-copy">
-      <h1 class="reveal">Tu condominio, <em>en orden.</em></h1>
-      <p class="lead reveal d1">Caseta, residentes y administración en una sola app, con asistente de IA.</p>
-      <div class="hero-actions reveal d2">
-        <a href="#precios" class="btn btn-primary">Arma tu plan <svg class="ico"><use href="#i-arrow"/></svg></a>
-        <a href="#demo" class="btn btn-line">Pedir demo</a>
-      </div>
-      <p class="hero-note reveal d2">Pagas solo las funciones que tu edificio usa.</p>
-    </div>
-    <div class="ht" id="heroTower" data-mount="mountHero">
-      <div class="ht-svg" role="img" aria-label="Un edificio en tres capas que se encienden: caseta, residentes y administración"><svg viewBox="0 36 440 364" aria-hidden="true"></svg></div>
-      <nav class="ht-labs" aria-label="Explora UrbantIA">
-      <div class="ht-lab" data-layer="adm"><b><i></i>Administración</b><span>Cobranza, asambleas y asistente en tu celular</span><span class="ht-links"><a href="administracion.html">Administración<svg class="ico"><use href="#i-arrow"/></svg></a><a href="cuotas.html">Cuotas y pagos<svg class="ico"><use href="#i-arrow"/></svg></a></span></div>
-      <div class="ht-lab" data-layer="res"><b><i></i>Residentes</b><span>Avisos de paquetes, pases QR, amenidades y asistente</span><span class="ht-links"><a href="comunidad.html">Comunidad<svg class="ico"><use href="#i-arrow"/></svg></a><a href="asistente.html">Asistente IA<svg class="ico"><use href="#i-arrow"/></svg></a></span></div>
-      <div class="ht-lab" data-layer="cas"><b><i></i>Caseta</b><span>Paquetes y visitas, aun sin internet</span><span class="ht-links"><a href="paquetes.html">Paquetes<svg class="ico"><use href="#i-arrow"/></svg></a><a href="visitas.html">Visitas QR<svg class="ico"><use href="#i-arrow"/></svg></a></span></div>
-      </nav>
+<div class="world" id="top">
+  <div class="w-stage" id="world" data-mount="mountWorld">
+    <div class="w-sky" aria-hidden="true"></div>
+    <div class="w-canvas"></div>
+    <div class="w-sky w-veil" aria-hidden="true"></div>
+    <div class="w-pins">
+      <button type="button" class="w-pin" data-k="paq" data-i="0" aria-label="Ver paquetes"><span><svg class="ico"><use href="#i-package"/></svg></span></button>
+      <button type="button" class="w-pin" data-k="vis" data-i="1" aria-label="Ver visitas"><span><svg class="ico"><use href="#i-qr"/></svg></span></button>
+      <button type="button" class="w-pin" data-k="amen" data-i="2" aria-label="Ver amenidades"><span><svg class="ico"><use href="#i-calendar"/></svg></span></button>
+      <button type="button" class="w-pin" data-k="fin" data-i="3" aria-label="Ver cuotas"><span><svg class="ico"><use href="#i-dollar"/></svg></span></button>
+      <button type="button" class="w-pin" data-k="asam" data-i="4" aria-label="Ver asambleas"><span><svg class="ico"><use href="#i-vote"/></svg></span></button>
+      <button type="button" class="w-pin" data-k="ia" data-i="5" aria-label="Ver asistente"><span><svg class="ico"><use href="#i-sparkle"/></svg></span></button>
     </div>
   </div>
-</section>
+  <section class="w-hero">
+    <div class="w-copy">
+      <h1>Tu condominio, <em>en orden.</em></h1>
+      <p class="lead">Caseta, residentes y administración en una sola app, con asistente de IA.</p>
+    </div>
+    <div class="w-free" id="freeA"><img src="assets/maqueta/portada.webp" alt="Maqueta de un condominio con caseta, edificio, alberca y roof garden" width="1150" height="750" fetchpriority="high" /><span class="w-hint" aria-hidden="true"><svg class="ico"><use href="#i-undo"/></svg>Gíralo con el dedo</span></div>
+    <div class="w-act">
+      <a href="#precios" class="btn btn-primary">Arma tu plan <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="https://wa.me/525615419178?text=Hola%2C%20quiero%20agendar%20una%20demo%20de%20UrbantIA." target="_blank" rel="noopener" class="btn btn-ghost"><svg class="ico"><use href="#i-message"/></svg>Pedir demo</a>
+      <p>1 mes de prueba gratis. Pagas solo lo que usas.</p>
+    </div>
+  </section>
+  <section class="w-tour" id="recorrido" aria-labelledby="tourH">
+    <h2 id="tourH">Desliza y recorre tu edificio</h2>
+    <div class="w-free" id="freeB"><img id="stopImg" alt="" width="600" height="600" hidden /></div>
+    <div class="t-ui">
+      <div class="t-chips" role="group" aria-label="Funciones">
+        <button type="button" data-i="0" aria-pressed="true" aria-label="Paquetes"><svg class="ico"><use href="#i-package"/></svg><span>Paquetes</span></button>
+        <button type="button" data-i="1" aria-pressed="false" aria-label="Visitas"><svg class="ico"><use href="#i-qr"/></svg><span>Visitas</span></button>
+        <button type="button" data-i="2" aria-pressed="false" aria-label="Amenidades"><svg class="ico"><use href="#i-calendar"/></svg><span>Amenidades</span></button>
+        <button type="button" data-i="3" aria-pressed="false" aria-label="Cuotas"><svg class="ico"><use href="#i-dollar"/></svg><span>Cuotas</span></button>
+        <button type="button" data-i="4" aria-pressed="false" aria-label="Asambleas"><svg class="ico"><use href="#i-vote"/></svg><span>Asambleas</span></button>
+        <button type="button" data-i="5" aria-pressed="false" aria-label="Asistente"><svg class="ico"><use href="#i-sparkle"/></svg><span>Asistente</span></button>
+      </div>
+      <div class="t-cards" id="tourCards" tabindex="0" role="group" aria-label="Funciones de UrbantIA, desliza para ver más">
+        <article class="t-card" data-k="paq">
+          <h3>Llegó tu paquete</h3>
+          <p>El vecino recibe un aviso con foto y su código para recogerlo.</p>
+          <div class="t-act"><button type="button" class="add-btn" data-add="paquetes" data-k="paq" aria-pressed="false">Agregar a mi plan</button><a href="paquetes.html" aria-label="Ver más de paquetes">Ver más<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="t-card" data-k="vis">
+          <h3>Visitas sin llamadas</h3>
+          <p>El residente manda un pase QR y la caseta solo lo escanea.</p>
+          <div class="t-act"><button type="button" class="add-btn" data-add="visitas" data-k="vis" aria-pressed="false">Agregar a mi plan</button><a href="visitas.html" aria-label="Ver más de visitas">Ver más<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="t-card" data-k="amen">
+          <h3>Reservas sin pleitos</h3>
+          <p>Alberca o asador desde la app, con horarios, aforo y reglas.</p>
+          <div class="t-act"><button type="button" class="add-btn" data-add="amenidades" data-k="amen" aria-pressed="false">Agregar a mi plan</button><a href="comunidad.html" aria-label="Ver más de amenidades">Ver más<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="t-card" data-k="fin">
+          <h3>Cuotas al día</h3>
+          <p>Cada depto ve su saldo, paga por SPEI y sube su comprobante.</p>
+          <div class="t-act"><button type="button" class="add-btn" data-add="finanzas" data-k="fin" aria-pressed="false">Agregar a mi plan</button><a href="cuotas.html" aria-label="Ver más de cuotas">Ver más<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="t-card" data-k="asam">
+          <h3>Asambleas con quórum</h3>
+          <p>Convoca, revisa el quórum y vota desde el teléfono. Incluye el acta.</p>
+          <div class="t-act"><button type="button" class="add-btn" data-add="asambleas" data-k="asam" aria-pressed="false">Agregar a mi plan</button><a href="administracion.html" aria-label="Ver más de asambleas">Ver más<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="t-card" data-k="ia">
+          <h3>Un asistente con IA</h3>
+          <p>Contesta con tu reglamento y tus datos. Si no lo sabe, lo dice.</p>
+          <div class="t-act"><button type="button" class="add-btn" data-add="ia" data-k="ia" aria-pressed="false">Agregar a mi plan</button><a href="asistente.html" aria-label="Ver más de asistente">Ver más<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
 
 <section class="sec alt" id="precios">
   <div class="wrap">
@@ -156,6 +209,7 @@
     </div>
     <div class="calc">
       <div class="calc-in reveal">
+        <div id="towerSpot"></div>
         <div class="field">
           <div class="field-h"><label for="unitsN">¿Cuántos departamentos?</label><small>Una cuenta por departamento; quienes viven ahí la comparten</small></div>
           <div class="units">
@@ -231,7 +285,7 @@
 
       <aside class="quote on-ink reveal d1" aria-label="Tu cotización">
         <div class="quote-h"><b>Tu cotización</b><span class="plan-name" id="planName">A tu medida</span></div>
-        <div class="tower" id="tower" role="img" aria-label="Tu edificio"></div>
+        <div class="tower" id="tower" data-mount="mountQuote" role="img" aria-label="Tu edificio"></div>
         <div id="qBody">
           <div class="total"><span class="num" id="total">$0</span><small>al mes + IVA</small></div>
           <p class="per-u">Equivale a <b id="perU">$0.00</b> por depto al mes</p>
@@ -251,9 +305,22 @@
   </div>
 </section>
 
-<section class="sec" id="demo">
+<section class="sec faq-home" id="dudas">
+  <div class="wrap">
+    <div class="head center reveal"><h2>Lo que todos preguntan</h2></div>
+    <div class="faq reveal">
+      <div class="qa"><h3><button aria-expanded="false" aria-controls="a2" id="q2">¿Puedo empezar solo con la caseta?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a2" role="region" aria-labelledby="q2"><div><p>Sí. Muchos condominios empiezan con Caseta y conservan su sistema actual de cuotas. Puedes sumar Comunidad o Finanzas cuando quieras, sin cambiar de app.</p></div></div></div>
+      <div class="qa"><h3><button aria-expanded="false" aria-controls="a3" id="q3">¿Qué pasa con los vecinos que no quieren descargar la app?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a3" role="region" aria-labelledby="q3"><div><p>Siguen recibiendo sus paquetes y visitas. La caseta ve quién no tiene la app, les avisa por interfón o en persona y queda registrado. Pueden autorizar visitas por teléfono y la administración imprime avisos con acuse de recibo.</p></div></div></div>
+      <div class="qa"><h3><button aria-expanded="false" aria-controls="a9" id="q9">¿Un vecino puede ver adeudos o datos de otros departamentos?<svg class="ico"><use href="#i-chev"/></svg></button></h3><div class="ans" id="a9" role="region" aria-labelledby="q9"><div><p>No. Cada residente solo consulta lo de su departamento, con o sin asistente. Los adeudos y datos de otros departamentos solo los ve la administración, y cada condominio está separado de los demás. El asistente tampoco hace nada por su cuenta: reservas, pases, reportes o avisos se ejecutan solo cuando la persona toca Confirmar.</p></div></div></div>
+    </div>
+    <p class="faq-more"><a href="preguntas.html">Ver todas las preguntas<svg class="ico"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<section class="sec sec-demo" id="demo">
   <div class="wrap">
     <div class="cta on-ink reveal">
+      <img class="cta-img" src="assets/maqueta/noche.webp" alt="" width="1150" height="750" loading="lazy" />
       <h2>Pon tu condominio en orden este mes</h2>
       <p>Agenda una demo de 15 minutos. Te lo mostramos con la estructura de tu edificio.</p>
       <div class="actions">
@@ -292,9 +359,10 @@
 </div>
 <div class="qbar" id="qbar">
   <button type="button" class="qbar-b" id="qbarOpen" aria-haspopup="dialog" aria-controls="qsheet">
-    <span class="qbar-t"><b class="num" id="qbTotal">$0</b><small>al mes + IVA · <span class="num" id="qbPer">$0</span> por depto</small></span>
-    <span class="qbar-go">Ver desglose<svg class="ico"><use href="#i-chev"/></svg></span>
+    <span class="qbar-t"><b class="num" id="qbTotal">$0</b><small>al mes, <span class="num" id="qbU">120</span> deptos</small></span>
+    <span class="qbar-go">Desglose<svg class="ico"><use href="#i-chev"/></svg></span>
   </button>
+  <a class="btn btn-primary js-wa" href="https://wa.me/525615419178" target="_blank" rel="noopener"><svg class="ico"><use href="#i-message"/></svg>Pedir</a>
 </div>
 <dialog class="qsheet on-ink" id="qsheet" aria-labelledby="qsH">
   <div class="qs-h"><b id="qsH">Tu cotización</b><button type="button" class="qs-x" id="qsClose" aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button></div>
@@ -309,6 +377,6 @@
 </dialog>
 <div class="toast-msg" id="toast" role="status" aria-live="polite"><svg class="ico"><use href="#i-check"/></svg><span id="toastTxt"></span></div>
 
-<script src="assets/site.js?v=20261223c"></script>
+<script src="assets/site.js?v=20261224a"></script>
 </body>
 </html>

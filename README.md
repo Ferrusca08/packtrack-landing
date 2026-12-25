@@ -8,7 +8,10 @@ Publicada en GitHub Pages: https://ferrusca08.github.io/packtrack-landing/
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | Landing completa en un solo archivo (HTML/CSS/JS, sin build ni dependencias). |
+| `index.html` | Portada: maqueta 3D, recorrido por funciones, cotizador, preguntas y contacto. |
+| `assets/site.css`, `assets/site.js` | Estilos y comportamiento de todas las páginas. |
+| `src/maqueta.js` → `assets/maqueta.js` | Maqueta 3D (three.js). El segundo se genera con el comando de abajo. |
+| `assets/maqueta/*.webp` | Imágenes de la maqueta para la primera carga y para equipos sin 3D. |
 | `assets/` | Logo de UrbantIA (`logo.png`, `logo-mark.png`), el mismo de la app. |
 | `PRICING.md` | Propuesta de precios: costos de infraestructura + cobro por residente activo. |
 
@@ -21,6 +24,17 @@ Usa el mismo sistema de diseño que la app móvil (`mobile/lib/theme.ts`):
 - **Estilo:** hero navy con brillo cian y tarjetas glass, como el `HeroHeader` de la app; íconos Feather (los mismos de la app).
 - **Accesibilidad:** contraste ≥ 4.5:1, foco visible, enlace "saltar al contenido", menú y FAQ con `aria-expanded`, objetivos táctiles ≥ 44 px, respeta `prefers-reduced-motion`.
 - **Responsiva:** probada a 390, 1080 y 1440 px.
+
+## Maqueta 3D
+
+Se edita en `src/maqueta.js` y se compila con:
+
+```bash
+npm i --no-save three@0.170.0 esbuild
+npx esbuild src/maqueta.js --bundle --minify --format=esm --target=es2020 --outfile=assets/maqueta.js
+```
+
+No se carga con `prefers-reduced-motion`, ahorro de datos o equipos muy limitados: ahí se usan las imágenes.
 
 ## Cómo verla
 

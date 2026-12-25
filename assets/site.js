@@ -81,87 +81,45 @@
   const openCase = () => { const t = { '#sin-app': '#e-sin', '#olvidados': '#e-olv' }[location.hash]; if (t && $(t)) { $(t).click(); $('#edificio').scrollIntoView(); } };
   openCase(); addEventListener('hashchange', openCase);
 
-  /* Hero tower: the building's three layers light in order (Caseta → Residentes → Administración),
-     then separate as the hero scrolls away. SVG for everyone; tower3d.js mountHero adds WebGL on desktops.
-     Both read the same classes (l-cas, l-res, l-adm) and the same 'urb:hero' scroll progress. */
-  const ht = $('#heroTower');
-  if (ht) {
-    const svg = $('.ht-svg svg', ht);
-    const RES = 7, FL = 9, FH = 20, X0 = 110, W = 130, BASE = 330, wW = (W - 16) / RES;
-    let res = '';
-    for (let f = 0; f < FL; f++) {
-      const y = BASE - (f + 1) * FH;
-      res += `<path class="side" d="M${X0 + W} ${y}l34 -16v${FH}l-34 16z"/><rect class="face" x="${X0}" y="${y}" width="${W}" height="${FH}"/>`;
-      for (let c = 0; c < RES; c++) res += `<rect class="w" style="--c:${c}" x="${(X0 + 8 + c * wW).toFixed(1)}" y="${y + 5}" width="${(wW - 4).toFixed(1)}" height="${FH - 10}" rx="1.5"/>`;
-      for (let c = 0; c < 3; c++) res += `<path class="ws" style="--c:${c + 4}" d="M${X0 + W + 6 + c * 10} ${y + 2 - c * 4.7}l7 -3.3v${FH - 10}l-7 3.3z"/>`;
-    }
-    const top = BASE - FL * FH;
-    const adm = `<path class="side" d="M${X0 + W} ${top - 28}l34 -16v28l-34 16z"/><rect class="face" x="${X0}" y="${top - 28}" width="${W}" height="28"/>` +
-      [0, 1, 2, 3].map(i => `<rect class="c" style="--c:${i}" x="${X0 + 8 + i * 29}" y="${top - 18}" width="25" height="8" rx="2"/>`).join('');
-    const cas = `<path class="side" d="M${X0 + W} ${BASE}l34 -16v32l-34 16z"/><rect class="lobby" x="${X0}" y="${BASE}" width="${W}" height="32"/><rect class="door" x="${X0 + W / 2 - 20}" y="${BASE + 12}" width="40" height="20" rx="2"/>` +
-      [0, 1].map(b => `<rect class="face" x="${X0 - 42 - b * 36}" y="${BASE + 8}" width="28" height="24" rx="3"/>` + [0, 1].map(j => `<rect class="l" style="--c:${b * 2 + j}" x="${X0 - 38 - b * 36 + j * 11}" y="${BASE + 14}" width="8" height="7" rx="1.5"/>`).join('')).join('');
-    svg.innerHTML = `<ellipse class="gnd" cx="${X0 + W / 2 + 10}" cy="${BASE + 34}" rx="170" ry="26"/><g data-layer="cas">${cas}</g><g data-layer="res">${res}</g><g data-layer="adm">${adm}</g>`;
-
-    // Separation of the layers, 0 = assembled. SVG moves 40 units per step; WebGL reads the same value.
-    let introDone = reduce;
-    const setSep = (v) => {
-      window.urbHeroSep = v;
-      ht.style.setProperty('--sep', (v * 40).toFixed(1));
-      window.dispatchEvent(new CustomEvent('urb:hero', { detail: { sep: v } }));
-    };
-    // Intro, under 3 s: the building assembles in front of the visitor. Caseta lights, the residents'
-    // floors drop onto it and light column by column, then the administration crown closes it.
-    // It starts when the tower is really on screen (WebGL ready, or the SVG when there is no WebGL).
-    let introStarted = false;
-    const heroIntro = () => {
-      if (introStarted) return; introStarted = true;
-      if (reduce) { ht.classList.add('l-cas', 'l-res', 'l-adm'); return; }
-      const at = (ms, fn) => setTimeout(fn, ms);
-      at(250, () => ht.classList.add('l-cas'));
-      at(800, () => { setSep(0.8); ht.classList.add('l-res'); });
-      at(1600, () => { setSep(0); ht.classList.add('l-adm'); });
-      at(2300, () => { introDone = true; lastP = -1; onScroll(); });
-    };
-    if (!reduce) setSep(1.6);
-    window.addEventListener('urb:hero-ready', heroIntro, { once: true });
-    window.urbHeroIntro = heroIntro;
-
-    // Labels follow their layer (desktop); on narrow screens they are a plain list under the tower
-    const wide = matchMedia('(min-width: 1080px)');
-    const placeLabels = () => {
-      if (!wide.matches || ht.classList.contains('gl')) return;
-      const hr = ht.getBoundingClientRect();
-      $$('.ht-lab', ht).forEach(el => {
-        const g = $(`g[data-layer="${el.dataset.layer}"]`, svg).getBoundingClientRect();
-        el.style.setProperty('--x', `${g.right - hr.left + 14}px`);
-        el.style.setProperty('--y', `${g.top + g.height / 2 - hr.top}px`);
-      });
-    };
-    // Scroll progress through the hero separates the layers (never pinned, never hijacked)
-    const hero = $('#top');
-    let ticking = false, lastP = -1;
-    const onScroll = () => {
+  /* Home: the 3D condo. One sticky scene behind two screens: the hero and the tour.
+     This block only reports where the visitor is: v = 0 hero … 1 tour, p = 0…5 position in the cards.
+     maqueta.js turns that into camera and light. Without WebGL (or with reduced motion) images take its place. */
+  const world = $('#world');
+  if (world) {
+    const hero = $('.w-hero'), tour = $('#recorrido'), cards = $('#tourCards'), chips = $$('.t-chips button'), list = $$('.t-card');
+    const U = window.urbWorld = { v: 0, p: 0, freeA: null, freeB: null };
+    let step = 1, now = -1, ticking = false;
+    const rel = (el, base) => { const r = el.getBoundingClientRect(), b = base.getBoundingClientRect(), s = world.getBoundingClientRect(); return { x: (r.left + r.width / 2) / s.width, y: (r.top - b.top + r.height / 2) / s.height, w: r.width / s.width, h: r.height / s.height }; };
+    const measure = () => { U.freeA = rel($('#freeA'), hero); U.freeB = rel($('#freeB'), tour); step = list.length > 1 ? list[1].offsetLeft - list[0].offsetLeft : 1; read(); };
+    const read = () => {
       ticking = false;
-      if (!introDone) return;
-      const p = reduce ? 0.5 : Math.max(0, Math.min(1, scrollY / (hero.offsetHeight * 0.55)));
-      if (Math.abs(p - lastP) < 0.005) return;
-      lastP = p;
-      setSep(p);
-      placeLabels();
+      U.v = Math.max(0, Math.min(1, scrollY / Math.max(1, tour.offsetTop)));
+      U.p = Math.max(0, Math.min(list.length - 1, cards.scrollLeft / step));
+      const n = Math.round(U.p);
+      if (n !== now) {
+        now = n;
+        chips.forEach((c, i) => c.setAttribute('aria-pressed', i === n)); list.forEach((c, i) => c.classList.toggle('on', i === n));
+        const im = $('#stopImg'); if (!im.hidden) im.src = `${ASSETS}maqueta/${list[n].dataset.k}.webp`;
+      }
+      window.dispatchEvent(new Event('urb:world'));
     };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-    addEventListener('resize', () => { lastP = -1; onScroll(); });
-    if (reduce) setSep(0.5);
-    placeLabels();
-    // The SVG transition moves the layers; keep labels on them while it runs
-    svg.addEventListener('transitionend', placeLabels);
+    const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(read); } };
+    const go = (i) => cards.scrollTo({ left: i * step, behavior: reduce ? 'auto' : 'smooth' });
+    addEventListener('scroll', ask, { passive: true }); cards.addEventListener('scroll', ask, { passive: true });
+    new ResizeObserver(measure).observe(hero); addEventListener('load', measure); document.fonts?.ready.then(measure);
+    chips.forEach((c, i) => c.addEventListener('click', () => go(i)));
+    // A pin on the building goes straight to its stop
+    $$('.w-pin').forEach(b => b.addEventListener('click', () => { cards.scrollLeft = +b.dataset.i * step; scrollTo({ top: tour.offsetTop, behavior: reduce ? 'auto' : 'smooth' }); }));
+    cards.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && e.target === cards) { e.preventDefault(); go(Math.max(0, Math.min(list.length - 1, now + d))); } });
+    window.urbNoGL = () => { document.documentElement.classList.add('nogl'); const im = $('#stopImg'); im.hidden = false; im.src = `${ASSETS}maqueta/${list[Math.max(0, now)].dataset.k}.webp`; };
+    measure();
   }
 
   /* Mobile dock: visible after the hero, hidden while pricing or the final CTA are on screen */
   const dock = $('#dock');
   let pastHero = false, ctaVisible = new Set();
   const paintDock = () => { const on = pastHero && !ctaVisible.size; dock.classList.toggle('on', on); document.body.classList.toggle('dock-on', on); };
-  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; paintDock(); }, { threshold: 0 }).observe($('#heroTower') || $('.page-hero'));
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; paintDock(); }, { threshold: 0 }).observe($('#top') || $('.page-hero'));
   const ctaIO = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? ctaVisible.add(e.target) : ctaVisible.delete(e.target)); paintDock(); });
   ['#precios', '#demo', '#siguiente', 'footer'].forEach(sel => $(sel) && ctaIO.observe($(sel)));
 
@@ -342,6 +300,11 @@ if ($('#precios')) {
     comunidad: { n: 'Comunidad', res: ['amen', 'avisos', 'asam'], cas: [], adm: ['asam'] },
     finanzas:  { n: 'Finanzas', res: ['cuenta'], cas: [], adm: ['fin'] },
     ia:        { n: 'Asistente con IA', res: ['ia'], cas: [], adm: ['ia'] },
+    // One per stop of the home tour
+    paquetes:   { n: 'Paquetes', res: ['paq'], cas: ['paq'], adm: [] },
+    visitas:    { n: 'Visitas', res: ['pases'], cas: ['vis'], adm: [] },
+    amenidades: { n: 'Amenidades', res: ['amen'], cas: [], adm: [] },
+    asambleas:  { n: 'Asambleas', res: ['asam'], cas: [], adm: ['asam'] },
   };
   // A feature on one account that needs its counterpart on another to work
   const NEEDS = [
@@ -447,6 +410,12 @@ if ($('#precios')) {
     towerEl.innerHTML = `<div class="tw-svg">${S}<line class="gnd" x1="20" x2="300" y1="${BASE + 24}" y2="${BASE + 24}"/>${floors}${crown}<rect class="lobby" x="${X0}" y="${BASE}" width="${W}" height="24"/><path class="side" d="M${X0 + W} ${BASE}l26 -12v24l-26 12z"/>${booths}<text class="more" x="20" y="${BASE + 16}"></text></svg></div>
       <div class="tw-legend"><span class="adm"><i></i>Administración <b class="num" data-n="adm"></b></span><span class="res"><i></i>Residentes <b class="num" data-n="res"></b></span><span class="cas"><i></i>Caseta <b class="num" data-n="cas"></b></span></div>`;
   }
+  // On phones the building stands above the slider, so it grows under the finger; on desktops it lives in the quote
+  if (towerEl) {
+    const home = towerEl.nextElementSibling, spot = $('#towerSpot'), mq = matchMedia('(max-width: 900px)');
+    const put = () => mq.matches ? spot.appendChild(towerEl) : home.before(towerEl);
+    put(); mq.addEventListener('change', put);
+  }
   const paintTower = (q) => {
     if (!towerEl) return;
     const n = floorsFor(q.units), on = { res: q.acct.res.active ? q.acct.res.fs : [], cas: q.acct.cas.active ? q.acct.cas.fs : [], adm: q.acct.adm.fs };
@@ -510,7 +479,10 @@ if ($('#precios')) {
     $$('.add-btn').forEach(b => {
       const B = BUNDLES[b.dataset.add], on = ACCTS.every(a => B[a].every(k => sel(a).includes(k)));
       b.setAttribute('aria-pressed', on);
-      b.innerHTML = on ? '<svg class="ico"><use href="#i-check"/></svg>En tu cotización' : '<svg class="ico"><use href="#i-plus"/></svg>Agregar a mi cotización';
+      // What this feature adds to the current total, for this building
+      const plus = on ? 0 : calc(Object.fromEntries(ACCTS.map(a => [a, [...new Set([...sel(a), ...B[a]])]]))).monthly - q.monthly;
+      b.innerHTML = on ? '<svg class="ico"><use href="#i-check"/></svg>En tu plan' : `<svg class="ico"><use href="#i-plus"/></svg>${plus > 0 ? `Agregar <span class="num">${money(plus)}<small>/mes</small></span>` : 'Agregar gratis'}`;
+      b.setAttribute('aria-label', on ? `${B.n}: está en tu plan. Quitar` : `Agregar ${B.n} a mi plan: ${money(plus)} más al mes`);
     });
     if (!any) { $('#srTotal').textContent = 'Sin funciones seleccionadas'; return; }
 
@@ -519,7 +491,9 @@ if ($('#precios')) {
     lastTotal = q.monthly;
     $('#perU').textContent = money(q.monthly / q.units, 2);
     $('#qbTotal').textContent = $('#qsTotal').textContent = money(q.monthly);
-    $('#qbPer').textContent = $('#qsPer').textContent = money(q.monthly / q.units, 2);
+    $('#qsPer').textContent = money(q.monthly / q.units, 2); $('#qbU').textContent = q.units.toLocaleString('es-MX');
+    if (qbarBump) { const e = $('#qbTotal'); e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }
+    qbarBump = true;
 
     const L = [];
     for (const a of ACCTS) {
@@ -562,6 +536,7 @@ if ($('#precios')) {
     shareText = `Cotización UrbantIA para ${q.units} departamentos: ${money(q.monthly)} al mes + IVA (${money(q.monthly / q.units, 2)} por depto).`;
   };
   let shareText = '';
+  var qbarBump = false;
 
   const shareURL = () => {
     const q = calc(), u = new URL(location.href);
@@ -614,7 +589,7 @@ if ($('#precios')) {
     const B = BUNDLES[b.dataset.add], on = !ACCTS.every(a => B[a].every(k => sel(a).includes(k)));
     ACCTS.forEach(a => setSel(a, on ? [...new Set([...sel(a), ...B[a]])] : sel(a).filter(k => !B[a].includes(k))));
     render();
-    say(on ? `${B.n} agregado a tu cotización` : `${B.n} quitado de tu cotización`);
+    if (on) { window.urbHop = { k: b.dataset.k, t: performance.now() }; window.dispatchEvent(new Event('urb:world')); navigator.vibrate?.(8); }
   }));
 
   // Phones open the system share sheet (WhatsApp, Mensajes, correo); elsewhere the link is copied
@@ -635,13 +610,14 @@ if ($('#precios')) {
   /* Phones: a price bar stays at the bottom while choosing features, so every change shows its price.
      It hides when the full quote is on screen or the keyboard is up, and opens the breakdown as a sheet. */
   const qbar = $('#qbar'), sheet = $('#qsheet'), quoteEl = $('.quote');
-  let inCalc = false, quoteOn = false, typing = false;
+  let inTour = false, inCalc = false, quoteOn = false, typing = false;
   const paintBar = () => {
-    const on = inCalc && !quoteOn && !typing && !sheet.open;
+    const on = (inCalc || inTour) && !quoteOn && !typing && !sheet.open;
     qbar.classList.toggle('on', on); document.body.classList.toggle('qbar-on', on);
   };
   new IntersectionObserver(([e]) => { inCalc = e.isIntersecting; paintBar(); }, { rootMargin: '-30% 0px 0px 0px' }).observe($('.calc-in'));
-  new IntersectionObserver(([e]) => { quoteOn = e.isIntersecting; paintBar(); }, { threshold: .25 }).observe(quoteEl);
+  if ($('#recorrido')) new IntersectionObserver(([e]) => { inTour = e.isIntersecting; paintBar(); }, { rootMargin: '-45% 0px -45% 0px' }).observe($('#recorrido'));
+  new IntersectionObserver(([e]) => { quoteOn = e.isIntersecting; paintBar(); }, { rootMargin: '0px 0px -110px 0px' }).observe(quoteEl);
   $('.calc-in').addEventListener('focusin', e => { if (e.target.type === 'number') { typing = true; paintBar(); } });
   $('.calc-in').addEventListener('focusout', () => { typing = false; paintBar(); });
   const closeSheet = () => { sheet.classList.remove('up'); setTimeout(() => { sheet.close(); paintBar(); }, reduce ? 0 : 220); };
@@ -728,25 +704,26 @@ if ($('#precios')) {
     }
   }
 
-  /* WebGL scenes: only on desktops that can afford them, never with reduced motion.
+  /* WebGL scenes, phones included. Never with reduced motion, data saver or very little memory.
      The page is complete without them; each scene mounts when it is 200px from the viewport. */
+  const wideGL = matchMedia('(min-width: 900px)').matches;
   const canGL = (() => {
-    if (reduce || !matchMedia('(min-width: 900px)').matches || (navigator.hardwareConcurrency || 8) <= 4) return false;
-    try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
+    if (reduce || navigator.connection?.saveData || (navigator.deviceMemory || 8) < 2 || (navigator.hardwareConcurrency || 8) < 4) return false;
+    try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
   })();
   const lazyScene = (el, file) => {
     if (!el || !canGL) return;
     const io = new IntersectionObserver(es => {
       if (!es.some(e => e.isIntersecting)) return;
       io.disconnect();
-      const go = () => import(ASSETS + file + VER).then(m => m[el.dataset.mount || 'mount'](el)).catch(err => { console.warn('3D desactivado:', err); if (el.id === 'heroTower') window.urbHeroIntro?.(); });
-      if (el.id === 'heroTower') go();
+      const go = () => import(ASSETS + file + VER).then(m => m[el.dataset.mount || 'mount'](el)).catch(err => { console.warn('3D desactivado:', err); if (el.id === 'world') window.urbNoGL?.(); });
+      if (el.id === 'world') go();
       else 'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 200);
     }, { rootMargin: '200px' });
     io.observe(el);
   };
-  lazyScene($('#heroTower'), 'tower3d.js');
-  if (window.urbHeroIntro) { if (canGL) setTimeout(window.urbHeroIntro, 3500); else setTimeout(window.urbHeroIntro, 300); }
-  lazyScene($('#tower'), 'tower3d.js');
-  lazyScene($('#parcels'), 'parcels.js');
+  if (world && !canGL) window.urbNoGL();
+  lazyScene(world, 'maqueta.js');
+  lazyScene($('#tower'), 'maqueta.js');
+  if (wideGL) lazyScene($('#parcels'), 'parcels.js');
 })();
